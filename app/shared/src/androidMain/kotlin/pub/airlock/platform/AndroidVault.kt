@@ -70,6 +70,17 @@ class AndroidVault(context: Context) : VaultStorage {
             throw e
         }
     }
+
+    override fun clear() {
+        file.delete()
+        check(!exists() && !File(file.baseFile.path + ".new").exists()) {
+            "Could not delete vault"
+        }
+        KeyStore.getInstance("AndroidKeyStore").apply {
+            load(null)
+            deleteEntry(alias)
+        }
+    }
 }
 
 class AndroidPinCrypto : PinCrypto {

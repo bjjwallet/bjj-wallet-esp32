@@ -4,6 +4,8 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -132,76 +134,118 @@ internal fun NetworkSettingsDialog(
 
 @Composable
 internal fun NetworkFailureSection(state: WalletUiState, vm: WalletViewModel) {
-    TextButton(onClick = { vm.navigate(Screen.SETTINGS) }, enabled = !state.busy) {
-        Text(stringResource(Res.string.network_selected, state.networkSettings.preferred.label))
+    var showFailures by remember(state.activeWalletId) { mutableStateOf(false) }
+    val hasFailures =
+        state.networkFailure != null ||
+            state.pendingTransfers.isNotEmpty() ||
+            state.failedBalances.isNotEmpty()
+    LaunchedEffect(hasFailures) {
+        if (!hasFailures) showFailures = false
     }
-    if (
-        state.networkFailure == null &&
-            state.pendingTransfers.isEmpty() &&
-            state.failedBalances.isEmpty()
-    )
-        return
-    Card(
-        Modifier.fillMaxWidth().testTag("network-failures"),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
+    Row(
+        Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(
-                stringResource(Res.string.network_failures_title),
-                style = MaterialTheme.typography.titleMedium,
-            )
-            state.networkFailure?.let { Text(stringResource(it.resource)) }
-            if (state.failedBalances.isNotEmpty()) {
-                Text(stringResource(Res.string.network_cached_balances))
-                Text(
-                    state.assets
-                        .filter { it.id in state.failedBalances }
-                        .map { "${it.symbol} (${CoinCatalog.get(it.coin).name})" }
-                        .distinct()
-                        .joinToString(", "),
-                    style = MaterialTheme.typography.bodySmall,
+        TextButton(
+            onClick = { vm.navigate(Screen.SETTINGS) },
+            enabled = !state.busy,
+            modifier = Modifier.weight(1f, fill = false),
+        ) {
+            Text(stringResource(Res.string.network_selected, state.networkSettings.preferred.label))
+        }
+        if (hasFailures)
+            IconButton(
+                onClick = { showFailures = true },
+                modifier = Modifier.testTag("network-failures-warning"),
+            ) {
+                Icon(
+                    Icons.Default.WarningAmber,
+                    stringResource(Res.string.network_failures_title),
+                    tint = MaterialTheme.colorScheme.error,
                 )
             }
+    }
+    if (!showFailures || !hasFailures) return
+    AlertDialog(
+        onDismissRequest = { showFailures = false },
+        title = { Text(stringResource(Res.string.network_failures_title)) },
+        text = {
+            NetworkFailureDetails(state, vm) {
+                showFailures = false
+                vm.navigate(Screen.SETTINGS)
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { showFailures = false }) {
+                Text(stringResource(Res.string.common_dismiss))
+            }
+        },
+    )
+}
+
+@Composable
+private fun NetworkFailureDetails(
+    state: WalletUiState,
+    vm: WalletViewModel,
+    chooseServer: () -> Unit,
+) {
+    Column(
+        Modifier.fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .testTag("network-failures"),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        state.networkFailure?.let { Text(stringResource(it.resource)) }
+        if (state.failedBalances.isNotEmpty()) {
+            Text(stringResource(Res.string.network_cached_balances))
             Text(
-                stringResource(Res.string.network_retry_help),
+                state.assets
+                    .filter { it.id in state.failedBalances }
+                    .map { "${it.symbol} (${CoinCatalog.get(it.coin).name})" }
+                    .distinct()
+                    .joinToString(", "),
                 style = MaterialTheme.typography.bodySmall,
             )
-            TextButton(onClick = { vm.navigate(Screen.SETTINGS) }, enabled = !state.busy) {
-                Text(stringResource(Res.string.network_choose))
+        }
+        Text(
+            stringResource(Res.string.network_retry_help),
+            style = MaterialTheme.typography.bodySmall,
+        )
+        TextButton(onClick = chooseServer, enabled = !state.busy) {
+            Text(stringResource(Res.string.network_choose))
+        }
+        state.pendingTransfers.forEach { pending ->
+            HorizontalDivider()
+            Text("${pending.amount} ${pending.symbol} · ${CoinCatalog.get(pending.coin).name}")
+            Text(pending.destination, style = MaterialTheme.typography.bodySmall)
+            Text(pending.txId, style = MaterialTheme.typography.bodySmall)
+            val supported = pending.canRetry
+            Button(
+                onClick = { vm.retryPending(pending.txId) },
+                enabled = !state.busy && supported,
+                modifier = Modifier.testTag("retry-${pending.txId}"),
+            ) {
+                Text(stringResource(Res.string.network_check_resume))
             }
-            state.pendingTransfers.forEach { pending ->
-                HorizontalDivider()
-                Text("${pending.amount} ${pending.symbol} · ${CoinCatalog.get(pending.coin).name}")
-                Text(pending.destination, style = MaterialTheme.typography.bodySmall)
-                Text(pending.txId, style = MaterialTheme.typography.bodySmall)
-                val supported = pending.canRetry
-                Button(
-                    onClick = { vm.retryPending(pending.txId) },
-                    enabled = !state.busy && supported,
-                    modifier = Modifier.testTag("retry-${pending.txId}"),
-                ) {
-                    Text(stringResource(Res.string.network_check_resume))
-                }
-                if (!supported)
-                    Text(
-                        stringResource(Res.string.network_resume_unsupported),
-                        style = MaterialTheme.typography.labelMedium,
-                        modifier = Modifier.testTag("unsupported-${pending.txId}"),
-                    )
+            if (!supported)
+                Text(
+                    stringResource(Res.string.network_resume_unsupported),
+                    style = MaterialTheme.typography.labelMedium,
+                    modifier = Modifier.testTag("unsupported-${pending.txId}"),
+                )
+        }
+        if (state.pendingTransfers.isEmpty()) {
+            TextButton(
+                onClick = vm::retryNetworkFailure,
+                enabled = !state.busy && state.canRetryNetworkFailure,
+            ) {
+                Text(stringResource(Res.string.network_retry))
             }
-            if (state.pendingTransfers.isEmpty()) {
-                TextButton(
-                    onClick = vm::retryNetworkFailure,
-                    enabled = !state.busy && state.canRetryNetworkFailure,
-                ) {
-                    Text(stringResource(Res.string.network_retry))
-                }
-                if (!state.canRetryNetworkFailure)
-                    Text(
-                        stringResource(Res.string.network_resume_unsupported),
-                        style = MaterialTheme.typography.labelMedium,
-                    )
-            }
+            if (!state.canRetryNetworkFailure)
+                Text(
+                    stringResource(Res.string.network_resume_unsupported),
+                    style = MaterialTheme.typography.labelMedium,
+                )
         }
     }
 }

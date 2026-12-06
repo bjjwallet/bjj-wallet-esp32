@@ -1984,7 +1984,6 @@ private fun DetailValue(label: String, value: String) {
 private fun DeviceScreen(state: WalletUiState, vm: WalletViewModel) {
 
     var menu by remember { mutableStateOf(false) }
-    var command by remember { mutableStateOf<DeviceCommand?>(null) }
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         Row(Modifier.fillMaxWidth().height(64.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -1994,7 +1993,11 @@ private fun DeviceScreen(state: WalletUiState, vm: WalletViewModel) {
                 fontWeight = FontWeight.Medium,
             )
             Box {
-                IconButton(onClick = { menu = true }, modifier = Modifier.testTag("device-menu")) {
+                IconButton(
+                    onClick = { menu = true },
+                    enabled = !state.busy,
+                    modifier = Modifier.testTag("device-menu"),
+                ) {
                     Icon(
                         Icons.Default.MoreVert,
                         stringResource(Res.string.device_options),
@@ -2002,13 +2005,6 @@ private fun DeviceScreen(state: WalletUiState, vm: WalletViewModel) {
                     )
                 }
                 DropdownMenu(menu, { menu = false }) {
-                    DropdownMenuItem(
-                        text = { Text(stringResource(Res.string.device_page_menu_refresh)) },
-                        onClick = {
-                            menu = false
-                            vm.navigate(Screen.DEVICE)
-                        },
-                    )
                     DropdownMenuItem(
                         text = { Text(stringResource(Res.string.common_sync)) },
                         onClick = {
@@ -2020,14 +2016,14 @@ private fun DeviceScreen(state: WalletUiState, vm: WalletViewModel) {
                         text = { Text(stringResource(Res.string.device_reboot)) },
                         onClick = {
                             menu = false
-                            command = DeviceCommand.REBOOT
+                            vm.requestDeviceCommand(DeviceCommand.REBOOT)
                         },
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(Res.string.device_shutdown)) },
                         onClick = {
                             menu = false
-                            command = DeviceCommand.SHUTDOWN
+                            vm.requestDeviceCommand(DeviceCommand.SHUTDOWN)
                         },
                     )
                 }
@@ -2074,9 +2070,9 @@ private fun DeviceScreen(state: WalletUiState, vm: WalletViewModel) {
             )
         }
     }
-    command?.let { selected ->
+    state.deviceCommandConfirmation?.let { selected ->
         AlertDialog(
-            onDismissRequest = { command = null },
+            onDismissRequest = vm::cancelDeviceCommand,
             title = {
                 Text(
                     stringResource(
@@ -2085,19 +2081,24 @@ private fun DeviceScreen(state: WalletUiState, vm: WalletViewModel) {
                     )
                 )
             },
-            text = { Text(stringResource(Res.string.device_confirm_command)) },
+            text = {
+                Text(
+                    stringResource(
+                        if (selected == DeviceCommand.REBOOT) Res.string.device_confirm_reboot
+                        else Res.string.device_confirm_shutdown
+                    )
+                )
+            },
             confirmButton = {
                 TextButton(
-                    onClick = {
-                        vm.deviceCommand(selected)
-                        command = null
-                    }
+                    enabled = !state.busy,
+                    onClick = vm::confirmDeviceCommand,
                 ) {
                     Text(stringResource(Res.string.common_ok))
                 }
             },
             dismissButton = {
-                TextButton(onClick = { command = null }) {
+                TextButton(enabled = !state.busy, onClick = vm::cancelDeviceCommand) {
                     Text(stringResource(Res.string.confirm_cancel))
                 }
             },

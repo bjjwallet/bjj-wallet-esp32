@@ -93,6 +93,7 @@ data class WalletUiState(
     val activeWalletId: String? = null,
     val activeWalletName: String = "",
     val resetSyncConfirmation: Boolean = false,
+    val deviceCommandConfirmation: DeviceCommand? = null,
     val accounts: List<Account> = emptyList(),
     val assets: List<Asset> = emptyList(),
     val transfers: List<Transfer> = emptyList(),
@@ -222,6 +223,7 @@ class WalletViewModel(
     private val currentTimeMillis: () -> Long = {
         kotlin.time.Clock.System.now().toEpochMilliseconds()
     },
+    private val restartApp: () -> Unit = {},
 ) : ViewModel() {
     val requiresSigningAccessPin: Boolean
         get() = hardware.requiresSigningAccessPin
@@ -994,6 +996,7 @@ class WalletViewModel(
                 selectedCatalogSymbol = null,
                 showingAddresses = false,
                 quote = null,
+                deviceCommandConfirmation = null,
             )
         }
         if (screen == Screen.SYNC) pendingWalletName = null
@@ -1254,10 +1257,39 @@ class WalletViewModel(
         }
     }
 
-    fun deviceCommand(command: DeviceCommand) = runOperation {
-        hardware.control(command)
-        val info = hardware.deviceInfo()
-        mutableState.update { it.copy(device = info, message = WalletMessage.DEVICE_COMMAND) }
+    fun requestDeviceCommand(command: DeviceCommand) {
+        val current = state.value
+        if (current.busy || current.screen != Screen.DEVICE || !appAuthorized) return
+        mutableState.update {
+            it.copy(deviceCommandConfirmation = command, error = null, message = null)
+        }
+    }
+
+    fun cancelDeviceCommand() {
+        if (!state.value.busy) mutableState.update { it.copy(deviceCommandConfirmation = null) }
+    }
+
+    fun confirmDeviceCommand() = runOperation {
+        val command = state.value.deviceCommandConfirmation ?: return@runOperation
+        if (state.value.screen != Screen.DEVICE || !appAuthorized) return@runOperation
+        hardware.disconnect()
+        if (command == DeviceCommand.SHUTDOWN) vault.clearAppData()
+        moneroScanner?.clear()
+        hardware.bindWalletDevice(null)
+        blockTicker?.cancel()
+        blockTicker = null
+        failedUnlocks = 0
+        appAuthorized = false
+        connected = false
+        hardwareRequiresPin = null
+        pendingAppSecurity = null
+        pendingWalletName = null
+        syncDeviceId = null
+        pendingMonero = null
+        moneroPayment = null
+        resumeMoneroWalletId = null
+        mutableState.value = WalletUiState(simulated = hardware.simulated, busy = true)
+        restartApp()
     }
 
     private suspend fun refreshPrices() {

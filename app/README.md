@@ -163,6 +163,8 @@ O app oferece múltiplas carteiras salvas, isolamento de contas e pendências po
 
 Sincronizar outra carteira preserva as existentes. Já a opção de reiniciar a sincronização apaga o cofre local após confirmação; ela não apaga a cold wallet nem cancela transações que já foram transmitidas.
 
+No menu Device, **Shut Down Device** pede confirmação e apaga todos os dados salvos no app, incluindo o cofre e sua chave local, antes de voltar à inicialização. **Reboot Device** reinicia o app pela tela inicial e preserva os dados salvos. No iOS, o reinício recria a interface e a sessão do aplicativo. Essas ações são locais ao app; não enviam comandos de desligamento ou reinício à cold wallet. A opção Refresh Device foi removida.
+
 ## Compilar para Android
 
 Requisitos: JDK 17, Android SDK 36 e as dependências do Gradle. Execute nesta pasta:

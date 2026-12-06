@@ -34,7 +34,6 @@
     <string name="transaction_btn_next">Avanti</string>
     <string name="confirm_cancel">Annulla</string>
     <string name="device_page_label_firmware_version">Versione del firmware</string>
-    <string name="device_page_menu_refresh">Aggiorna dispositivo</string>
     <string name="me_page_list_node_setting">Configurazione del server</string>
     <string name="me_page_list_language">Lingua</string>
     <string name="me_page_list_app_lock">Blocco dell’app</string>
@@ -122,7 +121,8 @@
     <string name="device_cpu">Temperatura CPU</string>
     <string name="device_reboot">Riavvia dispositivo</string>
     <string name="device_shutdown">Spegni dispositivo</string>
-    <string name="device_confirm_command">Confermare questa azione sul dispositivo collegato?</string>
+    <string name="device_confirm_reboot">Riavviare l’app e tornare alla schermata iniziale? I dati salvati verranno conservati.</string>
+    <string name="device_confirm_shutdown">Tutti i dati salvati in questa app verranno eliminati, inclusi portafogli sincronizzati, cronologia, registrazioni in sospeso, PIN e impostazioni. Sarà necessario sincronizzare di nuovo. Confermare l’eliminazione?</string>
     <string name="settings_subtitle">BJJ-Cold-Wallet, un portafoglio freddo sicuro e open source</string>
     <string name="settings_node_caption">Configura indirizzo di connessione API</string>
     <string name="settings_export_caption">Esporta le chiavi pubbliche dei conti</string>

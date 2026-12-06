@@ -39,6 +39,10 @@ class FullWalletFlowTest {
         override fun write(value: String) {
             writes += value
         }
+
+        override fun clear() {
+            writes.clear()
+        }
     }
 
     private class Device(private val needsPin: Boolean) : HardwareConnection {

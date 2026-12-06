@@ -34,7 +34,6 @@
     <string name="transaction_btn_next">Next</string>
     <string name="confirm_cancel">Cancel</string>
     <string name="device_page_label_firmware_version">Firmware Version</string>
-    <string name="device_page_menu_refresh">Refresh Device</string>
     <string name="me_page_list_node_setting">Node Settings</string>
     <string name="me_page_list_language">Language</string>
     <string name="me_page_list_app_lock">App Lock</string>
@@ -122,7 +121,8 @@
     <string name="device_cpu">CPU Temp</string>
     <string name="device_reboot">Reboot Device</string>
     <string name="device_shutdown">Shut Down Device</string>
-    <string name="device_confirm_command">Confirm this action on the connected device?</string>
+    <string name="device_confirm_reboot">Restart the app and return to its initial screen? Your saved data will be kept.</string>
+    <string name="device_confirm_shutdown">All data saved in this app will be erased, including synchronized wallets, history, pending records, PIN and settings. You will need to synchronize again. Confirm deletion?</string>
     <string name="settings_subtitle">BJJ-Cold-Wallet, a secure, open-source cold wallet</string>
     <string name="settings_node_caption">Configure API connection address</string>
     <string name="settings_export_caption">Export account public keys</string>

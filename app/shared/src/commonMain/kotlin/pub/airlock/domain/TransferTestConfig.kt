@@ -7,5 +7,5 @@ object TransferTestConfig {
      * and an API broadcast attempt. The input cannot be spent. No signature checks are bypassed.
      * Set false for normal funded payments only.
      */
-    const val TEST_MODE = true
+    const val TEST_MODE = false
 }
