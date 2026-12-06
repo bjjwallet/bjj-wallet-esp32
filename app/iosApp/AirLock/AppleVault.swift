@@ -86,6 +86,20 @@ final class AppleVault: VaultStorage {
         flags.isExcludedFromBackup = true
         try url.setResourceValues(flags)
     }
+    func clear_() throws {
+        let url = try fileURL
+        if FileManager.default.fileExists(atPath: url.path) {
+            try FileManager.default.removeItem(at: url)
+        }
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,
+            kSecAttrAccount as String: "encryption-key",
+        ]
+        let status = SecItemDelete(query as CFDictionary)
+        guard status == errSecSuccess || status == errSecItemNotFound else {
+            throw VaultError.keychain(status)
+        }
+    }
 }
 
 final class ApplePinCrypto: PinCrypto {

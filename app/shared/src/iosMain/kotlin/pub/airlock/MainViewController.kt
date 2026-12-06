@@ -14,6 +14,7 @@ fun MainViewController(
     actions: pub.airlock.domain.AddressActions,
     biometrics: pub.airlock.domain.AppBiometrics,
     ed25519Verifier: pub.airlock.domain.Ed25519Verifier,
+    restartApp: () -> Unit,
 ) = ComposeUIViewController {
     val graph =
         androidx.compose.runtime.remember {
@@ -29,7 +30,11 @@ fun MainViewController(
                         },
                 moneroRuntime = { pub.airlock.data.monero.IosMoneroRuntime() },
                 ed25519Verifier = ed25519Verifier,
+                restartApp = restartApp,
             )
         }
+    androidx.compose.runtime.DisposableEffect(graph) {
+        onDispose { graph.close() }
+    }
     AirLockApp(graph)
 }

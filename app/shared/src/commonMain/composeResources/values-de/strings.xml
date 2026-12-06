@@ -34,7 +34,6 @@
     <string name="transaction_btn_next">Weiter</string>
     <string name="confirm_cancel">Abbrechen</string>
     <string name="device_page_label_firmware_version">Firmware-Version</string>
-    <string name="device_page_menu_refresh">Gerät aktualisieren</string>
     <string name="me_page_list_node_setting">Servereinstellungen</string>
     <string name="me_page_list_language">Sprache</string>
     <string name="me_page_list_app_lock">App-Sperre</string>
@@ -122,7 +121,8 @@
     <string name="device_cpu">CPU-Temperatur</string>
     <string name="device_reboot">Gerät neu starten</string>
     <string name="device_shutdown">Gerät ausschalten</string>
-    <string name="device_confirm_command">Diese Aktion auf dem verbundenen Gerät bestätigen?</string>
+    <string name="device_confirm_reboot">Die App neu starten und zum Startbildschirm zurückkehren? Gespeicherte Daten bleiben erhalten.</string>
+    <string name="device_confirm_shutdown">Alle in dieser App gespeicherten Daten werden gelöscht, einschließlich synchronisierter Wallets, Verlauf, ausstehender Einträge, PIN und Einstellungen. Eine erneute Synchronisierung ist erforderlich. Löschen bestätigen?</string>
     <string name="settings_subtitle">BJJ-Cold-Wallet, eine sichere Open-Source-Cold-Wallet</string>
     <string name="settings_node_caption">API-Verbindungsadresse konfigurieren</string>
     <string name="settings_export_caption">Öffentliche Kontoschlüssel exportieren</string>

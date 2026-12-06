@@ -34,7 +34,6 @@
     <string name="transaction_btn_next">Próximo</string>
     <string name="confirm_cancel">Cancelar</string>
     <string name="device_page_label_firmware_version">Versão do firmware</string>
-    <string name="device_page_menu_refresh">Atualizar dispositivo</string>
     <string name="me_page_list_node_setting">Configuração do servidor</string>
     <string name="me_page_list_language">Idioma</string>
     <string name="me_page_list_app_lock">Bloqueio do app</string>
@@ -122,7 +121,8 @@
     <string name="device_cpu">Temperatura da CPU</string>
     <string name="device_reboot">Reiniciar dispositivo</string>
     <string name="device_shutdown">Desligar dispositivo</string>
-    <string name="device_confirm_command">Confirmar esta ação no dispositivo conectado?</string>
+    <string name="device_confirm_reboot">Reiniciar o app e voltar à tela inicial? Seus dados salvos serão mantidos.</string>
+    <string name="device_confirm_shutdown">Todos os dados salvos neste app serão apagados, incluindo carteiras sincronizadas, histórico, registros pendentes, PIN e configurações. Será necessário sincronizar novamente. Confirmar exclusão?</string>
     <string name="settings_subtitle">BJJ-Cold-Wallet, carteira fria segura e de código aberto</string>
     <string name="settings_node_caption">Configurar endereço de conexão da API</string>
     <string name="settings_export_caption">Exportar chaves públicas das contas</string>

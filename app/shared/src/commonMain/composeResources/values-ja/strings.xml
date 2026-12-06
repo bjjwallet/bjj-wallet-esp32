@@ -34,7 +34,6 @@
     <string name="transaction_btn_next">次へ</string>
     <string name="confirm_cancel">キャンセル</string>
     <string name="device_page_label_firmware_version">ファームウェアのバージョン</string>
-    <string name="device_page_menu_refresh">デバイス情報を更新</string>
     <string name="me_page_list_node_setting">ノード設定</string>
     <string name="me_page_list_language">言語</string>
     <string name="me_page_list_app_lock">アプリのロック</string>
@@ -122,7 +121,8 @@
     <string name="device_cpu">CPU温度</string>
     <string name="device_reboot">デバイスを再起動</string>
     <string name="device_shutdown">デバイスの電源を切る</string>
-    <string name="device_confirm_command">接続中のデバイスでこの操作を実行しますか？</string>
+    <string name="device_confirm_reboot">アプリを再起動して初期画面に戻りますか？保存済みのデータは保持されます。</string>
+    <string name="device_confirm_shutdown">同期済みウォレット、履歴、保留中の記録、PIN、設定を含む、このアプリに保存されたすべてのデータが削除されます。再同期が必要です。削除しますか？</string>
     <string name="settings_subtitle">BJJ-Cold-Walletは安全なオープンソースのコールドウォレットです</string>
     <string name="settings_node_caption">APIの接続先アドレスを設定</string>
     <string name="settings_export_caption">アカウントの公開鍵をエクスポート</string>

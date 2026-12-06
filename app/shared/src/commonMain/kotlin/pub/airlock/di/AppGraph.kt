@@ -29,6 +29,7 @@ class AppGraph(
     moneroDiagnostics: ((String) -> Unit)? = null,
     ed25519Verifier: Ed25519Verifier? = null,
     transactionDiagnostics: (String) -> Unit = {},
+    restartApp: () -> Unit = {},
 ) {
     private val deriver: PublicKeyDeriver = Bip32PublicKeyDeriver()
     private val hardware: HardwareWallet =
@@ -63,6 +64,7 @@ class AppGraph(
                         scanner,
                         biometrics,
                         transactionDiagnostics = transactionDiagnostics,
+                        restartApp = restartApp,
                     )
                 }
             }

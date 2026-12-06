@@ -17,6 +17,7 @@ import pub.airlock.platform.AndroidVault
 import pub.airlock.ui.AirLockApp
 
 class MainActivity : ComponentActivity() {
+    private var appGraph: AppGraph? = null
     private var permissionResult: CompletableDeferred<Map<String, Boolean>>? = null
     private val permissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
@@ -78,8 +79,25 @@ class MainActivity : ComponentActivity() {
                 transactionDiagnostics = { event ->
                     if (BuildConfig.DEBUG) android.util.Log.i("AirLockTx", event)
                 },
+                restartApp = {
+                    val launch = android.content.Intent(this, MainActivity::class.java).apply {
+                        addFlags(
+                            android.content.Intent.FLAG_ACTIVITY_NEW_TASK or
+                                android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK
+                        )
+                    }
+                    startActivity(launch)
+                    finish()
+                },
             )
+        appGraph = graph
         setContent { AirLockApp(graph) }
+    }
+
+    override fun onDestroy() {
+        if (isFinishing) appGraph?.close()
+        appGraph = null
+        super.onDestroy()
     }
 }
 

@@ -14,6 +14,11 @@ internal class MemoryStorage(var value: String? = null) : VaultStorage {
         if (failWrites) error("Disk full")
         this.value = value
     }
+
+    override fun clear() {
+        if (failWrites) error("Storage unavailable")
+        value = null
+    }
 }
 
 /** Test double only. Production hosts always inject PBKDF2 implementations. */

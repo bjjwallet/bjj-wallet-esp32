@@ -217,6 +217,9 @@ interface VaultStorage {
     @Throws(Exception::class) fun read(): VaultRead
 
     @Throws(Exception::class) fun write(value: String)
+
+    /** Remove the encrypted vault and its platform encryption key. */
+    @Throws(Exception::class) fun clear()
 }
 
 interface PinCrypto {

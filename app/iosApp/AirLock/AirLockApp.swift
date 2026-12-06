@@ -8,12 +8,15 @@ import SwiftUI
 @main
 struct AirLockApp: App {
     @Environment(\.scenePhase) private var scenePhase
+    @State private var sessionID = UUID()
     private let storage = AppleVault()
     private let crypto = ApplePinCrypto()
     var body: some Scene {
         WindowGroup {
             ZStack {
-                ComposeHost(storage: storage, crypto: crypto).ignoresSafeArea()
+                ComposeHost(storage: storage, crypto: crypto, restartApp: { sessionID = UUID() })
+                    .id(sessionID)
+                    .ignoresSafeArea()
                 if scenePhase != .active {
                     Color.white.ignoresSafeArea().overlay(
                         Text("BJJ-App-Wallet").font(.title).foregroundStyle(.blue))
@@ -26,6 +29,7 @@ struct AirLockApp: App {
 struct ComposeHost: UIViewControllerRepresentable {
     let storage: AppleVault
     let crypto: ApplePinCrypto
+    let restartApp: () -> Void
     func makeUIViewController(context: Context) -> UIViewController {
         #if DEBUG
             let debug = true
@@ -35,7 +39,7 @@ struct ComposeHost: UIViewControllerRepresentable {
         return MainViewControllerKt.MainViewController(
             storage: storage, crypto: crypto, debug: debug,
             actions: AppleAddressActions(), biometrics: AppleAppBiometrics(),
-            ed25519Verifier: AppleEd25519Verifier())
+            ed25519Verifier: AppleEd25519Verifier(), restartApp: restartApp)
     }
     func updateUIViewController(_ controller: UIViewController, context: Context) {}
 }
