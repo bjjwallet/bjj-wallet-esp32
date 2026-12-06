@@ -127,7 +127,7 @@
     <string name="settings_node_caption">APIの接続先アドレスを設定</string>
     <string name="settings_export_caption">アカウントの公開鍵をエクスポート</string>
     <string name="settings_security">セキュリティ対策</string>
-    <string name="settings_security_caption">通信の分離とオフライン署名のガイド</string>
+    <string name="settings_security_caption">鍵、バックアップ、送金を保護</string>
     <string name="settings_docs_caption">BJJ-App-Walletのセキュリティの仕組み</string>
     <string name="settings_source_caption">アプリとBJJ-Cold-Walletのファームウェアのソースコード</string>
     <string name="settings_terms">利用規約</string>

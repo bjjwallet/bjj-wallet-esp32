@@ -104,7 +104,7 @@ Dans `shared/src/commonMain/kotlin/pub/airlock` :
 
 ## Réseaux et monnaies compatibles
 
-Le catalogue comprend **23 réseaux, 23 monnaies natives et 63 tokens**, soit **86 actifs**. Un même symbole sur deux réseaux correspond à des intégrations distinctes.
+Le catalogue comprend **23 réseaux, 23 monnaies natives et 64 tokens**, soit **87 actifs**. Un même symbole sur deux réseaux correspond à des intégrations distinctes.
 
 | Réseau | Monnaie native | Tokens enregistrés |
 |---|---|---|
@@ -122,7 +122,7 @@ Le catalogue comprend **23 réseaux, 23 monnaies natives et 63 tokens**, soit **
 | Ethereum Classic | ETC | — |
 | Litecoin | LTC | — |
 | Arbitrum | ETH | BRZ, USDC, ARB, USDT, USDS, LINK, USDe |
-| Polygon | POL | USDC, USDT, LINK, BRZ |
+| Polygon | POL | USDC, USDT, LINK, BRZ, BRLA |
 | Sui | SUI | USDC |
 | Dash | DASH | — |
 | eCash | XEC | — |

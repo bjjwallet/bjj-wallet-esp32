@@ -537,7 +537,11 @@ class WalletViewModel(
 
     fun showMoneroSync() =
         mutableState.update {
-            if (it.screen == Screen.ASSET && it.selectedAccount?.coin == "monero" && !it.busy)
+            if (
+                it.screen in setOf(Screen.ASSET, Screen.TRANSACTIONS) &&
+                    it.selectedAccount?.coin == "monero" &&
+                    !it.busy
+            )
                 it.copy(screen = Screen.MONERO_SYNC, error = null, message = null)
             else it
         }
@@ -1369,6 +1373,7 @@ class WalletViewModel(
                         limit.withPermit {
                             try {
                                 val page = network.transactionHistory(asset, cursor)
+                                vault.cacheHistory(current.activeWalletId, asset.id, page.transfers)
                                 val transfers =
                                     if (loadMore) previous?.transfers.orEmpty() + page.transfers
                                     else page.transfers
@@ -1424,40 +1429,95 @@ class WalletViewModel(
         if (state.value.selectedAsset == null) return@runOperation
         mutableState.update { it.copy(refreshingTransactions = true) }
         try {
-            updateBalances(selectedOnly = true)
+            // A price/balance failure must never prevent an independent history request.
+            updateTransactionHistory(loadMore = false)
             refreshTransfers()
-            updateMoralisHistory()
-            val current = state.value
-            if (
-                !current.simulated &&
-                    current.networkSettings.preferred in
-                        setOf(NetworkProvider.BLOCKSTREAM, NetworkProvider.MEMPOOL)
-            ) {
-                for (asset in
-                    current.selectedCurrencyAssets.filter {
-                        it.coin == "bitcoin" && it.contract.isEmpty()
-                    }) {
-                    try {
-                        val page = network.transactionHistory(asset)
-                        mutableState.update {
-                            it.copy(
-                                chainHistory = it.chainHistory + (asset.id to page),
-                                historyErrors = it.historyErrors - asset.id,
-                            )
-                        }
-                    } catch (cancel: CancellationException) {
-                        throw cancel
-                    } catch (failure: Exception) {
-                        val reason =
-                            (failure as? InputException)?.reason ?: InputError.PROVIDER_UNAVAILABLE
-                        mutableState.update {
-                            it.copy(historyErrors = it.historyErrors + (asset.id to reason))
+            updateBalances(selectedOnly = true)
+        } finally {
+            mutableState.update { it.copy(refreshingTransactions = false) }
+        }
+    }
+
+    fun loadMoreTransactions() = runOperation {
+        mutableState.update { it.copy(refreshingTransactions = true) }
+        try {
+            updateTransactionHistory(loadMore = true)
+            refreshTransfers()
+        } finally {
+            mutableState.update { it.copy(refreshingTransactions = false) }
+        }
+    }
+
+    private suspend fun updateTransactionHistory(loadMore: Boolean) {
+        val current = state.value
+        if (current.simulated) return
+        if (current.selectedAsset?.coin == "monero") {
+            val mode = current.mode ?: return
+            val scanner =
+                moneroScanner ?: throw InputException(InputError.MONERO_SCANNER_UNAVAILABLE)
+            requireInput(
+                mode in vault.snapshot().moneroWatchWallets,
+                InputError.MONERO_VIEW_SYNC_REQUIRED,
+            )
+            requireInput(
+                vault.refreshMonero(mode, scanner = scanner),
+                InputError.MONERO_SCAN_PENDING,
+            )
+            publishMonero(mode)
+            refreshTransfers()
+            return
+        }
+        if (current.networkSettings.preferred == NetworkProvider.MORALIS) {
+            updateMoralisHistory(loadMore)
+        }
+        val assets =
+            current.selectedCurrencyAssets.filter {
+                it.coin != "monero" &&
+                    !(current.networkSettings.preferred == NetworkProvider.MORALIS &&
+                        ProviderCoverage.canReadHistory(NetworkProvider.MORALIS, it))
+            }
+        val limit = Semaphore(3)
+        coroutineScope {
+            assets
+                .map { asset ->
+                    async {
+                        limit.withPermit {
+                            val previous = current.chainHistory[asset.id]
+                            val cursor =
+                                if (loadMore) previous?.nextCursor ?: return@withPermit else null
+                            try {
+                                val page = network.transactionHistory(asset, cursor)
+                                vault.cacheHistory(current.activeWalletId, asset.id, page.transfers)
+                                mutableState.update { state ->
+                                    state.copy(
+                                        chainHistory =
+                                            state.chainHistory +
+                                                (asset.id to
+                                                    page.copy(
+                                                        transfers =
+                                                            if (loadMore)
+                                                                (previous?.transfers.orEmpty() +
+                                                                        page.transfers)
+                                                                    .distinctBy { it.id }
+                                                            else page.transfers
+                                                    )),
+                                        historyErrors = state.historyErrors - asset.id,
+                                    )
+                                }
+                            } catch (cancel: CancellationException) {
+                                throw cancel
+                            } catch (failure: Exception) {
+                                val reason =
+                                    (failure as? InputException)?.reason
+                                        ?: InputError.PROVIDER_UNAVAILABLE
+                                mutableState.update {
+                                    it.copy(historyErrors = it.historyErrors + (asset.id to reason))
+                                }
+                            }
                         }
                     }
                 }
-            }
-        } finally {
-            mutableState.update { it.copy(refreshingTransactions = false) }
+                .awaitAll()
         }
     }
 

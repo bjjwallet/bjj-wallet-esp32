@@ -61,6 +61,23 @@ internal class LocalMoneroScanner(
                 message.getValue("height").jsonPrimitive.long,
                 null,
                 Amount.display(unlocked, 12),
+                transfers =
+                    (message["transfers"] as? JsonArray).orEmpty().map { value ->
+                        val row = value.jsonObject
+                        val id = row.getValue("txId").jsonPrimitive.content
+                        val amount = row.getValue("amountAtomic").jsonPrimitive.content
+                        requireInput(
+                            id.matches(Regex("[0-9a-f]{64}")) &&
+                                amount.toULongOrNull() != null &&
+                                amount.all { it in '0'..'9' },
+                            InputError.PUBLIC_DATA_INVALID,
+                        )
+                        MoneroTransfer(
+                            id,
+                            Amount.display(amount, 12),
+                            row.getValue("incoming").jsonPrimitive.boolean,
+                        )
+                    },
             )
         }
 

@@ -1,0 +1,970 @@
+{
+  "date": "2026-12-06",
+  "scope": "Android/iOS asset and address list presentation; no changes to hardware signing or storage.",
+  "registered_assets_checked": 87,
+  "rules_source": "../shared/src/commonMain/kotlin/pub/airlock/domain/CoinDisplayRules.kt",
+  "rules_are_asset_specific": true,
+  "global_eight_place_cap": false,
+  "asset_identity": "Network, symbol and registered contract/issuer/mint identity. Incorrect asset metadata is rejected.",
+  "rules": [
+    {
+      "network": "bitcoin",
+      "symbol": "BTC",
+      "contract": "",
+      "ledger_decimals": 8,
+      "list_max_decimals": 8,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "ethereum",
+      "symbol": "ETH",
+      "contract": "",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "tron",
+      "symbol": "TRX",
+      "contract": "",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "bsc",
+      "symbol": "BNB",
+      "contract": "",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "ripple",
+      "symbol": "XRP",
+      "contract": "",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "dogecoin",
+      "symbol": "DOGE",
+      "contract": "",
+      "ledger_decimals": 8,
+      "list_max_decimals": 8,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "solana",
+      "symbol": "SOL",
+      "contract": "",
+      "ledger_decimals": 9,
+      "list_max_decimals": 9,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "cardano",
+      "symbol": "ADA",
+      "contract": "",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "bitcoincash",
+      "symbol": "BCH",
+      "contract": "",
+      "ledger_decimals": 8,
+      "list_max_decimals": 8,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "ton",
+      "symbol": "TON",
+      "contract": "",
+      "ledger_decimals": 9,
+      "list_max_decimals": 9,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "avalanche",
+      "symbol": "AVAX",
+      "contract": "",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "ethereumclassic",
+      "symbol": "ETC",
+      "contract": "",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "litecoin",
+      "symbol": "LTC",
+      "contract": "",
+      "ledger_decimals": 8,
+      "list_max_decimals": 8,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "arbitrum",
+      "symbol": "ETH",
+      "contract": "",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "polygon",
+      "symbol": "POL",
+      "contract": "",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "sui",
+      "symbol": "SUI",
+      "contract": "",
+      "ledger_decimals": 9,
+      "list_max_decimals": 9,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "dash",
+      "symbol": "DASH",
+      "contract": "",
+      "ledger_decimals": 8,
+      "list_max_decimals": 8,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "ecash",
+      "symbol": "XEC",
+      "contract": "",
+      "ledger_decimals": 2,
+      "list_max_decimals": 2,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "base",
+      "symbol": "ETH",
+      "contract": "",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "monero",
+      "symbol": "XMR",
+      "contract": "",
+      "ledger_decimals": 12,
+      "list_max_decimals": 12,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "stellar",
+      "symbol": "XLM",
+      "contract": "",
+      "ledger_decimals": 7,
+      "list_max_decimals": 7,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "hyperevm",
+      "symbol": "HYPE",
+      "contract": "",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "robinhood",
+      "symbol": "ETH",
+      "contract": "",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "bsc",
+      "symbol": "BRZ",
+      "contract": "0x0295afd3d7e86068050d64509e515f2db71b4914",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "ethereum",
+      "symbol": "BRZ",
+      "contract": "0x01d33FD36ec67c6Ada32cf36b31e88EE190B1839",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "ethereum",
+      "symbol": "BNB",
+      "contract": "0xB8c77482e45F1F44dE1745F52C74426C631bDD52",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "arbitrum",
+      "symbol": "BRZ",
+      "contract": "0xa8940698fda5a07abaef4a5ccdf2f1bb525b47a2",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "solana",
+      "symbol": "BRLP",
+      "contract": "7iUmRZ4CexRF1SG1V8Bt8zpCT1BsCqtCawhgX5gCDFAW",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "solana",
+      "symbol": "XRP",
+      "contract": "6UpQcMAb5xMzxc7ZfPaVMgx3KqsvKZdT5U718BzD5We2",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "solana",
+      "symbol": "MON",
+      "contract": "CrAr4RRJMBVwRsZtT62pEhfA9H5utymC2mVx8e7FreP2",
+      "ledger_decimals": 8,
+      "list_max_decimals": 8,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "stellar",
+      "symbol": "USDC",
+      "contract": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+      "ledger_decimals": 7,
+      "list_max_decimals": 7,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "stellar",
+      "symbol": "BRLP",
+      "contract": "BRLP:GDD3ZAU3GHMI44VCMXED2JHJ6ZBO33GQGXAJPNMTASIC24ZMNSQYNPRF",
+      "ledger_decimals": 7,
+      "list_max_decimals": 7,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "stellar",
+      "symbol": "BRZ",
+      "contract": "BRZ:GABMA6FPH3OJXNTGWO7PROF7I5WPQUZOB4BLTBTP4FK6QV7HWISLIEO2",
+      "ledger_decimals": 7,
+      "list_max_decimals": 7,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "tron",
+      "symbol": "USDC",
+      "contract": "TEkxiTehnzSmSe2XqrBj4w32RUN966rdz8",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "ethereum",
+      "symbol": "USDT",
+      "contract": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "tron",
+      "symbol": "USDT",
+      "contract": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "solana",
+      "symbol": "USDT",
+      "contract": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "avalanche",
+      "symbol": "USDT",
+      "contract": "0x9702230a8ea53601f5cd2dc00fdbc13d4df4a8c7",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "ton",
+      "symbol": "USDT",
+      "contract": "EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "ethereum",
+      "symbol": "USDC",
+      "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "arbitrum",
+      "symbol": "USDC",
+      "contract": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "avalanche",
+      "symbol": "USDC",
+      "contract": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "polygon",
+      "symbol": "USDC",
+      "contract": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "solana",
+      "symbol": "USDC",
+      "contract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "sui",
+      "symbol": "USDC",
+      "contract": "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "base",
+      "symbol": "USDC",
+      "contract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "solana",
+      "symbol": "BRZ",
+      "contract": "FtgGSFADXBtroxq8VCausXRr2of47QBf5AS1NtZCu4GD",
+      "ledger_decimals": 4,
+      "list_max_decimals": 4,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "solana",
+      "symbol": "SKR",
+      "contract": "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "solana",
+      "symbol": "USDS",
+      "contract": "USDSwr9ApdHk5bvJKMjzff41FfuX8bSxdKcR81vTwcA",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "solana",
+      "symbol": "PYUSD",
+      "contract": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "solana",
+      "symbol": "EURC",
+      "contract": "HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "solana",
+      "symbol": "LINK",
+      "contract": "LinkhB3afbBKb2EQQu7s7umdZceV3wcvAUJhQAfQ23L",
+      "ledger_decimals": 9,
+      "list_max_decimals": 9,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "solana",
+      "symbol": "JUP",
+      "contract": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "ethereum",
+      "symbol": "USDS",
+      "contract": "0xdC035D45d973E3EC169d2276DDab16f1e407384F",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "ethereum",
+      "symbol": "USDe",
+      "contract": "0x4c9EDD5852cd905f086C759E8383e09bff1E68B3",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "ethereum",
+      "symbol": "RLUSD",
+      "contract": "0x8292bb45bf1ee4d140127049757c2e0ff06317ed",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "ethereum",
+      "symbol": "EURC",
+      "contract": "0x1aBaEA1f7C830bD89Acc67eC4af516284b1bC33c",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "base",
+      "symbol": "USDS",
+      "contract": "0x820C137fa70C8691f0e44Dc420a5e53c168921Dc",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "base",
+      "symbol": "EURC",
+      "contract": "0x60a3E35Cc302bFA44Cb288Bc5a4F316Fdb1adb42",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "base",
+      "symbol": "LINK",
+      "contract": "0x88Fb150BDc53A65fe94Dea0c9BA0a6dAf8C6e196",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "base",
+      "symbol": "BRZ",
+      "contract": "0xE9185Ee218cae427aF7B9764A011bb89FeA761B4",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "base",
+      "symbol": "USDe",
+      "contract": "0x5d3a1Ff2b6BAb83b63cd9AD0787074081a52ef34",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "base",
+      "symbol": "USDT",
+      "contract": "0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "hyperevm",
+      "symbol": "USDC",
+      "contract": "0xb88339CB7199b77E23DB6E890353E22632Ba630f",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "hyperevm",
+      "symbol": "LINK",
+      "contract": "0x1AC2EE68b8d038C982C1E1f73F596927dd70De59",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "arbitrum",
+      "symbol": "ARB",
+      "contract": "0x912CE59144191C1204E64559FE8253a0e49E6548",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "arbitrum",
+      "symbol": "USDT",
+      "contract": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "arbitrum",
+      "symbol": "USDS",
+      "contract": "0x6491c05A82219b8D1479057361ff1654749b876b",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "arbitrum",
+      "symbol": "LINK",
+      "contract": "0xf97f4df75117a78c1A5a0DBb814Af92458539FB4",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "arbitrum",
+      "symbol": "USDe",
+      "contract": "0x5d3a1Ff2b6BAb83b63cd9AD0787074081a52ef34",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "bsc",
+      "symbol": "USDT",
+      "contract": "0x55d398326f99059fF775485246999027B3197955",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "bsc",
+      "symbol": "LINK",
+      "contract": "0x404460C6A5EdE2D891e8297795264fDe62ADBB75",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "bsc",
+      "symbol": "USDC",
+      "contract": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "bsc",
+      "symbol": "USDe",
+      "contract": "0x5d3a1Ff2b6BAb83b63cd9AD0787074081a52ef34",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "bsc",
+      "symbol": "XRP",
+      "contract": "0x1d2f0da169ceb9fc7b3144628db156f3f6c60dbe",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "polygon",
+      "symbol": "USDT",
+      "contract": "0xc2132D05D31c914a87C6611C10748AEb04B58e8F",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "polygon",
+      "symbol": "LINK",
+      "contract": "0xb0897686c545045aFc77CF20eC7A532E3120E0F1",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "polygon",
+      "symbol": "BRZ",
+      "contract": "0x4eD141110F6EeeAbA9A1df36d8c26f684d2475Dc",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "polygon",
+      "symbol": "BRLA",
+      "contract": "0xe6a537a407488807f0bbeb0038b79004f19dddfb",
+      "ledger_decimals": 18,
+      "list_max_decimals": 18,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "ripple",
+      "symbol": "RLUSD",
+      "contract": "524C555344000000000000000000000000000000.rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De",
+      "ledger_decimals": 15,
+      "list_max_decimals": 15,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "ripple",
+      "symbol": "USDC",
+      "contract": "5553444300000000000000000000000000000000.rGm7WCVp9gb4jZHWTEtGUr4dd74z2XuWhE",
+      "ledger_decimals": 15,
+      "list_max_decimals": 15,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "cardano",
+      "symbol": "SNEK",
+      "contract": "279c909f348e533da5808898f87f9a14bb2c3dfbbacccd631d927a3f534e454b",
+      "ledger_decimals": 0,
+      "list_max_decimals": 0,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "cardano",
+      "symbol": "MIN",
+      "contract": "29d222ce763455e3d7a09a665ce554f00ac89d2e99a1a83d267170c64d494e",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "cardano",
+      "symbol": "IAG",
+      "contract": "5d16cc1a177b5d9ba9cfa9793b07e60f1fb70fea1f8aef064415d114494147",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "cardano",
+      "symbol": "WMTX",
+      "contract": "e5a42a1a1d3d1da71b0449663c32798725888d2eb0843c4dabeca05a576f726c644d6f62696c65546f6b656e58",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "cardano",
+      "symbol": "DJED",
+      "contract": "8db269c3ec630e06ae29f74bc39edd1f87c819f1056206e879a1cd61446a65644d6963726f555344",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    },
+    {
+      "network": "robinhood",
+      "symbol": "USDG",
+      "contract": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+      "ledger_decimals": 6,
+      "list_max_decimals": 6,
+      "list_fixed_decimals": false,
+      "detail_and_transfer_precision_unchanged": true,
+      "list_uses_transfer_precision": true
+    }
+  ],
+  "reported_brla_example": {
+    "stored_balance": "5.3740923759023798",
+    "ledger_decimals": 18,
+    "list_pt": "5,3740923759023798 BRLA",
+    "detail_pt": "5,3740923759023798",
+    "atomic_balance_unchanged": "5374092375902379800"
+  },
+  "display_behavior": {
+    "list_and_transfer_precision_identical": true,
+    "coin_amounts_rounded_or_truncated": false,
+    "positive_dust_shown_exactly": true,
+    "trailing_zeros_may_be_omitted_without_changing_quantity": true,
+    "decimal_and_grouping_separators_follow_language": true,
+    "supported_languages": [
+      "pt",
+      "en",
+      "es",
+      "fr",
+      "zh",
+      "ja",
+      "it",
+      "de"
+    ],
+    "list_columns_bounded_to_avoid_balance_overlapping_name": true,
+    "exact_detail_amount_can_wrap": true,
+    "binary_floating_point_used": false
+  },
+  "validation": {
+    "tests_passed": 17,
+    "suites": [
+      {
+        "name": "pub.airlock.AmountTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "pub.airlock.BrlaPolygonTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "pub.airlock.CoinAmountTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "pub.airlock.CoinDisplayRulesTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "pub.airlock.TransferFlowTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "all_assets_by_all_eight_languages": "passed",
+    "android_shared_compilation": "passed",
+    "ios_arm64_shared_compilation": "passed",
+    "referenced_mobile_icons": 53,
+    "icon_paths_png_headers_and_svg_xml": "passed",
+    "hardware_address_and_signing_catalog_checks": "passed",
+    "git_diff_check": "passed",
+    "physical_mobile_run": false,
+    "status": "passed: list precision identical to transfer precision for all registered assets"
+  },
+  "data_erased": false,
+  "storage_schema_changed": false,
+  "chain_decimal_metadata_changed": false,
+  "hardware_flashed": false,
+  "apk_generated": false,
+  "commit_created": false,
+  "rule_metadata_source": [
+    "../shared/src/commonMain/kotlin/pub/airlock/domain/CoinCatalog.kt",
+    "../shared/src/commonMain/kotlin/pub/airlock/domain/Stablecoins.kt"
+  ],
+  "policy": "All list amounts respect the transfer decimals of the registered native coin or exact token contract on its network. No special two-place stablecoin policy and no generic display cap.",
+  "xrpl_issued_note": "The configured app input limit for issued XRPL assets is 15 fractional places. The XRPL protocol uses significant-digit/exponent precision rather than a fixed 15-place token scale. Ledger history keeps exact delivered deltas.",
+  "all_screens_audit": "all-screens-precision-2026-12-06.json"
+}

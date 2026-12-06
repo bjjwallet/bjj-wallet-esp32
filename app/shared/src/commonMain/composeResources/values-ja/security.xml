@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_intro">コールドウォレットは署名用の秘密鍵を保護します。安全な復元用バックアップと、取引ごとの慎重な確認も欠かせません。</string>
+    <string name="security_backup_title">復元フレーズをオフラインで保管</string>
+    <string name="security_backup_body">単語を順番どおりに紙または適切な金属製バックアップに記録します。端末と別の場所に保管し、盗難、火災、水害から守ってください。撮影、オンラインへの保存、共有はしないでください。</string>
+    <string name="security_verify_title">署名する前に確認</string>
+    <string name="security_verify_body">コールドウォレットで送信先アドレス全体、ネットワーク、通貨、金額、手数料を確認します。予期しない要求や確認できない内容は拒否してください。スマートフォンの指示だけで承認しないでください。</string>
+    <string name="security_test_title">新しい送信先には少額でテスト</string>
+    <string name="security_test_body">自分の受取アドレスをハードウェアで確認します。新しい送信先ではネットワークと必要なメモやタグを確認し、最初に少額のテスト送金をしてください。</string>
+    <string name="security_pin_title">アクセスを保護</string>
+    <string name="security_pin_body">アプリとハードウェアには異なる強固な PIN を設定します。使用後は両方をロックし、端末を安全に保管してください。PIN は復元用バックアップの代わりにはなりません。</string>
+    <string name="security_updates_title">公式ソフトウェアを使用</string>
+    <string name="security_updates_body">アプリとファームウェアはプロジェクトの公式配布元から入手します。更新前にバージョンと公開ハッシュを確認してください。予期しないメッセージのダウンロードは利用しないでください。</string>
+    <string name="security_pairing_title">Bluetooth 接続を承認</string>
+    <string name="security_pairing_body">見覚えのあるスマートフォンとのみペアリングします。表示されたコードを比較し、ハードウェアで接続を承認してください。不明な端末は拒否し、ロック解除中のウォレットを放置しないでください。</string>
+    <string name="security_privacy_title">プライバシーを保護</string>
+    <string name="security_privacy_body">公開アドレスや拡張公開鍵から残高や取引の関連性が分かる場合があります。必要なときだけ共有してください。サポート担当者にも復元フレーズ、送金用秘密鍵、PIN は渡さないでください。</string>
+    <string name="security_recovery_title">紛失や故障に備える</string>
+    <string name="security_recovery_body">必要になる前に、バックアップが完全で判読できることを確認します。復元は信頼できるハードウェアだけで行ってください。バックアップのテストのために唯一動作しているウォレットを消去しないでください。</string>
+    <string name="security_sources">参考資料 · 英語の情報源</string>
+    <string name="security_close">閉じる</string>
+</resources>

@@ -31,7 +31,7 @@ inline constexpr AddressCatalogEntry address_catalog[] = {
     {"Ethereum Classic", "Ethereum Classic", "ETC", false, {}},
     {"Litecoin", "Litecoin", "LTC", true, {}},
     {"Arbitrum One", "Arbitrum", "ETH", false, {{{"BRZ", false}, {"USDC", false}, {"ARB", false}, {"USDT", false}, {"USDS", false}, {"LINK", false}, {"USDe", false}}}},
-    {"Polygon PoS", "Polygon", "POL", false, {{{"USDC", false}, {"USDT", false}, {"LINK", false}, {"BRZ", false}}}},
+    {"Polygon PoS", "Polygon", "POL", false, {{{"USDC", false}, {"USDT", false}, {"LINK", false}, {"BRZ", false}, {"BRLA", false}}}},
     {"Sui", "Sui", "SUI", false, {{{"USDC", false}}}},
     {"Dash", "Dash", "DASH", true, {}},
     {"eCash", "eCash", "XEC", true, {}},

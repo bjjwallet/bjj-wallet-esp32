@@ -74,7 +74,7 @@ internal fun WalletContent(state: WalletUiState, vm: WalletViewModel, actions: A
                 Screen.SEND,
                 Screen.CONFIRM -> TransferScreen(state, vm, actions)
                 Screen.DEVICE -> DeviceScreen(state, vm)
-                Screen.SETTINGS -> SettingsScreen(state, vm, actions)
+                Screen.SETTINGS -> SettingsScreen(state, vm)
                 else -> Unit
             }
         }
@@ -458,9 +458,27 @@ private fun MoneroSyncScreen(state: WalletUiState, vm: WalletViewModel) {
                 if (state.isMoneroBalancePending(asset.coin)) {
                     Text(stringResource(Res.string.monero_scan_pending))
                 } else {
-                    Text(stringResource(Res.string.monero_total_balance, asset.balance))
+                    Text(
+                        stringResource(
+                            Res.string.monero_total_balance,
+                            CoinAmount.display(
+                                asset.balance,
+                                asset.decimals,
+                                LocalAppLanguage.current.code,
+                            ),
+                        )
+                    )
                     asset.unlockedBalance?.let {
-                        Text(stringResource(Res.string.monero_unlocked_balance, it))
+                        Text(
+                            stringResource(
+                                Res.string.monero_unlocked_balance,
+                                CoinAmount.display(
+                                    it,
+                                    asset.decimals,
+                                    LocalAppLanguage.current.code,
+                                ),
+                            )
+                        )
                     }
                 }
             }
@@ -687,15 +705,15 @@ private fun AccountsScreen(state: WalletUiState, vm: WalletViewModel) {
                                         val amount =
                                             if (account.pendingPublicData || balancePending) "—"
                                             else
-                                                Amount.display(
-                                                    currencyBalance(native),
-                                                    native.firstOrNull()?.decimals ?: 8,
+                                                CoinAmount.display(
+                                                    Amount.display(
+                                                        currencyBalance(native),
+                                                        CoinCatalog.get(account.coin).decimals,
+                                                    ),
+                                                    CoinCatalog.get(account.coin).decimals,
+                                                    LocalAppLanguage.current.code,
                                                 )
-                                        Text(
-                                            "$amount ${account.symbol}",
-                                            fontSize = 15.sp,
-                                            maxLines = 1,
-                                        )
+                                        Text("$amount ${account.symbol}", fontSize = 15.sp)
                                     }
                                     if (account.enabled && account.pendingPublicData)
                                         Text(
@@ -927,10 +945,8 @@ private fun AssetsScreen(state: WalletUiState, vm: WalletViewModel) {
     val rows =
         currencies.filter { assets ->
             val asset = assets.first()
-            val min =
-                runCatching { Amount.atomic(minimum.ifBlank { "0" }, asset.decimals) }
-                    .getOrDefault("0")
-            Amount.compare(currencyBalance(assets), min) >= 0 &&
+            val balance = Amount.display(currencyBalance(assets), asset.decimals)
+            Amount.compareDecimal(balance, minimum.ifBlank { "0" }) >= 0 &&
                 (asset.name.contains(query, true) ||
                     asset.symbol.contains(query, true) ||
                     assets.any { it.address.contains(query, true) })
@@ -1048,10 +1064,24 @@ private fun AssetsScreen(state: WalletUiState, vm: WalletViewModel) {
                                     maxLines = 1,
                                 )
                         }
-                        Column(horizontalAlignment = Alignment.End) {
-                            val balance = Amount.display(currencyBalance(assets), asset.decimals)
-                            Text("$balance ${asset.symbol}", fontSize = 14.sp)
-                            Text("≈ $${state.usd(assets)}", color = AirLockGrey, fontSize = 12.sp)
+                        Column(Modifier.weight(1f), horizontalAlignment = Alignment.End) {
+                            val balance =
+                                CoinAmount.summary(
+                                    Amount.display(currencyBalance(assets), asset.decimals),
+                                    asset,
+                                    LocalAppLanguage.current.code,
+                                )
+                            Text(
+                                "$balance ${asset.symbol}",
+                                fontSize = 14.sp,
+                                textAlign = TextAlign.End,
+                            )
+                            Text(
+                                "≈ $${state.usd(assets)}",
+                                color = AirLockGrey,
+                                fontSize = 12.sp,
+                                textAlign = TextAlign.End,
+                            )
                         }
                     }
                 }
@@ -1113,7 +1143,7 @@ private fun AssetsScreen(state: WalletUiState, vm: WalletViewModel) {
                         draftMinimum = it
                         error = null
                     },
-                    all.firstOrNull()?.decimals ?: 8,
+                    all.maxOfOrNull { it.decimals } ?: CoinCatalog.get(account.coin).decimals,
                     language,
                     stringResource(Res.string.assets_min_balance),
                 )
@@ -1139,7 +1169,8 @@ private fun AssetsScreen(state: WalletUiState, vm: WalletViewModel) {
                                 val canonical =
                                     DecimalInput.canonical(
                                         draftMinimum.ifBlank { "0" },
-                                        all.firstOrNull()?.decimals ?: 8,
+                                        all.maxOfOrNull { it.decimals }
+                                            ?: CoinCatalog.get(account.coin).decimals,
                                     )
                                 query = draftQuery
                                 minimum = canonical
@@ -1157,8 +1188,13 @@ private fun AssetsScreen(state: WalletUiState, vm: WalletViewModel) {
         }
 }
 
-private fun currencyBalance(assets: List<Asset>): String =
-    assets.fold("0") { sum, asset -> Amount.add(sum, Amount.atomic(asset.balance, asset.decimals)) }
+internal fun currencyBalance(assets: List<Asset>): String =
+    assets.fold("0") { sum, asset ->
+        // Old cached balances may have redundant trailing zeros. Normalize only the display
+        // copy; nonzero digits beyond the asset precision must still be rejected.
+        val exact = CoinAmount.display(asset.balance, asset.decimals, "en")
+        Amount.add(sum, Amount.atomic(exact, asset.decimals))
+    }
 
 @Composable
 private fun AssetScreen(state: WalletUiState, vm: WalletViewModel, actions: AddressActions) {
@@ -1235,7 +1271,15 @@ private fun AssetScreen(state: WalletUiState, vm: WalletViewModel, actions: Addr
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            if (state.isMoneroBalancePending(asset.coin)) "—" else asset.balance,
+                            if (state.isMoneroBalancePending(asset.coin)) "—"
+                            else
+                                CoinAmount.display(
+                                    asset.balance,
+                                    asset.decimals,
+                                    LocalAppLanguage.current.code,
+                                ),
+                            modifier = Modifier.weight(1f, false),
+                            textAlign = TextAlign.Center,
                             color = Color.White,
                             fontSize = 32.sp,
                             fontWeight = FontWeight.Bold,
@@ -1271,7 +1315,14 @@ private fun AssetScreen(state: WalletUiState, vm: WalletViewModel, actions: Addr
                 if (asset.coin == "monero")
                     asset.unlockedBalance?.let {
                         Text(
-                            stringResource(Res.string.monero_unlocked_balance, it),
+                            stringResource(
+                                Res.string.monero_unlocked_balance,
+                                CoinAmount.display(
+                                    it,
+                                    asset.decimals,
+                                    LocalAppLanguage.current.code,
+                                ),
+                            ),
                             color = Color.White,
                             modifier = Modifier.padding(bottom = 8.dp),
                         )
@@ -1345,62 +1396,35 @@ private fun AssetScreen(state: WalletUiState, vm: WalletViewModel, actions: Addr
         val historyIds = state.selectedCurrencyAssets.map { it.id }.toSet() + asset.id
         val localTransfers = state.transfers.filter { it.assetId in historyIds }.reversed()
         val moralis =
-            !state.simulated &&
-                state.networkSettings.preferred == NetworkProvider.MORALIS &&
-                asset.coin != "monero"
+            state.networkSettings.preferred == NetworkProvider.MORALIS &&
+                ProviderCoverage.canReadHistory(NetworkProvider.MORALIS, asset)
         val moralisHasMore =
-            moralis && historyIds.any { state.moralisHistory[it]?.nextCursor != null }
+            historyIds.any {
+                state.moralisHistory[it]?.nextCursor != null ||
+                    state.chainHistory[it]?.nextCursor != null
+            }
         val moralisFailure =
-            if (moralis)
-                historyIds.firstNotNullOfOrNull {
-                    state.moralisHistoryErrors[it] ?: state.failedBalances[it]
-                }
-            else null
-        val transfers =
-            if (moralis) {
-                if (moralisFailure != null) {
-                    Text(
-                        stringResource(moralisFailure.resource),
-                        Modifier.padding(horizontal = 16.dp),
-                        color = MaterialTheme.colorScheme.error,
-                    )
-                    TextButton(
-                        onClick = vm::refreshSelectedMoralisAsset,
-                        enabled = !state.busy,
-                        modifier = Modifier.padding(horizontal = 8.dp),
-                    ) {
-                        Text(stringResource(Res.string.network_retry))
-                    }
-                }
-                if (!ProviderCoverage.canReadHistory(NetworkProvider.MORALIS, asset)) {
-                    Text(
-                        stringResource(Res.string.network_moralis_history_unsupported),
-                        Modifier.padding(horizontal = 16.dp),
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
-                val remote = historyIds.flatMap { state.moralisHistory[it]?.transfers.orEmpty() }
-                val indexedHashes = remote.map { it.id.substringBefore(':') }.toSet()
-                remote + localTransfers.filterNot { it.id.lowercase() in indexedHashes }
-            } else if (asset.coin == "ecash") {
-                val failure = state.failedBalances[asset.id]
-                if (failure != null)
-                    Text(
-                        stringResource(failure.resource),
-                        Modifier.padding(horizontal = 16.dp),
-                        color = MaterialTheme.colorScheme.error,
-                    )
-                historyIds.flatMap { state.ecashHistory[it].orEmpty() } + localTransfers
-            } else localTransfers
+            historyIds.firstNotNullOfOrNull {
+                state.historyErrors[it] ?: state.moralisHistoryErrors[it]
+            }
+        moralisFailure?.let {
+            Text(
+                stringResource(it.resource),
+                Modifier.padding(horizontal = 16.dp),
+                color = MaterialTheme.colorScheme.error,
+            )
+        }
+        val remote =
+            historyIds.flatMap { id ->
+                if (asset.coin == "ecash")
+                    state.chainHistory[id]?.transfers ?: state.ecashHistory[id].orEmpty()
+                else if (moralis) state.moralisHistory[id]?.transfers.orEmpty()
+                else state.chainHistory[id]?.transfers.orEmpty()
+            }
+        val transfers = TransferHistory.merge(localTransfers, remote)
         Box(Modifier.weight(1f).fillMaxWidth()) {
             if (transfers.isEmpty()) {
-                if (
-                    !moralis ||
-                        (!state.busy &&
-                            !moralisHasMore &&
-                            moralisFailure == null &&
-                            ProviderCoverage.canReadHistory(NetworkProvider.MORALIS, asset))
-                ) {
+                if (!state.busy && !moralisHasMore && moralisFailure == null) {
                     Column(
                         Modifier.fillMaxWidth().padding(top = 52.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -1421,16 +1445,24 @@ private fun AssetScreen(state: WalletUiState, vm: WalletViewModel, actions: Addr
                 }
             } else
                 LazyColumn {
-                    items(transfers, key = { it.id }) { tx ->
+                    items(transfers, key = { "${it.assetId}:${it.id}" }) { tx ->
                         ListItem(
                             colors = ListItemDefaults.colors(containerColor = PageGrey),
                             headlineContent = {
-                                Text(
-                                    stringResource(
-                                        if (tx.incoming) Res.string.asset_detail_page_btn_receive
-                                        else Res.string.asset_detail_page_btn_send
+                                Column {
+                                    Text(
+                                        stringResource(
+                                            if (tx.incoming)
+                                                Res.string.asset_detail_page_btn_receive
+                                            else Res.string.asset_detail_page_btn_send
+                                        )
                                     )
-                                )
+                                    Text(
+                                        "${if (tx.incoming) "+" else "−"}${CoinAmount.history(tx.amount, LocalAppLanguage.current.code)} ${asset.symbol}",
+                                        modifier = Modifier.fillMaxWidth(),
+                                        color = AirLockGreen,
+                                    )
+                                }
                             },
                             supportingContent = {
                                 Column {
@@ -1463,12 +1495,6 @@ private fun AssetScreen(state: WalletUiState, vm: WalletViewModel, actions: Addr
                                     tint = AirLockGreen,
                                 )
                             },
-                            trailingContent = {
-                                Text(
-                                    "${if (tx.incoming) "+" else "−"}${tx.amount}",
-                                    color = AirLockGreen,
-                                )
-                            },
                         )
                         HorizontalDivider(color = LineGrey)
                     }
@@ -1476,7 +1502,7 @@ private fun AssetScreen(state: WalletUiState, vm: WalletViewModel, actions: Addr
         }
         if (moralisHasMore) {
             TextButton(
-                onClick = vm::loadMoreMoralisHistory,
+                onClick = vm::loadMoreTransactions,
                 enabled = !state.busy,
                 modifier = Modifier.padding(horizontal = 8.dp),
             ) {
@@ -1673,7 +1699,7 @@ private fun TransferScreen(state: WalletUiState, vm: WalletViewModel, actions: A
                 DetailValue(stringResource(Res.string.transfer_source), asset.address)
                 DetailValue(
                     stringResource(Res.string.transfer_recipient_amount),
-                    "${DecimalInput.display(quote.amount, language)} ${asset.symbol}",
+                    "${CoinAmount.display(quote.amount, asset.decimals, language)} ${asset.symbol}",
                 )
                 DetailValue(
                     stringResource(Res.string.transaction_input_to_label),
@@ -1687,12 +1713,12 @@ private fun TransferScreen(state: WalletUiState, vm: WalletViewModel, actions: A
                             else -> Res.string.network_max_fee
                         }
                     ),
-                    "${DecimalInput.display(quote.fee, language)} ${quote.feeCurrency.symbol}",
+                    "${CoinAmount.display(quote.fee, quote.feeCurrency.decimals, language)} ${quote.feeCurrency.symbol}",
                 )
                 quote.utxoPlan?.let { plan ->
                     DetailValue(
                         stringResource(Res.string.utxo_change),
-                        "${DecimalInput.display(Amount.display(plan.change.toString(), asset.decimals), language)} ${asset.symbol}",
+                        "${CoinAmount.display(Amount.display(plan.change.toString(), asset.decimals), asset.decimals, language)} ${asset.symbol}",
                     )
                     if (plan.change > 0 && plan.changeAddress != asset.address)
                         DetailValue(
@@ -1707,10 +1733,11 @@ private fun TransferScreen(state: WalletUiState, vm: WalletViewModel, actions: A
                 quote.cardanoPlan
                     ?.takeIf { it.change > 0 }
                     ?.let { plan ->
-                        val change = Amount.display(plan.change.toString(), 6)
+                        val native = CoinCatalog.get("cardano")
+                        val change = Amount.display(plan.change.toString(), native.decimals)
                         DetailValue(
                             stringResource(Res.string.utxo_change),
-                            "${DecimalInput.display(change, language)} ADA",
+                            "${CoinAmount.display(change, native.decimals, language)} ${native.symbol}",
                         )
                     }
                 if (quote.evmPlan?.l1Fee != null)
@@ -1749,7 +1776,7 @@ private fun TransferScreen(state: WalletUiState, vm: WalletViewModel, actions: A
                     Text(
                         stringResource(
                             Res.string.send_available,
-                            DecimalInput.display(available, language),
+                            CoinAmount.display(available, asset.decimals, language),
                             asset.symbol,
                         ),
                         modifier = Modifier.weight(1f),
@@ -1811,7 +1838,11 @@ private fun TransferScreen(state: WalletUiState, vm: WalletViewModel, actions: A
                     Text(
                         stringResource(
                             Res.string.transfer_fee_balance,
-                            DecimalInput.display(feeAsset?.balance ?: "0", language),
+                            CoinAmount.display(
+                                feeAsset?.balance ?: "0",
+                                CoinCatalog.get(asset.coin).decimals,
+                                language,
+                            ),
                             CoinCatalog.get(asset.coin).symbol,
                         ),
                         color = AirLockGrey,
@@ -1957,7 +1988,10 @@ private fun TransferSourceSelector(state: WalletUiState, vm: WalletViewModel) {
                         text = {
                             Column {
                                 Text(source.address, fontSize = 12.sp)
-                                Text("${source.balance} ${source.symbol}", fontSize = 12.sp)
+                                Text(
+                                    "${CoinAmount.display(source.balance, source.decimals, LocalAppLanguage.current.code)} ${source.symbol}",
+                                    fontSize = 12.sp,
+                                )
                             }
                         },
                         onClick = {
@@ -2090,10 +2124,14 @@ private fun DeviceScreen(state: WalletUiState, vm: WalletViewModel) {
                 )
             },
             confirmButton = {
+<<<<<<< Updated upstream
                 TextButton(
                     enabled = !state.busy,
                     onClick = vm::confirmDeviceCommand,
                 ) {
+=======
+                TextButton(enabled = !state.busy, onClick = vm::confirmDeviceCommand) {
+>>>>>>> Stashed changes
                     Text(stringResource(Res.string.common_ok))
                 }
             },
@@ -2142,7 +2180,7 @@ private fun DeviceRow(
 }
 
 @Composable
-private fun SettingsScreen(state: WalletUiState, vm: WalletViewModel, actions: AddressActions) {
+private fun SettingsScreen(state: WalletUiState, vm: WalletViewModel) {
     val uri = LocalUriHandler.current
     var dialog by remember { mutableStateOf<String?>(null) }
     Column(Modifier.fillMaxSize()) {
@@ -2212,21 +2250,12 @@ private fun SettingsScreen(state: WalletUiState, vm: WalletViewModel, actions: A
             }
             HorizontalDivider(Modifier.padding(vertical = 16.dp), color = LineGrey)
             SettingsRow(
-                null,
-                Color(0xFF009688),
-                stringResource(Res.string.me_page_list_export_title),
-                stringResource(Res.string.settings_export_caption),
-                Res.drawable.bi_export,
-            ) {
-                dialog = "export"
-            }
-            SettingsRow(
                 Icons.Default.AdminPanelSettings,
                 Color(0xFF2196F3),
                 stringResource(Res.string.settings_security),
                 stringResource(Res.string.settings_security_caption),
             ) {
-                uri.openUri("https://www.airlock.pub/docs/en/security")
+                dialog = "security"
             }
             SettingsRow(
                 Icons.Default.MenuBook,
@@ -2235,7 +2264,7 @@ private fun SettingsScreen(state: WalletUiState, vm: WalletViewModel, actions: A
                 stringResource(Res.string.settings_docs_caption),
                 external = true,
             ) {
-                uri.openUri("https://www.airlock.pub/docs/en/app")
+                uri.openUri("https://github.com/bjjwallet/bjj-wallet-esp32")
             }
             SettingsRow(
                 null,
@@ -2245,7 +2274,7 @@ private fun SettingsScreen(state: WalletUiState, vm: WalletViewModel, actions: A
                 Res.drawable.bi_github,
                 true,
             ) {
-                uri.openUri("https://github.com/airlock-wallet/airlock")
+                uri.openUri("https://github.com/bjjwallet/bjj-wallet-esp32/tree/main/app")
             }
             HorizontalDivider(Modifier.padding(vertical = 16.dp), color = LineGrey)
             SettingsRow(
@@ -2254,7 +2283,7 @@ private fun SettingsScreen(state: WalletUiState, vm: WalletViewModel, actions: A
                 stringResource(Res.string.me_page_list_privacy),
                 stringResource(Res.string.me_page_list_privacy_caption),
             ) {
-                uri.openUri("https://www.airlock.pub/docs/en/privacy")
+                uri.openUri("https://bjj-wallet.xyz/")
             }
             SettingsRow(
                 Icons.Default.Gavel,
@@ -2262,7 +2291,7 @@ private fun SettingsScreen(state: WalletUiState, vm: WalletViewModel, actions: A
                 stringResource(Res.string.settings_terms),
                 stringResource(Res.string.settings_terms_caption),
             ) {
-                uri.openUri("https://www.airlock.pub/docs/en/terms")
+                uri.openUri("https://bjj-wallet.xyz/")
             }
             Text(
                 "0.1.0",
@@ -2321,7 +2350,7 @@ private fun SettingsScreen(state: WalletUiState, vm: WalletViewModel, actions: A
                 vm.changePin(old, new)
                 dialog = null
             }
-        "export" -> PublicKeyExport(state, actions) { dialog = null }
+        "security" -> SecurityPracticesSheet { dialog = null }
     }
 }
 

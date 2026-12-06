@@ -1,0 +1,901 @@
+{
+  "date": "2026-12-06",
+  "scope": "Shared Android/iOS mobile code only; no hardware changes in this correction.",
+  "assets_reviewed": 87,
+  "native_coins": [
+    {
+      "coin": "bitcoin",
+      "symbol": "BTC",
+      "decimals": 8,
+      "expected_decimals": 8,
+      "status": "match"
+    },
+    {
+      "coin": "ethereum",
+      "symbol": "ETH",
+      "decimals": 18,
+      "expected_decimals": 18,
+      "status": "match"
+    },
+    {
+      "coin": "tron",
+      "symbol": "TRX",
+      "decimals": 6,
+      "expected_decimals": 6,
+      "status": "match"
+    },
+    {
+      "coin": "bsc",
+      "symbol": "BNB",
+      "decimals": 18,
+      "expected_decimals": 18,
+      "status": "match"
+    },
+    {
+      "coin": "ripple",
+      "symbol": "XRP",
+      "decimals": 6,
+      "expected_decimals": 6,
+      "status": "match"
+    },
+    {
+      "coin": "dogecoin",
+      "symbol": "DOGE",
+      "decimals": 8,
+      "expected_decimals": 8,
+      "status": "match"
+    },
+    {
+      "coin": "solana",
+      "symbol": "SOL",
+      "decimals": 9,
+      "expected_decimals": 9,
+      "status": "match"
+    },
+    {
+      "coin": "cardano",
+      "symbol": "ADA",
+      "decimals": 6,
+      "expected_decimals": 6,
+      "status": "match"
+    },
+    {
+      "coin": "bitcoincash",
+      "symbol": "BCH",
+      "decimals": 8,
+      "expected_decimals": 8,
+      "status": "match"
+    },
+    {
+      "coin": "ton",
+      "symbol": "TON",
+      "decimals": 9,
+      "expected_decimals": 9,
+      "status": "match"
+    },
+    {
+      "coin": "avalanche",
+      "symbol": "AVAX",
+      "decimals": 18,
+      "expected_decimals": 18,
+      "status": "match"
+    },
+    {
+      "coin": "ethereumclassic",
+      "symbol": "ETC",
+      "decimals": 18,
+      "expected_decimals": 18,
+      "status": "match"
+    },
+    {
+      "coin": "litecoin",
+      "symbol": "LTC",
+      "decimals": 8,
+      "expected_decimals": 8,
+      "status": "match"
+    },
+    {
+      "coin": "arbitrum",
+      "symbol": "ETH",
+      "decimals": 18,
+      "expected_decimals": 18,
+      "status": "match"
+    },
+    {
+      "coin": "polygon",
+      "symbol": "POL",
+      "decimals": 18,
+      "expected_decimals": 18,
+      "status": "match"
+    },
+    {
+      "coin": "sui",
+      "symbol": "SUI",
+      "decimals": 9,
+      "expected_decimals": 9,
+      "status": "match"
+    },
+    {
+      "coin": "dash",
+      "symbol": "DASH",
+      "decimals": 8,
+      "expected_decimals": 8,
+      "status": "match"
+    },
+    {
+      "coin": "ecash",
+      "symbol": "XEC",
+      "decimals": 2,
+      "expected_decimals": 2,
+      "status": "match"
+    },
+    {
+      "coin": "base",
+      "symbol": "ETH",
+      "decimals": 18,
+      "expected_decimals": 18,
+      "status": "match"
+    },
+    {
+      "coin": "monero",
+      "symbol": "XMR",
+      "decimals": 12,
+      "expected_decimals": 12,
+      "status": "match"
+    },
+    {
+      "coin": "stellar",
+      "symbol": "XLM",
+      "decimals": 7,
+      "expected_decimals": 7,
+      "status": "match"
+    },
+    {
+      "coin": "hyperevm",
+      "symbol": "HYPE",
+      "decimals": 18,
+      "expected_decimals": 18,
+      "status": "match"
+    },
+    {
+      "coin": "robinhood",
+      "symbol": "ETH",
+      "decimals": 18,
+      "expected_decimals": 18,
+      "status": "match"
+    }
+  ],
+  "tokens": [
+    {
+      "coin": "bsc",
+      "symbol": "BRZ",
+      "contract": "0x0295afd3d7e86068050d64509e515f2db71b4914",
+      "decimals": 18,
+      "actual_decimals": 18,
+      "status": "match",
+      "source": "https://bsc-rpc.publicnode.com"
+    },
+    {
+      "coin": "ethereum",
+      "symbol": "BRZ",
+      "contract": "0x01d33FD36ec67c6Ada32cf36b31e88EE190B1839",
+      "decimals": 18,
+      "actual_decimals": 18,
+      "status": "match",
+      "source": "https://ethereum-rpc.publicnode.com"
+    },
+    {
+      "coin": "ethereum",
+      "symbol": "BNB",
+      "contract": "0xB8c77482e45F1F44dE1745F52C74426C631bDD52",
+      "decimals": 18,
+      "actual_decimals": 18,
+      "status": "match",
+      "source": "https://ethereum-rpc.publicnode.com"
+    },
+    {
+      "coin": "arbitrum",
+      "symbol": "BRZ",
+      "contract": "0xa8940698fda5a07abaef4a5ccdf2f1bb525b47a2",
+      "decimals": 18,
+      "actual_decimals": 18,
+      "status": "match",
+      "source": "https://arbitrum-one-rpc.publicnode.com"
+    },
+    {
+      "coin": "solana",
+      "symbol": "BRLP",
+      "contract": "7iUmRZ4CexRF1SG1V8Bt8zpCT1BsCqtCawhgX5gCDFAW",
+      "decimals": 6,
+      "status": "match",
+      "source": "https://api.mainnet-beta.solana.com",
+      "actual_decimals": 6
+    },
+    {
+      "coin": "solana",
+      "symbol": "XRP",
+      "contract": "6UpQcMAb5xMzxc7ZfPaVMgx3KqsvKZdT5U718BzD5We2",
+      "decimals": 6,
+      "status": "match",
+      "source": "https://api.mainnet-beta.solana.com",
+      "actual_decimals": 6
+    },
+    {
+      "coin": "solana",
+      "symbol": "MON",
+      "contract": "CrAr4RRJMBVwRsZtT62pEhfA9H5utymC2mVx8e7FreP2",
+      "decimals": 8,
+      "status": "match",
+      "source": "https://api.mainnet-beta.solana.com",
+      "actual_decimals": 8
+    },
+    {
+      "coin": "stellar",
+      "symbol": "USDC",
+      "contract": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+      "decimals": 7,
+      "actual_decimals": 7,
+      "status": "match",
+      "source": "https://developers.stellar.org/docs/learn/fundamentals/stellar-data-structures/assets"
+    },
+    {
+      "coin": "stellar",
+      "symbol": "BRLP",
+      "contract": "BRLP:GDD3ZAU3GHMI44VCMXED2JHJ6ZBO33GQGXAJPNMTASIC24ZMNSQYNPRF",
+      "decimals": 7,
+      "actual_decimals": 7,
+      "status": "match",
+      "source": "https://developers.stellar.org/docs/learn/fundamentals/stellar-data-structures/assets"
+    },
+    {
+      "coin": "stellar",
+      "symbol": "BRZ",
+      "contract": "BRZ:GABMA6FPH3OJXNTGWO7PROF7I5WPQUZOB4BLTBTP4FK6QV7HWISLIEO2",
+      "decimals": 7,
+      "actual_decimals": 7,
+      "status": "match",
+      "source": "https://developers.stellar.org/docs/learn/fundamentals/stellar-data-structures/assets"
+    },
+    {
+      "coin": "tron",
+      "symbol": "USDC",
+      "contract": "TEkxiTehnzSmSe2XqrBj4w32RUN966rdz8",
+      "decimals": 6,
+      "actual_decimals": 6,
+      "status": "match",
+      "source": "https://api.trongrid.io/wallet/triggerconstantcontract"
+    },
+    {
+      "coin": "ethereum",
+      "symbol": "USDT",
+      "contract": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "decimals": 6,
+      "actual_decimals": 6,
+      "status": "match",
+      "source": "https://ethereum-rpc.publicnode.com"
+    },
+    {
+      "coin": "tron",
+      "symbol": "USDT",
+      "contract": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+      "decimals": 6,
+      "actual_decimals": 6,
+      "status": "match",
+      "source": "https://api.trongrid.io/wallet/triggerconstantcontract"
+    },
+    {
+      "coin": "solana",
+      "symbol": "USDT",
+      "contract": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "decimals": 6,
+      "status": "match",
+      "source": "https://api.mainnet-beta.solana.com",
+      "actual_decimals": 6
+    },
+    {
+      "coin": "avalanche",
+      "symbol": "USDT",
+      "contract": "0x9702230a8ea53601f5cd2dc00fdbc13d4df4a8c7",
+      "decimals": 6,
+      "actual_decimals": 6,
+      "status": "match",
+      "source": "https://avalanche-c-chain-rpc.publicnode.com"
+    },
+    {
+      "coin": "ton",
+      "symbol": "USDT",
+      "contract": "EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs",
+      "decimals": 6,
+      "actual_decimals": 6,
+      "status": "match",
+      "source": "https://tonapi.io/v2/jettons/EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs"
+    },
+    {
+      "coin": "ethereum",
+      "symbol": "USDC",
+      "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "decimals": 6,
+      "actual_decimals": 6,
+      "status": "match",
+      "source": "https://ethereum-rpc.publicnode.com"
+    },
+    {
+      "coin": "arbitrum",
+      "symbol": "USDC",
+      "contract": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+      "decimals": 6,
+      "actual_decimals": 6,
+      "status": "match",
+      "source": "https://arbitrum-one-rpc.publicnode.com"
+    },
+    {
+      "coin": "avalanche",
+      "symbol": "USDC",
+      "contract": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+      "decimals": 6,
+      "actual_decimals": 6,
+      "status": "match",
+      "source": "https://avalanche-c-chain-rpc.publicnode.com"
+    },
+    {
+      "coin": "polygon",
+      "symbol": "USDC",
+      "contract": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "decimals": 6,
+      "actual_decimals": 6,
+      "status": "match",
+      "source": "https://polygon-bor-rpc.publicnode.com"
+    },
+    {
+      "coin": "solana",
+      "symbol": "USDC",
+      "contract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "decimals": 6,
+      "status": "match",
+      "source": "https://api.mainnet-beta.solana.com",
+      "actual_decimals": 6
+    },
+    {
+      "coin": "sui",
+      "symbol": "USDC",
+      "contract": "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+      "decimals": 6,
+      "status": "match",
+      "source": "https://graphql.mainnet.sui.io/graphql",
+      "actual_decimals": 6
+    },
+    {
+      "coin": "base",
+      "symbol": "USDC",
+      "contract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "decimals": 6,
+      "actual_decimals": 6,
+      "status": "match",
+      "source": "https://base-rpc.publicnode.com"
+    },
+    {
+      "coin": "solana",
+      "symbol": "BRZ",
+      "contract": "FtgGSFADXBtroxq8VCausXRr2of47QBf5AS1NtZCu4GD",
+      "decimals": 4,
+      "status": "match",
+      "source": "https://api.mainnet-beta.solana.com",
+      "actual_decimals": 4
+    },
+    {
+      "coin": "solana",
+      "symbol": "SKR",
+      "contract": "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
+      "decimals": 6,
+      "status": "match",
+      "source": "https://api.mainnet-beta.solana.com",
+      "actual_decimals": 6
+    },
+    {
+      "coin": "solana",
+      "symbol": "USDS",
+      "contract": "USDSwr9ApdHk5bvJKMjzff41FfuX8bSxdKcR81vTwcA",
+      "decimals": 6,
+      "status": "match",
+      "source": "https://api.mainnet-beta.solana.com",
+      "actual_decimals": 6
+    },
+    {
+      "coin": "solana",
+      "symbol": "PYUSD",
+      "contract": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+      "decimals": 6,
+      "status": "match",
+      "source": "https://api.mainnet-beta.solana.com",
+      "actual_decimals": 6
+    },
+    {
+      "coin": "solana",
+      "symbol": "EURC",
+      "contract": "HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr",
+      "decimals": 6,
+      "status": "match",
+      "source": "https://api.mainnet-beta.solana.com",
+      "actual_decimals": 6
+    },
+    {
+      "coin": "solana",
+      "symbol": "LINK",
+      "contract": "LinkhB3afbBKb2EQQu7s7umdZceV3wcvAUJhQAfQ23L",
+      "decimals": 9,
+      "status": "match",
+      "source": "https://api.mainnet-beta.solana.com",
+      "actual_decimals": 9
+    },
+    {
+      "coin": "solana",
+      "symbol": "JUP",
+      "contract": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "decimals": 6,
+      "status": "match",
+      "source": "https://api.mainnet-beta.solana.com",
+      "actual_decimals": 6
+    },
+    {
+      "coin": "ethereum",
+      "symbol": "USDS",
+      "contract": "0xdC035D45d973E3EC169d2276DDab16f1e407384F",
+      "decimals": 18,
+      "actual_decimals": 18,
+      "status": "match",
+      "source": "https://ethereum-rpc.publicnode.com"
+    },
+    {
+      "coin": "ethereum",
+      "symbol": "USDe",
+      "contract": "0x4c9EDD5852cd905f086C759E8383e09bff1E68B3",
+      "decimals": 18,
+      "actual_decimals": 18,
+      "status": "match",
+      "source": "https://ethereum-rpc.publicnode.com"
+    },
+    {
+      "coin": "ethereum",
+      "symbol": "RLUSD",
+      "contract": "0x8292bb45bf1ee4d140127049757c2e0ff06317ed",
+      "decimals": 18,
+      "actual_decimals": 18,
+      "status": "match",
+      "source": "https://ethereum-rpc.publicnode.com"
+    },
+    {
+      "coin": "ethereum",
+      "symbol": "EURC",
+      "contract": "0x1aBaEA1f7C830bD89Acc67eC4af516284b1bC33c",
+      "decimals": 6,
+      "actual_decimals": 6,
+      "status": "match",
+      "source": "https://ethereum-rpc.publicnode.com"
+    },
+    {
+      "coin": "base",
+      "symbol": "USDS",
+      "contract": "0x820C137fa70C8691f0e44Dc420a5e53c168921Dc",
+      "decimals": 18,
+      "actual_decimals": 18,
+      "status": "match",
+      "source": "https://base-rpc.publicnode.com"
+    },
+    {
+      "coin": "base",
+      "symbol": "EURC",
+      "contract": "0x60a3E35Cc302bFA44Cb288Bc5a4F316Fdb1adb42",
+      "decimals": 6,
+      "actual_decimals": 6,
+      "status": "match",
+      "source": "https://base-rpc.publicnode.com"
+    },
+    {
+      "coin": "base",
+      "symbol": "LINK",
+      "contract": "0x88Fb150BDc53A65fe94Dea0c9BA0a6dAf8C6e196",
+      "decimals": 18,
+      "actual_decimals": 18,
+      "status": "match",
+      "source": "https://base-rpc.publicnode.com"
+    },
+    {
+      "coin": "base",
+      "symbol": "BRZ",
+      "contract": "0xE9185Ee218cae427aF7B9764A011bb89FeA761B4",
+      "decimals": 18,
+      "actual_decimals": 18,
+      "status": "match",
+      "source": "https://base-rpc.publicnode.com"
+    },
+    {
+      "coin": "base",
+      "symbol": "USDe",
+      "contract": "0x5d3a1Ff2b6BAb83b63cd9AD0787074081a52ef34",
+      "decimals": 18,
+      "actual_decimals": 18,
+      "status": "match",
+      "source": "https://base-rpc.publicnode.com"
+    },
+    {
+      "coin": "base",
+      "symbol": "USDT",
+      "contract": "0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2",
+      "decimals": 6,
+      "actual_decimals": 6,
+      "status": "match",
+      "source": "https://base-rpc.publicnode.com"
+    },
+    {
+      "coin": "hyperevm",
+      "symbol": "USDC",
+      "contract": "0xb88339CB7199b77E23DB6E890353E22632Ba630f",
+      "decimals": 6,
+      "actual_decimals": 6,
+      "status": "match",
+      "source": "https://rpc.hyperliquid.xyz/evm"
+    },
+    {
+      "coin": "hyperevm",
+      "symbol": "LINK",
+      "contract": "0x1AC2EE68b8d038C982C1E1f73F596927dd70De59",
+      "decimals": 18,
+      "actual_decimals": 18,
+      "status": "match",
+      "source": "https://rpc.hyperliquid.xyz/evm"
+    },
+    {
+      "coin": "arbitrum",
+      "symbol": "ARB",
+      "contract": "0x912CE59144191C1204E64559FE8253a0e49E6548",
+      "decimals": 18,
+      "actual_decimals": 18,
+      "status": "match",
+      "source": "https://arbitrum-one-rpc.publicnode.com"
+    },
+    {
+      "coin": "arbitrum",
+      "symbol": "USDT",
+      "contract": "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9",
+      "decimals": 6,
+      "actual_decimals": 6,
+      "status": "match",
+      "source": "https://arbitrum-one-rpc.publicnode.com"
+    },
+    {
+      "coin": "arbitrum",
+      "symbol": "USDS",
+      "contract": "0x6491c05A82219b8D1479057361ff1654749b876b",
+      "decimals": 18,
+      "actual_decimals": 18,
+      "status": "match",
+      "source": "https://arbitrum-one-rpc.publicnode.com"
+    },
+    {
+      "coin": "arbitrum",
+      "symbol": "LINK",
+      "contract": "0xf97f4df75117a78c1A5a0DBb814Af92458539FB4",
+      "decimals": 18,
+      "actual_decimals": 18,
+      "status": "match",
+      "source": "https://arbitrum-one-rpc.publicnode.com"
+    },
+    {
+      "coin": "arbitrum",
+      "symbol": "USDe",
+      "contract": "0x5d3a1Ff2b6BAb83b63cd9AD0787074081a52ef34",
+      "decimals": 18,
+      "actual_decimals": 18,
+      "status": "match",
+      "source": "https://arbitrum-one-rpc.publicnode.com"
+    },
+    {
+      "coin": "bsc",
+      "symbol": "USDT",
+      "contract": "0x55d398326f99059fF775485246999027B3197955",
+      "decimals": 18,
+      "actual_decimals": 18,
+      "status": "match",
+      "source": "https://bsc-rpc.publicnode.com"
+    },
+    {
+      "coin": "bsc",
+      "symbol": "LINK",
+      "contract": "0x404460C6A5EdE2D891e8297795264fDe62ADBB75",
+      "decimals": 18,
+      "actual_decimals": 18,
+      "status": "match",
+      "source": "https://bsc-rpc.publicnode.com"
+    },
+    {
+      "coin": "bsc",
+      "symbol": "USDC",
+      "contract": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+      "decimals": 18,
+      "actual_decimals": 18,
+      "status": "match",
+      "source": "https://bsc-rpc.publicnode.com"
+    },
+    {
+      "coin": "bsc",
+      "symbol": "USDe",
+      "contract": "0x5d3a1Ff2b6BAb83b63cd9AD0787074081a52ef34",
+      "decimals": 18,
+      "actual_decimals": 18,
+      "status": "match",
+      "source": "https://bsc-rpc.publicnode.com"
+    },
+    {
+      "coin": "bsc",
+      "symbol": "XRP",
+      "contract": "0x1d2f0da169ceb9fc7b3144628db156f3f6c60dbe",
+      "decimals": 18,
+      "actual_decimals": 18,
+      "status": "match",
+      "source": "https://bsc-rpc.publicnode.com"
+    },
+    {
+      "coin": "polygon",
+      "symbol": "USDT",
+      "contract": "0xc2132D05D31c914a87C6611C10748AEb04B58e8F",
+      "decimals": 6,
+      "actual_decimals": 6,
+      "status": "match",
+      "source": "https://polygon-bor-rpc.publicnode.com"
+    },
+    {
+      "coin": "polygon",
+      "symbol": "LINK",
+      "contract": "0xb0897686c545045aFc77CF20eC7A532E3120E0F1",
+      "decimals": 18,
+      "actual_decimals": 18,
+      "status": "match",
+      "source": "https://polygon-bor-rpc.publicnode.com"
+    },
+    {
+      "coin": "polygon",
+      "symbol": "BRZ",
+      "contract": "0x4eD141110F6EeeAbA9A1df36d8c26f684d2475Dc",
+      "decimals": 18,
+      "actual_decimals": 18,
+      "status": "match",
+      "source": "https://polygon-bor-rpc.publicnode.com"
+    },
+    {
+      "coin": "polygon",
+      "symbol": "BRLA",
+      "contract": "0xe6a537a407488807f0bbeb0038b79004f19dddfb",
+      "decimals": 18,
+      "actual_decimals": 18,
+      "status": "match",
+      "source": "https://polygon-bor-rpc.publicnode.com"
+    },
+    {
+      "coin": "ripple",
+      "symbol": "RLUSD",
+      "contract": "524C555344000000000000000000000000000000.rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De",
+      "decimals": 15,
+      "status": "protocol_precision",
+      "note": "Issued currency uses significant digits; app configured maximum decimal places is 15.",
+      "source": "https://xrpl.org/docs/references/protocol/data-types/currency-formats"
+    },
+    {
+      "coin": "ripple",
+      "symbol": "USDC",
+      "contract": "5553444300000000000000000000000000000000.rGm7WCVp9gb4jZHWTEtGUr4dd74z2XuWhE",
+      "decimals": 15,
+      "status": "protocol_precision",
+      "note": "Issued currency uses significant digits; app configured maximum decimal places is 15.",
+      "source": "https://xrpl.org/docs/references/protocol/data-types/currency-formats"
+    },
+    {
+      "coin": "cardano",
+      "symbol": "SNEK",
+      "contract": "279c909f348e533da5808898f87f9a14bb2c3dfbbacccd631d927a3f534e454b",
+      "decimals": 0,
+      "actual_decimals": 0,
+      "status": "match",
+      "source": "https://tokens.cardano.org/metadata/279c909f348e533da5808898f87f9a14bb2c3dfbbacccd631d927a3f534e454b"
+    },
+    {
+      "coin": "cardano",
+      "symbol": "MIN",
+      "contract": "29d222ce763455e3d7a09a665ce554f00ac89d2e99a1a83d267170c64d494e",
+      "decimals": 6,
+      "actual_decimals": 6,
+      "status": "match",
+      "source": "https://tokens.cardano.org/metadata/29d222ce763455e3d7a09a665ce554f00ac89d2e99a1a83d267170c64d494e"
+    },
+    {
+      "coin": "cardano",
+      "symbol": "IAG",
+      "contract": "5d16cc1a177b5d9ba9cfa9793b07e60f1fb70fea1f8aef064415d114494147",
+      "decimals": 6,
+      "actual_decimals": 6,
+      "status": "match",
+      "source": "https://tokens.cardano.org/metadata/5d16cc1a177b5d9ba9cfa9793b07e60f1fb70fea1f8aef064415d114494147"
+    },
+    {
+      "coin": "cardano",
+      "symbol": "WMTX",
+      "contract": "e5a42a1a1d3d1da71b0449663c32798725888d2eb0843c4dabeca05a576f726c644d6f62696c65546f6b656e58",
+      "decimals": 6,
+      "actual_decimals": 6,
+      "status": "match",
+      "source": "https://tokens.cardano.org/metadata/e5a42a1a1d3d1da71b0449663c32798725888d2eb0843c4dabeca05a576f726c644d6f62696c65546f6b656e58"
+    },
+    {
+      "coin": "cardano",
+      "symbol": "DJED",
+      "contract": "8db269c3ec630e06ae29f74bc39edd1f87c819f1056206e879a1cd61446a65644d6963726f555344",
+      "decimals": 6,
+      "actual_decimals": 6,
+      "status": "match",
+      "source": "https://tokens.cardano.org/metadata/8db269c3ec630e06ae29f74bc39edd1f87c819f1056206e879a1cd61446a65644d6963726f555344"
+    },
+    {
+      "coin": "robinhood",
+      "symbol": "USDG",
+      "contract": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+      "decimals": 6,
+      "actual_decimals": 6,
+      "status": "match",
+      "source": "https://rpc.mainnet.chain.robinhood.com"
+    }
+  ],
+  "catalog_decimal_changes_required": false,
+  "xrpl_note": "The asset catalog retains its 15-place input policy. The follow-up history implementation supports exact XRPL significant-digit values, including exponent notation; see the superseding audit.",
+  "display_changes": [
+    "Exact localized coin amounts in account balances, assets, transaction history, signing, confirmation, fees, spendable/locked balances, source selector and pending submissions.",
+    "No fiat rounding of coin quantities; all significant places retained; no fixed 8-place fallback in coin amount displays.",
+    "Minimum-balance filtering compares decimal quantities across scales, without treating an unsupported fractional scale as zero."
+  ],
+  "history_changes": [
+    "Refresh requests remote history independently of price/balance success, for every selected public address.",
+    "38 registered EVM tokens on 8 networks are read from chain Transfer events with chain ID, contract, address, topic and range checks.",
+    "Log queries are bounded to the provider block-range limits, with explicit pagination for older blocks.",
+    "Multiple events in the same transaction are retained; local outgoing journal status can be reconciled without losing incoming events.",
+    "Cached history remains visible on failure; unsupported and unavailable responses do not become empty successful histories.",
+    "Monero history continues to use local scanning; its synchronization action is available from Transactions."
+  ],
+  "evm_history_rpc_live_checks": [
+    {
+      "coin": "ethereum",
+      "endpoint": "https://ethereum-rpc.publicnode.com",
+      "range": 10000,
+      "ok": true,
+      "error": null
+    },
+    {
+      "coin": "bsc",
+      "endpoint": "https://bsc-rpc.publicnode.com",
+      "range": 10000,
+      "ok": true,
+      "error": null
+    },
+    {
+      "coin": "arbitrum",
+      "endpoint": "https://arb1.arbitrum.io/rpc",
+      "range": 10000,
+      "ok": true,
+      "error": null
+    },
+    {
+      "coin": "avalanche",
+      "endpoint": "https://avalanche-c-chain-rpc.publicnode.com",
+      "range": 10000,
+      "ok": true,
+      "error": null
+    },
+    {
+      "coin": "polygon",
+      "endpoint": "https://polygon-bor-rpc.publicnode.com",
+      "range": 10000,
+      "ok": true,
+      "error": null
+    },
+    {
+      "coin": "base",
+      "endpoint": "https://base-rpc.publicnode.com",
+      "range": 10000,
+      "ok": true,
+      "error": null
+    },
+    {
+      "coin": "hyperevm",
+      "endpoint": "https://rpc.hyperliquid.xyz/evm",
+      "range": 1000,
+      "ok": true,
+      "error": null
+    },
+    {
+      "coin": "robinhood",
+      "endpoint": "https://rpc.mainnet.chain.robinhood.com",
+      "range": 10000,
+      "ok": true,
+      "error": null
+    }
+  ],
+  "reported_brla_case": {
+    "verified_on_chain": true,
+    "incoming_amount": "5.906814574088471857",
+    "atomic_amount": "5906814574088471857",
+    "decimals": 18,
+    "index_response_value": "-0.000000",
+    "direct_incoming_log_query_found_transaction": true,
+    "user_identifiers_not_included": true
+  },
+  "validation": {
+    "status": "passed targeted checks; known pre-existing full-suite failures recorded separately",
+    "full_suite_before_final_filter_change": {
+      "tests": 269,
+      "passed": 266,
+      "preexisting_bitcoin_synthetic_failures": 3
+    },
+    "translation_catalog_check": "13 existing strings missing in six non-pt/en catalogs; checked against HEAD. The new history message is present in all 8 languages.",
+    "test_mode": false,
+    "apk_generated_for_this_correction": false,
+    "mobile_device_installation_performed": false,
+    "storage_schema_changed": false,
+    "data_erased": false,
+    "blockchain_transactions_submitted": false,
+    "targeted_suites": {
+      "pub.airlock.AmountTest": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0
+      },
+      "pub.airlock.MoralisProviderTest": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0
+      },
+      "pub.airlock.BrlaPolygonTest": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0
+      },
+      "pub.airlock.PublicTransactionHistoryTest": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0
+      },
+      "pub.airlock.TransactionRefreshTest": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0
+      },
+      "pub.airlock.AmountMaskTest": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0
+      },
+      "pub.airlock.CoinAmountTest": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0
+      },
+      "pub.airlock.TransferFlowTest": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0
+      },
+      "pub.airlock.AccountVisibilityTest": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0
+      }
+    },
+    "targeted_tests_passed": 39,
+    "android_shared_compilation": "passed",
+    "ios_arm64_shared_compilation": "passed",
+    "whitespace_check": "passed"
+  },
+  "superseded_by": "all-network-history-2026-12-06.json",
+  "remaining_history_limits_at_initial_audit": [
+    "Cardano and Stellar have no remote history adapter; show NETWORK_UNSUPPORTED while preserving local transfers.",
+    "Native Base and Robinhood history require Moralis; native HyperEVM history has no remote adapter. EVM tokens on these networks use direct logs.",
+    "Non-EVM histories served by the configured AirLock API retain its coverage and precision limits; no claim of end-to-end live transfer validation for every non-EVM asset.",
+    "Indexed native histories return at most the latest 100 records; direct EVM token history is scanned progressively by block range."
+  ]
+}

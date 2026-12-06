@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-06T15:55:29.830042-03:00",
+  "firmware_version": "2026.12.06-brla1",
+  "previous_firmware_version": "2026.11.21-labels1",
+  "token": {
+    "network": "polygon",
+    "chain_id": 137,
+    "symbol": "BRLA",
+    "contract": "0xe6a537a407488807f0bbeb0038b79004f19dddfb",
+    "decimals": 18,
+    "fee_symbol": "POL"
+  },
+  "flash_completed": true,
+  "application_offset": "0x10000",
+  "application_readback_exact": true,
+  "partitions_preserved": {
+    "nvs": true,
+    "wallet_nvs": true
+  },
+  "preflight_and_install_backups_match": true,
+  "partition_table_preserved": true,
+  "efuse_changes": false,
+  "watchdog_restart_requested": true,
+  "usb_data_disconnected_after_start": true,
+  "user_confirmed_wallets_present": true,
+  "user_confirmed_brla_visible_on_polygon": true,
+  "firmware_sha256": "5ee88b74cbd48e4b80ef2654d33d9f0610737428c3dd0a6ca7e4cc9389aeb4e1",
+  "transactions_broadcast": false,
+  "private_backups_and_full_readback_report_retained_locally": true,
+  "portable_firmware_tests": {
+    "tests": 23,
+    "failures": 0
+  },
+  "firmware_zip_sha256": "f74c8b894d46debfcb5d6fbe454e4d29f98d59614eb5c7cafea02bfdd443df9b"
+}

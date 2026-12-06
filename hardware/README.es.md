@@ -130,7 +130,7 @@ Los datos USB se desconectan antes de abrir carteras o iniciar Bluetooth. El mod
 
 ## Redes, monedas y firmantes
 
-El catálogo compartido contiene **23 redes y 86 activos**, con las monedas nativas y los 63 tokens registrados. La [matriz completa por red y token](../app/README.es.md#supported-networks) está en el README de la aplicación.
+El catálogo compartido contiene **23 redes y 87 activos**, con las monedas nativas y los 64 tokens registrados. La [matriz completa por red y token](../app/README.es.md#supported-networks) está en el README de la aplicación.
 
 | Familia | Implementación e integración |
 |---|---|
@@ -197,9 +197,13 @@ La ruta LVGL presupone que las dependencias gestionadas ESP-IDF ya están resuel
 
 ## Firmware listo para instalar
 
-El paquete incluido para la versión `2026.11.21-allassets1` está en:
+El paquete incluido para la versión `2026.12.06-release1` está en:
 
-**[BJJ-Cold-Wallet-ES3C28P-2026-11-21-allassets1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-11-21-allassets1.zip)**
+**[BJJ-Cold-Wallet-ES3C28P-2026-12-06-release1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-06-release1.zip)**
+
+SHA-256: `e9a8695c39009e2aebab79b02a5d18b251d340bc0361acb4da0f2cd8b92e6b8e`
+
+Recompilado el 06/12/2026 con BRLA en Polygon, USB solo para alimentación durante la aplicación y el firmante Monero existente en stagenet. Esta versión no se instaló en la placa al generar el paquete. [Validación de la versión](esp32/docs/release-validation-2026-12-06.json).
 
 Las versiones anteriores están en el [historial de instaladores](historico/instaladores/). La carpeta `instaladores` contiene solo el ZIP actual.
 

@@ -1,0 +1,778 @@
+{
+  "date": "2026-12-06",
+  "scope": "Shared Android/iOS mobile history and amount display. No hardware changes in this correction.",
+  "coverage": {
+    "networks": 23,
+    "registered_assets": 87,
+    "public_assets_in_router_matrix": 86,
+    "local_monero_assets": 1,
+    "unregistered_asset_metadata_rejected": true,
+    "meaning": "Protocol adapters and exact-unit parsing implemented for all registered assets; this is not a claim of complete archival data from every external provider."
+  },
+  "networks": [
+    {
+      "coin": "bitcoin",
+      "native": "BTC",
+      "native_decimals": 8,
+      "tokens": [],
+      "asset_count": 1,
+      "history_source": "Esplora (Blockstream/mempool); Blockchair when needed"
+    },
+    {
+      "coin": "ethereum",
+      "native": "ETH",
+      "native_decimals": 18,
+      "tokens": [
+        {
+          "symbol": "BRZ",
+          "catalog_decimals": 18
+        },
+        {
+          "symbol": "BNB",
+          "catalog_decimals": 18
+        },
+        {
+          "symbol": "USDT",
+          "catalog_decimals": 6
+        },
+        {
+          "symbol": "USDC",
+          "catalog_decimals": 6
+        },
+        {
+          "symbol": "USDS",
+          "catalog_decimals": 18
+        },
+        {
+          "symbol": "USDe",
+          "catalog_decimals": 18
+        },
+        {
+          "symbol": "RLUSD",
+          "catalog_decimals": 18
+        },
+        {
+          "symbol": "EURC",
+          "catalog_decimals": 6
+        }
+      ],
+      "asset_count": 9,
+      "history_source": "Blockscout + chain RPC; AirLock hash index / block scan fallback"
+    },
+    {
+      "coin": "tron",
+      "native": "TRX",
+      "native_decimals": 6,
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "catalog_decimals": 6
+        },
+        {
+          "symbol": "USDT",
+          "catalog_decimals": 6
+        }
+      ],
+      "asset_count": 3,
+      "history_source": "TronGrid confirmed transactions / receipts; Tronscan internal hash index"
+    },
+    {
+      "coin": "bsc",
+      "native": "BNB",
+      "native_decimals": 18,
+      "tokens": [
+        {
+          "symbol": "BRZ",
+          "catalog_decimals": 18
+        },
+        {
+          "symbol": "USDT",
+          "catalog_decimals": 18
+        },
+        {
+          "symbol": "LINK",
+          "catalog_decimals": 18
+        },
+        {
+          "symbol": "USDC",
+          "catalog_decimals": 18
+        },
+        {
+          "symbol": "USDe",
+          "catalog_decimals": 18
+        },
+        {
+          "symbol": "XRP",
+          "catalog_decimals": 18
+        }
+      ],
+      "asset_count": 7,
+      "history_source": "AirLock hash index + chain RPC; block scan fallback; Moralis when selected"
+    },
+    {
+      "coin": "ripple",
+      "native": "XRP",
+      "native_decimals": 6,
+      "tokens": [
+        {
+          "symbol": "RLUSD",
+          "catalog_decimals": 15
+        },
+        {
+          "symbol": "USDC",
+          "catalog_decimals": 15
+        }
+      ],
+      "asset_count": 3,
+      "history_source": "Validated account_tx ledger metadata (AccountRoot / RippleState)"
+    },
+    {
+      "coin": "dogecoin",
+      "native": "DOGE",
+      "native_decimals": 8,
+      "tokens": [],
+      "asset_count": 1,
+      "history_source": "Blockchair raw inputs/outputs"
+    },
+    {
+      "coin": "solana",
+      "native": "SOL",
+      "native_decimals": 9,
+      "tokens": [
+        {
+          "symbol": "BRLP",
+          "catalog_decimals": 6
+        },
+        {
+          "symbol": "XRP",
+          "catalog_decimals": 6
+        },
+        {
+          "symbol": "MON",
+          "catalog_decimals": 8
+        },
+        {
+          "symbol": "USDT",
+          "catalog_decimals": 6
+        },
+        {
+          "symbol": "USDC",
+          "catalog_decimals": 6
+        },
+        {
+          "symbol": "BRZ",
+          "catalog_decimals": 4
+        },
+        {
+          "symbol": "SKR",
+          "catalog_decimals": 6
+        },
+        {
+          "symbol": "USDS",
+          "catalog_decimals": 6
+        },
+        {
+          "symbol": "PYUSD",
+          "catalog_decimals": 6
+        },
+        {
+          "symbol": "EURC",
+          "catalog_decimals": 6
+        },
+        {
+          "symbol": "LINK",
+          "catalog_decimals": 9
+        },
+        {
+          "symbol": "JUP",
+          "catalog_decimals": 6
+        }
+      ],
+      "asset_count": 13,
+      "history_source": "Mainnet-verified RPC signatures + exact pre/post balances; SPL / Token-2022 accounts"
+    },
+    {
+      "coin": "cardano",
+      "native": "ADA",
+      "native_decimals": 6,
+      "tokens": [
+        {
+          "symbol": "SNEK",
+          "catalog_decimals": 0
+        },
+        {
+          "symbol": "MIN",
+          "catalog_decimals": 6
+        },
+        {
+          "symbol": "IAG",
+          "catalog_decimals": 6
+        },
+        {
+          "symbol": "WMTX",
+          "catalog_decimals": 6
+        },
+        {
+          "symbol": "DJED",
+          "catalog_decimals": 6
+        }
+      ],
+      "asset_count": 6,
+      "history_source": "Koios address_txs + tx_utxos + tx_info"
+    },
+    {
+      "coin": "bitcoincash",
+      "native": "BCH",
+      "native_decimals": 8,
+      "tokens": [],
+      "asset_count": 1,
+      "history_source": "Blockchair raw inputs/outputs"
+    },
+    {
+      "coin": "ton",
+      "native": "TON",
+      "native_decimals": 9,
+      "tokens": [
+        {
+          "symbol": "USDT",
+          "catalog_decimals": 6
+        }
+      ],
+      "asset_count": 2,
+      "history_source": "TON Center v3 native messages and jetton transfers"
+    },
+    {
+      "coin": "avalanche",
+      "native": "AVAX",
+      "native_decimals": 18,
+      "tokens": [
+        {
+          "symbol": "USDT",
+          "catalog_decimals": 6
+        },
+        {
+          "symbol": "USDC",
+          "catalog_decimals": 6
+        }
+      ],
+      "asset_count": 3,
+      "history_source": "Routescan + chain RPC; AirLock hash index / block scan fallback"
+    },
+    {
+      "coin": "ethereumclassic",
+      "native": "ETC",
+      "native_decimals": 18,
+      "tokens": [],
+      "asset_count": 1,
+      "history_source": "Blockscout + chain RPC; AirLock hash index / block scan fallback"
+    },
+    {
+      "coin": "litecoin",
+      "native": "LTC",
+      "native_decimals": 8,
+      "tokens": [],
+      "asset_count": 1,
+      "history_source": "Blockchair raw inputs/outputs"
+    },
+    {
+      "coin": "arbitrum",
+      "native": "ETH",
+      "native_decimals": 18,
+      "tokens": [
+        {
+          "symbol": "BRZ",
+          "catalog_decimals": 18
+        },
+        {
+          "symbol": "USDC",
+          "catalog_decimals": 6
+        },
+        {
+          "symbol": "ARB",
+          "catalog_decimals": 18
+        },
+        {
+          "symbol": "USDT",
+          "catalog_decimals": 6
+        },
+        {
+          "symbol": "USDS",
+          "catalog_decimals": 18
+        },
+        {
+          "symbol": "LINK",
+          "catalog_decimals": 18
+        },
+        {
+          "symbol": "USDe",
+          "catalog_decimals": 18
+        }
+      ],
+      "asset_count": 8,
+      "history_source": "Blockscout + chain RPC; AirLock hash index / block scan fallback"
+    },
+    {
+      "coin": "polygon",
+      "native": "POL",
+      "native_decimals": 18,
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "catalog_decimals": 6
+        },
+        {
+          "symbol": "USDT",
+          "catalog_decimals": 6
+        },
+        {
+          "symbol": "LINK",
+          "catalog_decimals": 18
+        },
+        {
+          "symbol": "BRZ",
+          "catalog_decimals": 18
+        },
+        {
+          "symbol": "BRLA",
+          "catalog_decimals": 18
+        }
+      ],
+      "asset_count": 6,
+      "history_source": "Blockscout + chain RPC; AirLock hash index / block scan fallback"
+    },
+    {
+      "coin": "sui",
+      "native": "SUI",
+      "native_decimals": 9,
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "catalog_decimals": 6
+        }
+      ],
+      "asset_count": 2,
+      "history_source": "Sui GraphQL transaction effects and paginated balanceChanges"
+    },
+    {
+      "coin": "dash",
+      "native": "DASH",
+      "native_decimals": 8,
+      "tokens": [],
+      "asset_count": 1,
+      "history_source": "Blockchair raw inputs/outputs"
+    },
+    {
+      "coin": "ecash",
+      "native": "XEC",
+      "native_decimals": 2,
+      "tokens": [],
+      "asset_count": 1,
+      "history_source": "Blockchair raw inputs/outputs"
+    },
+    {
+      "coin": "base",
+      "native": "ETH",
+      "native_decimals": 18,
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "catalog_decimals": 6
+        },
+        {
+          "symbol": "USDS",
+          "catalog_decimals": 18
+        },
+        {
+          "symbol": "EURC",
+          "catalog_decimals": 6
+        },
+        {
+          "symbol": "LINK",
+          "catalog_decimals": 18
+        },
+        {
+          "symbol": "BRZ",
+          "catalog_decimals": 18
+        },
+        {
+          "symbol": "USDe",
+          "catalog_decimals": 18
+        },
+        {
+          "symbol": "USDT",
+          "catalog_decimals": 6
+        }
+      ],
+      "asset_count": 8,
+      "history_source": "Blockscout + chain RPC; block scan fallback"
+    },
+    {
+      "coin": "monero",
+      "native": "XMR",
+      "native_decimals": 12,
+      "tokens": [],
+      "asset_count": 1,
+      "history_source": "Local verified watch-only scan; all confirmed transfers; existing network configuration retained"
+    },
+    {
+      "coin": "stellar",
+      "native": "XLM",
+      "native_decimals": 7,
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "catalog_decimals": 7
+        },
+        {
+          "symbol": "BRLP",
+          "catalog_decimals": 7
+        },
+        {
+          "symbol": "BRZ",
+          "catalog_decimals": 7
+        }
+      ],
+      "asset_count": 4,
+      "history_source": "Horizon effects + operation transaction hashes"
+    },
+    {
+      "coin": "hyperevm",
+      "native": "HYPE",
+      "native_decimals": 18,
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "catalog_decimals": 6
+        },
+        {
+          "symbol": "LINK",
+          "catalog_decimals": 18
+        }
+      ],
+      "asset_count": 3,
+      "history_source": "HypurrTrace + chain RPC; block scan fallback beyond index offset bound"
+    },
+    {
+      "coin": "robinhood",
+      "native": "ETH",
+      "native_decimals": 18,
+      "tokens": [
+        {
+          "symbol": "USDG",
+          "catalog_decimals": 6
+        }
+      ],
+      "asset_count": 2,
+      "history_source": "Blockscout + chain RPC; block scan fallback"
+    }
+  ],
+  "fixes": [
+    "Amounts use integer atomic units or exact protocol decimal strings. No binary floating point and no rounded AirLock display-value fields in the new readers.",
+    "EVM tokens use Transfer logs, chain-ID and contract/address/topic checks, and block-range pagination. Native EVM values use raw wei from chain RPC or integer indexed internal call values checked against receipt status.",
+    "TRON TRC20 values are decoded from confirmed receipt log data; native internal TRX uses confirmed internal callValueInfo. Indexes supply transaction hashes rather than rounded money.",
+    "Cardano, Stellar, Sui, XRP Ledger, Solana, TON and all six UTXO networks now have protocol-specific public history readers.",
+    "Solana uses mainnet genesis verification, endpoint fallback, pacing and retry; SPL and Token-2022 use integer token balances and discover historical accounts from transaction metadata.",
+    "XRP issued balances use actual trustline deltas for partial payments, including scientific notation down to protocol precision; native fee adjustments keep fees separate from transferred amounts.",
+    "Sui accounts for the actual gas sponsor and storage rebate; no dependency on a pruned historical gas object version.",
+    "HyperEVM ignores its capped total counter, paginates internal calls by cursor, and continues normal transfers via an inclusive RPC block scan after its maximum offset.",
+    "Monero retains all confirmed transfers, not only the latest. The bundled WASM bridge preserves uint64 amount/fee digits before JSON number conversion.",
+    "Refresh history runs independently of price and balance success; older pages are exposed by the load-more action.",
+    "Durable history is an exact-ID union. Partial pages and provider failures do not erase earlier events, reviewed payments, hidden wallets, PIN, balances or pending submissions.",
+    "UI reconciliation keeps distinct same-transaction events; list keys include asset ID and transaction ID."
+  ],
+  "precision_audit": {
+    "previous_catalog_audit": "decimals-history-audit-2026-12-06.json",
+    "catalog_decimal_mismatches": 0,
+    "xrpl_issued_history": "Significant-digit ledger precision is independent of the existing 15-place entry policy. History supports exact exponent normalization without rounding.",
+    "brla_regression": {
+      "atomic": "5906814574088471857",
+      "decimals": 18,
+      "display_pt": "5,906814574088471857",
+      "bad_index_value": "-0.000000",
+      "read_from": "Polygon Transfer log data"
+    }
+  },
+  "data_preservation": {
+    "storage_schema_changed": false,
+    "wallets_recreated": false,
+    "storage_erased": false,
+    "keys_exported": false,
+    "hardware_flashed": false,
+    "apk_generated": false,
+    "mobile_installed": false,
+    "blockchain_write_calls": false,
+    "verified": "Encrypted-store reopen tests cover partial pages, provider failure, hidden/visible wallets, PIN/security settings, pending submissions and multiple Monero transfers."
+  },
+  "validation": {
+    "full_suite_before_final_pagination_regression": {
+      "tests": 284,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 1
+    },
+    "preexisting_full_suite_failures": {
+      "suite": "BitcoinSignatureTestTest",
+      "tests": [
+        "broadcastUsesSignedBytesAndDistinguishesRejectionFromOutage",
+        "zeroBalanceFlowSignsBeforeSubmissionAndNeverCreatesAPayment",
+        "syntheticInputNeedsNoBalanceAndKeepsCryptographicChecks"
+      ],
+      "reason": "Synthetic Bitcoin fixtures require TEST_MODE=true; current production TEST_MODE=false is preserved."
+    },
+    "opt_in_live_probe_skipped_by_default": true,
+    "monero_bundled_js_decoder": "passed (exact 2^53+1 and uint64 maximum, incoming and outgoing)",
+    "live_readers": [
+      {
+        "coin": "dash",
+        "symbol": "DASH",
+        "ok": true,
+        "rows": 0,
+        "has_more": true
+      },
+      {
+        "coin": "cardano",
+        "symbol": "ADA",
+        "ok": true,
+        "rows": 20,
+        "has_more": true
+      },
+      {
+        "coin": "stellar",
+        "symbol": "XLM",
+        "ok": true,
+        "rows": 0,
+        "has_more": true
+      },
+      {
+        "coin": "sui",
+        "symbol": "SUI",
+        "ok": true,
+        "rows": 0,
+        "has_more": true
+      },
+      {
+        "coin": "ripple",
+        "symbol": "XRP",
+        "ok": true,
+        "rows": 5,
+        "has_more": true
+      },
+      {
+        "coin": "ripple",
+        "symbol": "RLUSD",
+        "ok": true,
+        "rows": 2,
+        "has_more": true
+      },
+      {
+        "coin": "solana",
+        "symbol": "SOL",
+        "ok": true,
+        "rows": 9,
+        "has_more": true
+      },
+      {
+        "coin": "solana",
+        "symbol": "USDC",
+        "ok": true,
+        "rows": 10,
+        "has_more": true
+      },
+      {
+        "coin": "ton",
+        "symbol": "TON",
+        "ok": true,
+        "rows": 20,
+        "has_more": true
+      },
+      {
+        "coin": "ton",
+        "symbol": "USDT",
+        "ok": true,
+        "rows": 20,
+        "has_more": true
+      },
+      {
+        "coin": "hyperevm",
+        "symbol": "HYPE",
+        "ok": true,
+        "rows": 0,
+        "has_more": true
+      },
+      {
+        "coin": "base",
+        "symbol": "ETH",
+        "ok": true,
+        "rows": 0,
+        "has_more": true
+      },
+      {
+        "coin": "robinhood",
+        "symbol": "ETH",
+        "ok": true,
+        "rows": 0,
+        "has_more": true
+      },
+      {
+        "coin": "tron",
+        "symbol": "TRX",
+        "ok": true,
+        "rows": 2,
+        "has_more": false
+      },
+      {
+        "coin": "tron",
+        "symbol": "USDT",
+        "ok": true,
+        "rows": 6,
+        "has_more": false
+      }
+    ],
+    "live_readers_passed": 15,
+    "live_scope": "Public account fixtures, no user vault or secret. Some first pages contain no matching native-asset event and return an older-page cursor; this checks current response schema/routing, not exhaustive account history.",
+    "evm_token_rpc_windows": [
+      {
+        "coin": "ethereum",
+        "endpoint": "https://ethereum-rpc.publicnode.com",
+        "range": 10000,
+        "ok": true,
+        "error": null
+      },
+      {
+        "coin": "bsc",
+        "endpoint": "https://bsc-rpc.publicnode.com",
+        "range": 10000,
+        "ok": true,
+        "error": null
+      },
+      {
+        "coin": "arbitrum",
+        "endpoint": "https://arb1.arbitrum.io/rpc",
+        "range": 10000,
+        "ok": true,
+        "error": null
+      },
+      {
+        "coin": "avalanche",
+        "endpoint": "https://avalanche-c-chain-rpc.publicnode.com",
+        "range": 10000,
+        "ok": true,
+        "error": null
+      },
+      {
+        "coin": "polygon",
+        "endpoint": "https://polygon-bor-rpc.publicnode.com",
+        "range": 10000,
+        "ok": true,
+        "error": null
+      },
+      {
+        "coin": "base",
+        "endpoint": "https://base-rpc.publicnode.com",
+        "range": 10000,
+        "ok": true,
+        "error": null
+      },
+      {
+        "coin": "hyperevm",
+        "endpoint": "https://rpc.hyperliquid.xyz/evm",
+        "range": 1000,
+        "ok": true,
+        "error": null
+      },
+      {
+        "coin": "robinhood",
+        "endpoint": "https://rpc.mainnet.chain.robinhood.com",
+        "range": 10000,
+        "ok": true,
+        "error": null
+      }
+    ],
+    "targeted_status": "passed",
+    "targeted_suites": [
+      {
+        "name": "pub.airlock.AllAssetsHistoryTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "pub.airlock.AmountTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "pub.airlock.BrlaPolygonTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "pub.airlock.CoinAmountTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "pub.airlock.HistoryAccuracyTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "pub.airlock.HistoryPreservationTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "pub.airlock.LocalMoneroScannerTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "pub.airlock.MoralisProviderTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "pub.airlock.PublicTransactionHistoryTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "pub.airlock.TransactionRefreshTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "targeted_tests_passed": 41,
+    "android_shared_compilation": "passed",
+    "ios_arm64_shared_compilation": "passed",
+    "physical_mobile_run": "not performed; user will test",
+    "whitespace_check": "passed"
+  },
+  "external_service_limits": [
+    "Public providers impose quotas, availability and archival retention. Read retries and endpoint fallback do not create missing archive data. Cached history is retained and errors are surfaced.",
+    "When native EVM index APIs are inaccessible (including observed Blockscout HTTP 403), the block-scan fallback discovers outer transactions progressively. Arbitrary internal native transfers require a working internal-call index; a normal block list cannot reconstruct them. BSC internal native history is available through a selected, authorized Moralis configuration; the keyless BSC fallback covers outer transactions.",
+    "Older EVM events are scanned in bounded block windows to respect RPC limits; the user may need to load more repeatedly. A first empty page with a cursor is not treated as a complete empty history.",
+    "Solana discovery covers the wallet, associated account, current token accounts and historical accounts visible in their metadata. A closed non-associated account whose owner never appears in any discoverable transaction needs an archival owner index. Current software bounds the number of discovered sources at 128 and surfaces an error rather than silently truncating further sources.",
+    "Monero history depends on the existing local verified watch-wallet synchronization, scan start height and signed key images; it is not sent to public account-history APIs.",
+    "No physical Android/iOS UI run or exhaustive live transfer for every one of the 87 assets was performed. User will install and test the mobile app."
+  ]
+}

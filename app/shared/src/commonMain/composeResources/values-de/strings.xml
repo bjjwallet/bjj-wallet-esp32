@@ -127,7 +127,7 @@
     <string name="settings_node_caption">API-Verbindungsadresse konfigurieren</string>
     <string name="settings_export_caption">Öffentliche Kontoschlüssel exportieren</string>
     <string name="settings_security">Sicherheitshinweise</string>
-    <string name="settings_security_caption">Leitfaden zu Isolation und Offline-Signaturen</string>
+    <string name="settings_security_caption">Schlüssel, Backups und Überweisungen schützen</string>
     <string name="settings_docs_caption">BJJ-App-Wallet-Sicherheitsmechanismen verstehen</string>
     <string name="settings_source_caption">Quellcode der App und der Firmware von BJJ-Cold-Wallet ansehen</string>
     <string name="settings_terms">Nutzungsbedingungen</string>

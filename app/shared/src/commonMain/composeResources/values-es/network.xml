@@ -52,4 +52,5 @@
     <string name="network_moralis_history_unsupported">El historial de transacciones de Moralis no está disponible para este activo.</string>
     <string name="network_history_more">Cargar más transacciones</string>
     <string name="network_rate_limited">Se alcanzó el límite de consultas del servidor. Inténtalo más tarde.</string>
+    <string name="network_history_older">Puede haber transacciones anteriores. Cargue más para continuar la búsqueda.</string>
 </resources>

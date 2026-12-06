@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_intro">La cold wallet protège les clés de signature. Une sauvegarde sûre et la vérification de chaque transaction restent essentielles.</string>
+    <string name="security_backup_title">Gardez la phrase de récupération hors ligne</string>
+    <string name="security_backup_body">Notez les mots dans l’ordre sur papier ou sur un support métallique adapté. Protégez la copie du vol, du feu et de l’eau, à part de l’appareil. Ne la photographiez, téléversez ou partagez jamais.</string>
+    <string name="security_verify_title">Vérifiez avant de signer</string>
+    <string name="security_verify_body">Lisez sur la cold wallet l’adresse complète du destinataire, le réseau, l’actif, le montant et les frais. Refusez toute demande inattendue ou information invérifiable. N’approuvez pas sur la seule demande du téléphone.</string>
+    <string name="security_test_title">Testez une nouvelle destination</string>
+    <string name="security_test_body">Vérifiez votre adresse de réception sur le matériel. Pour une nouvelle destination, contrôlez le réseau et le mémo ou tag requis, puis envoyez d’abord un petit montant test.</string>
+    <string name="security_pin_title">Protégez l’accès</string>
+    <string name="security_pin_body">Utilisez des codes PIN forts et différents pour l’app et le matériel. Verrouillez les deux après usage et protégez l’appareil physiquement. Le PIN ne remplace pas la sauvegarde de récupération.</string>
+    <string name="security_updates_title">Utilisez les logiciels officiels</string>
+    <string name="security_updates_body">Téléchargez l’app et le firmware depuis les canaux officiels du projet. Vérifiez la version et les empreintes publiées avant toute mise à jour. Ignorez les téléchargements reçus dans des messages inattendus.</string>
+    <string name="security_pairing_title">Autorisez les connexions Bluetooth</string>
+    <string name="security_pairing_body">N’appairez que des téléphones connus. Comparez les codes lorsqu’ils s’affichent et autorisez les connexions sur le matériel. Refusez les appareils inconnus ; ne laissez jamais la wallet déverrouillée sans surveillance.</string>
+    <string name="security_privacy_title">Préservez votre confidentialité</string>
+    <string name="security_privacy_body">Les adresses et clés publiques étendues peuvent révéler les soldes et relier les transactions. Partagez-les seulement si nécessaire. Ne communiquez jamais au support votre phrase de récupération, clé privée de dépense ou PIN.</string>
+    <string name="security_recovery_title">Prévoyez la perte ou les dommages</string>
+    <string name="security_recovery_body">Vérifiez que la sauvegarde est complète et lisible avant d’en dépendre. Restaurez uniquement sur du matériel fiable. N’effacez jamais votre seule wallet fonctionnelle pour tester une sauvegarde.</string>
+    <string name="security_sources">Pour en savoir plus · sources en anglais</string>
+    <string name="security_close">Fermer</string>
+</resources>

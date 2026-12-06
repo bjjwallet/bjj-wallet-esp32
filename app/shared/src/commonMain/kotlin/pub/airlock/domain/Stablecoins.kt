@@ -484,6 +484,14 @@ object Stablecoins {
                 18,
             ),
             TokenDefinition(
+                "polygon",
+                "BRLA",
+                "BRLA Digital BRLA",
+                "0xe6a537a407488807f0bbeb0038b79004f19dddfb",
+                "brla.png",
+                18,
+            ),
+            TokenDefinition(
                 "ripple",
                 "RLUSD",
                 "Ripple USD",

@@ -1,0 +1,357 @@
+{
+  "date": "2026-12-06",
+  "scope": "All Android/iOS screen code that displays or edits coin quantities; shared Compose UI and native host review.",
+  "catalog_coverage": {
+    "networks": 23,
+    "assets": 87,
+    "languages": [
+      "pt",
+      "en",
+      "es",
+      "fr",
+      "zh",
+      "ja",
+      "it",
+      "de"
+    ]
+  },
+  "screens_reviewed": [
+    {
+      "screen": "Accounts",
+      "quantities": "Standalone native balances and summed addresses",
+      "precision": "CoinCatalog native decimals; exact atomic aggregation"
+    },
+    {
+      "screen": "Network asset list",
+      "quantities": "Native/token balances and sums",
+      "precision": "Exact network/contract registration; no visual cap or rounding"
+    },
+    {
+      "screen": "Address list",
+      "quantities": "Each selected currency address balance",
+      "precision": "The address asset decimals; exact grouped display"
+    },
+    {
+      "screen": "Asset detail",
+      "quantities": "Full balance, Monero unlocked balance, history",
+      "precision": "Asset decimals; ledger-exact historical amounts"
+    },
+    {
+      "screen": "Transactions",
+      "quantities": "Incoming/outgoing event amounts",
+      "precision": "Exact ledger decimals, including XRPL exponent normalization"
+    },
+    {
+      "screen": "Send",
+      "quantities": "Available/unlocked balance, amount entry, native fee balance",
+      "precision": "Selected asset for amount; native coin for fee balance"
+    },
+    {
+      "screen": "Transfer source selector",
+      "quantities": "Balances of alternative addresses/networks",
+      "precision": "Each source asset decimals, never symbol-only lookup"
+    },
+    {
+      "screen": "Transfer confirmation",
+      "quantities": "Recipient amount, fee, UTXO change and Cardano ADA change",
+      "precision": "Recipient asset; native fee currency; Cardano native decimals from catalog"
+    },
+    {
+      "screen": "Signing/connection bottom sheet",
+      "quantities": "Reviewed amount",
+      "precision": "Quote asset decimals; weighted text can wrap"
+    },
+    {
+      "screen": "Network failure/pending modal",
+      "quantities": "Pending signed amount",
+      "precision": "Existing asset decimals; exact ledger-decimal fallback if asset is unavailable"
+    },
+    {
+      "screen": "Monero synchronization",
+      "quantities": "Total and unlocked XMR",
+      "precision": "12 decimals; current network configuration retained"
+    },
+    {
+      "screen": "Asset minimum-balance filter",
+      "quantities": "User-entered minimum",
+      "precision": "Exact decimal input and cross-scale comparisons, not fiat rounding"
+    },
+    {
+      "screen": "Receive, add account, settings, security, device and public-key views",
+      "quantities": "No coin-amount formatter in these views",
+      "precision": "Addresses/keys/labels are not coin quantities"
+    }
+  ],
+  "findings_and_fixes": [
+    {
+      "finding": "Asset-detail history amounts were placed in a narrow trailing slot.",
+      "fix": "Moved the exact signed quantity and symbol into the main content with full-width wrapping. No numeric conversion changed."
+    },
+    {
+      "finding": "A long reviewed amount needed a bounded text width beside the coin icon.",
+      "fix": "Signing sheet uses a full-width row and weighted text so all decimal digits can wrap."
+    },
+    {
+      "finding": "Native/Cardano change used parallel formatting paths and a hard-coded six-place ADA scale.",
+      "fix": "Use the same exact formatter; ADA precision and symbol come from CoinCatalog."
+    },
+    {
+      "finding": "Pending transfer without its original asset used an unvalidated raw decimal-separator replacement.",
+      "fix": "Use the exact ledger-decimal formatter while preserving every significant digit."
+    },
+    {
+      "finding": "Account/list totals could reject legacy balances padded with extra zero fractional digits.",
+      "fix": "Normalize only the in-memory presentation copy before exact atomic addition. Nonzero excess precision remains rejected; stored strings are not rewritten."
+    }
+  ],
+  "precision_policy": {
+    "source_of_truth": [
+      "CoinCatalog",
+      "Stablecoins exact network/contract registration"
+    ],
+    "rounding_or_truncation_of_coin_quantities": false,
+    "binary_floating_point_for_coin_quantities": false,
+    "amounts_use_ellipsis_or_max_lines_truncation": false,
+    "input_single_line": "The amount editor scrolls horizontally; its atomic mask preserves digits and validates precision.",
+    "historical_xrpl_amounts": "Ledger significant digits/exponents retained even beyond the catalog input policy.",
+    "fiat_estimates": "USD estimates remain a separate cent-based valuation, not a representation of coin quantities."
+  },
+  "validation": {
+    "suites": [
+      {
+        "name": "pub.airlock.AmountMaskTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "pub.airlock.AmountTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "pub.airlock.BuildParityTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "pub.airlock.CoinAmountTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "pub.airlock.CoinDisplayRulesTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "pub.airlock.HistoryAccuracyTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "pub.airlock.HistoryPreservationTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "pub.airlock.ScreenAmountPrecisionTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "pub.airlock.TransferFlowTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "tests_passed": 40,
+    "android_shared_compile": "passed",
+    "ios_arm64_shared_compile": "passed",
+    "all_asset_minimum_units_and_full_fractional_values_in_8_languages": "passed",
+    "input_mask_exact_round_trips_and_cursor_mapping": "passed",
+    "all_87_aggregate_balances_with_redundant_zeros": "passed",
+    "saved_vault_byte_for_byte_unchanged_after_all_formatting_and_reopen": "passed with writes disabled; visible/hidden data, app PIN, history and pending signed submission retained",
+    "static_scan_for_float_conversions_and_rounding_in_ui": "passed",
+    "git_diff_check": "passed",
+    "physical_android_ios_ui_run": false
+  },
+  "amount_call_sites": [
+    {
+      "file": "WalletScreens.kt",
+      "line": 464,
+      "code": "CoinAmount.display("
+    },
+    {
+      "file": "WalletScreens.kt",
+      "line": 475,
+      "code": "CoinAmount.display("
+    },
+    {
+      "file": "WalletScreens.kt",
+      "line": 708,
+      "code": "CoinAmount.display("
+    },
+    {
+      "file": "WalletScreens.kt",
+      "line": 710,
+      "code": "currencyBalance(native),"
+    },
+    {
+      "file": "WalletScreens.kt",
+      "line": 948,
+      "code": "val balance = Amount.display(currencyBalance(assets), asset.decimals)"
+    },
+    {
+      "file": "WalletScreens.kt",
+      "line": 1069,
+      "code": "CoinAmount.summary("
+    },
+    {
+      "file": "WalletScreens.kt",
+      "line": 1070,
+      "code": "Amount.display(currencyBalance(assets), asset.decimals),"
+    },
+    {
+      "file": "WalletScreens.kt",
+      "line": 1191,
+      "code": "internal fun currencyBalance(assets: List<Asset>): String ="
+    },
+    {
+      "file": "WalletScreens.kt",
+      "line": 1195,
+      "code": "val exact = CoinAmount.display(asset.balance, asset.decimals, \"en\")"
+    },
+    {
+      "file": "WalletScreens.kt",
+      "line": 1276,
+      "code": "CoinAmount.display("
+    },
+    {
+      "file": "WalletScreens.kt",
+      "line": 1320,
+      "code": "CoinAmount.display("
+    },
+    {
+      "file": "WalletScreens.kt",
+      "line": 1461,
+      "code": "\"${if (tx.incoming) \"+\" else \"−\"}${CoinAmount.history(tx.amount, LocalAppLanguage.current.code)} ${asset.symbol}\","
+    },
+    {
+      "file": "WalletScreens.kt",
+      "line": 1702,
+      "code": "\"${CoinAmount.display(quote.amount, asset.decimals, language)} ${asset.symbol}\","
+    },
+    {
+      "file": "WalletScreens.kt",
+      "line": 1716,
+      "code": "\"${CoinAmount.display(quote.fee, quote.feeCurrency.decimals, language)} ${quote.feeCurrency.symbol}\","
+    },
+    {
+      "file": "WalletScreens.kt",
+      "line": 1721,
+      "code": "\"${CoinAmount.display(Amount.display(plan.change.toString(), asset.decimals), asset.decimals, language)} ${asset.symbol}\","
+    },
+    {
+      "file": "WalletScreens.kt",
+      "line": 1740,
+      "code": "\"${CoinAmount.display(change, native.decimals, language)} ${native.symbol}\","
+    },
+    {
+      "file": "WalletScreens.kt",
+      "line": 1779,
+      "code": "CoinAmount.display(available, asset.decimals, language),"
+    },
+    {
+      "file": "WalletScreens.kt",
+      "line": 1841,
+      "code": "CoinAmount.display("
+    },
+    {
+      "file": "WalletScreens.kt",
+      "line": 1992,
+      "code": "\"${CoinAmount.display(source.balance, source.decimals, LocalAppLanguage.current.code)} ${source.symbol}\","
+    },
+    {
+      "file": "TransferFlow.kt",
+      "line": 64,
+      "code": "\"${CoinAmount.display(quote.amount, quote.asset.decimals, LocalAppLanguage.current.code)} ${quote.asset.symbol}\","
+    },
+    {
+      "file": "TransferFlow.kt",
+      "line": 219,
+      "code": "\"${if (tx.incoming) \"+\" else \"−\"}${CoinAmount.history(tx.amount, LocalAppLanguage.current.code)} ${asset.symbol}\""
+    },
+    {
+      "file": "NetworkSettings.kt",
+      "line": 215,
+      "code": "CoinAmount.history(pending.amount, LocalAppLanguage.current.code)"
+    },
+    {
+      "file": "NetworkSettings.kt",
+      "line": 216,
+      "code": "else CoinAmount.display(pending.amount, decimals, LocalAppLanguage.current.code)"
+    },
+    {
+      "file": "AmountInput.kt",
+      "line": 43,
+      "code": "val mask = remember(decimals, language) { AmountVisualTransformation(decimals, language) }"
+    },
+    {
+      "file": "AmountInput.kt",
+      "line": 46,
+      "code": "val digits = AtomicAmountInput.restore(value, decimals)"
+    },
+    {
+      "file": "AmountInput.kt",
+      "line": 55,
+      "code": "val digits = runCatching { AtomicAmountInput.restore(value, decimals) }.getOrNull()"
+    },
+    {
+      "file": "AmountInput.kt",
+      "line": 67,
+      "code": "change(AtomicAmountInput.decimal(field.text, decimals, language))"
+    },
+    {
+      "file": "AmountInput.kt",
+      "line": 98,
+      "code": "val digits = AtomicAmountInput.edit(proposed.text, decimals)"
+    },
+    {
+      "file": "AmountVisualTransformation.kt",
+      "line": 10,
+      "code": "internal class AmountVisualTransformation(private val decimals: Int, private val language: String) :"
+    }
+  ],
+  "native_hosts": "Android MainActivity and iOS ComposeHost/MainViewController display the same shared UI; no alternative native coin amount formatter found.",
+  "storage_schema_changed": false,
+  "user_wallet_storage_accessed": false,
+  "user_wallet_data_erased": false,
+  "hardware_flashed": false,
+  "monero_network_changed": false,
+  "apk_generated": false,
+  "mobile_app_installed": false,
+  "commit_created": false,
+  "monero_stagenet_clarification": {
+    "meaning": "A separate Monero network for testing; current distributed firmware has monero_stagenet_sync enabled.",
+    "decimals": 12,
+    "official_reference": "https://docs.getmonero.org/infrastructure/networks/"
+  }
+}

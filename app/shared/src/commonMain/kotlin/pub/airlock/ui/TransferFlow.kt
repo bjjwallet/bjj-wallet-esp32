@@ -55,12 +55,14 @@ internal fun SigningTransferSheet(state: WalletUiState, vm: WalletViewModel) {
                 style = MaterialTheme.typography.titleLarge,
             )
             Row(
+                modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 CoinIcon(quote.asset.displayIcon, quote.asset.name, 32)
                 Text(
-                    "${DecimalInput.display(quote.amount, LocalAppLanguage.current.code)} ${quote.asset.symbol}",
+                    "${CoinAmount.display(quote.amount, quote.asset.decimals, LocalAppLanguage.current.code)} ${quote.asset.symbol}",
+                    modifier = Modifier.weight(1f),
                     style = MaterialTheme.typography.headlineSmall,
                 )
             }
@@ -146,11 +148,20 @@ internal fun TransactionsScreen(state: WalletUiState, vm: WalletViewModel) {
     val asset = state.selectedAsset ?: return
     val ids = state.selectedCurrencyAssets.map { it.id }.toSet() + asset.id
     val remote =
-        when {
-            state.networkSettings.preferred == NetworkProvider.MORALIS ->
-                ids.flatMap { state.moralisHistory[it]?.transfers.orEmpty() }
-            asset.coin == "ecash" -> ids.flatMap { state.ecashHistory[it].orEmpty() }
-            else -> ids.flatMap { state.chainHistory[it]?.transfers.orEmpty() }
+        ids.flatMap { id ->
+            when {
+                asset.coin == "ecash" ->
+                    state.chainHistory[id]?.transfers ?: state.ecashHistory[id].orEmpty()
+                state.networkSettings.preferred == NetworkProvider.MORALIS &&
+                    ProviderCoverage.canReadHistory(NetworkProvider.MORALIS, asset) ->
+                    state.moralisHistory[id]?.transfers.orEmpty()
+                else -> state.chainHistory[id]?.transfers.orEmpty()
+            }
+        }
+    val hasMore =
+        ids.any {
+            state.chainHistory[it]?.nextCursor != null ||
+                state.moralisHistory[it]?.nextCursor != null
         }
     val transfers =
         TransferHistory.merge(state.transfers.filter { it.assetId in ids }.reversed(), remote)
@@ -167,6 +178,15 @@ internal fun TransactionsScreen(state: WalletUiState, vm: WalletViewModel) {
             stringResource(Res.string.transfer_pull_refresh),
             Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
         )
+        if (asset.coin == "monero") {
+            TextButton(
+                onClick = vm::showMoneroSync,
+                enabled = !state.busy,
+                modifier = Modifier.padding(horizontal = 16.dp),
+            ) {
+                Text(stringResource(Res.string.monero_sync))
+            }
+        }
         failure?.let {
             Text(
                 stringResource(it.resource),
@@ -180,7 +200,12 @@ internal fun TransactionsScreen(state: WalletUiState, vm: WalletViewModel) {
             modifier = Modifier.weight(1f).fillMaxWidth().testTag("transactions-pull-refresh"),
         ) {
             LazyColumn(Modifier.fillMaxSize()) {
-                if (transfers.isEmpty())
+                if (
+                    transfers.isEmpty() &&
+                        !state.refreshingTransactions &&
+                        failure == null &&
+                        !hasMore
+                )
                     item {
                         Text(
                             stringResource(Res.string.asset_detail_page_no_history),
@@ -191,7 +216,7 @@ internal fun TransactionsScreen(state: WalletUiState, vm: WalletViewModel) {
                     ListItem(
                         headlineContent = {
                             Text(
-                                "${if (tx.incoming) "+" else "−"}${DecimalInput.display(tx.amount, LocalAppLanguage.current.code)} ${asset.symbol}"
+                                "${if (tx.incoming) "+" else "−"}${CoinAmount.history(tx.amount, LocalAppLanguage.current.code)} ${asset.symbol}"
                             )
                         },
                         supportingContent = {
@@ -213,6 +238,21 @@ internal fun TransactionsScreen(state: WalletUiState, vm: WalletViewModel) {
                     )
                     HorizontalDivider()
                 }
+                if (hasMore)
+                    item {
+                        Text(
+                            stringResource(Res.string.network_history_older),
+                            Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                        TextButton(
+                            onClick = vm::loadMoreTransactions,
+                            enabled = !state.busy,
+                            modifier = Modifier.fillMaxWidth().testTag("transactions-load-more"),
+                        ) {
+                            Text(stringResource(Res.string.network_history_more))
+                        }
+                    }
             }
         }
     }

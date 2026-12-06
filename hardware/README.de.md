@@ -130,7 +130,7 @@ USB-Daten werden vor dem Öffnen von Wallets oder Bluetooth-Start getrennt. Der 
 
 ## Netzwerke, Coins und Signierer
 
-Der mit der App geteilte Katalog umfasst **23 Netzwerke und 86 Assets**, darunter native Coins und 63 registrierte Token. Die [vollständige Netzwerk-/Token-Matrix](../app/README.de.md#supported-networks) steht in der App-README.
+Der mit der App geteilte Katalog umfasst **23 Netzwerke und 87 Assets**, darunter native Coins und 64 registrierte Token. Die [vollständige Netzwerk-/Token-Matrix](../app/README.de.md#supported-networks) steht in der App-README.
 
 | Familie | Implementierung und Integration |
 |---|---|
@@ -197,9 +197,13 @@ Der LVGL-Pfad setzt aufgelöste verwaltete ESP-IDF-Abhängigkeiten voraus. Inter
 
 ## Installierbare Firmware
 
-Enthaltenes Paket für Version `2026.11.21-allassets1`:
+Enthaltenes Paket für Version `2026.12.06-release1`:
 
-**[BJJ-Cold-Wallet-ES3C28P-2026-11-21-allassets1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-11-21-allassets1.zip)**
+**[BJJ-Cold-Wallet-ES3C28P-2026-12-06-release1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-06-release1.zip)**
+
+SHA-256: `e9a8695c39009e2aebab79b02a5d18b251d340bc0361acb4da0f2cd8b92e6b8e`
+
+Am 06.12.2026 neu kompiliert: BRLA auf Polygon, USB nur zur Stromversorgung während der Anwendung und der bestehende Monero-Signierer auf Stagenet. Diese Version wurde bei der Paketerstellung nicht auf ein Gerät geflasht. [Release-Prüfung](esp32/docs/release-validation-2026-12-06.json).
 
 Frühere Versionen liegen im [Installer-Archiv](historico/instaladores/). Der Ordner `instaladores` enthält nur die aktuelle ZIP-Datei.
 

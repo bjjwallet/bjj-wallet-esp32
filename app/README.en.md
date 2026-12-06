@@ -104,7 +104,7 @@ Inside `shared/src/commonMain/kotlin/pub/airlock`:
 
 ## Supported networks and coins
 
-The current catalog contains **23 networks, 23 native coins and 63 tokens**, totaling **86 assets**. The same symbol on two networks represents separate integrations.
+The current catalog contains **23 networks, 23 native coins and 64 tokens**, totaling **87 assets**. The same symbol on two networks represents separate integrations.
 
 | Network | Native coin | Registered tokens |
 |---|---|---|
@@ -122,7 +122,7 @@ The current catalog contains **23 networks, 23 native coins and 63 tokens**, tot
 | Ethereum Classic | ETC | — |
 | Litecoin | LTC | — |
 | Arbitrum | ETH | BRZ, USDC, ARB, USDT, USDS, LINK, USDe |
-| Polygon | POL | USDC, USDT, LINK, BRZ |
+| Polygon | POL | USDC, USDT, LINK, BRZ, BRLA |
 | Sui | SUI | USDC |
 | Dash | DASH | — |
 | eCash | XEC | — |
@@ -132,9 +132,17 @@ The current catalog contains **23 networks, 23 native coins and 63 tokens**, tot
 | HyperEVM | HYPE | USDC, LINK |
 | Robinhood Chain | ETH | USDG |
 
+BRLA on Polygon was added without changing the vault format or recreating wallets. Existing Polygon addresses are reused; additive registration preserves cached balances, history, the app PIN and pending submissions. [BRLA and data-preservation validation](docs/brla-polygon-2026-12-06.json).
+
 Contracts, issuers, mints and precisions are defined in [CoinCatalog.kt](shared/src/commonMain/kotlin/pub/airlock/domain/CoinCatalog.kt) and [Stablecoins.kt](shared/src/commonMain/kotlin/pub/airlock/domain/Stablecoins.kt). These files also feed the firmware catalogs.
 
 Signatures for all 86 assets were verified locally. This does not demonstrate a real transfer confirmation on every blockchain. The current Monero flow uses stagenet. Cardano token selection uses pure ADA UTXOs or UTXOs containing only the selected token; UTXOs mixed with other assets are left untouched. See the [signature matrix and limitations](docs/all-assets-signing-2026-11-21.md).
+
+Android and iOS share protocol history adapters for **87 assets on 23 networks**. Quantities come from integer ledger units or exact protocol decimals; rounded index display values do not replace transfer amounts. The BRLA `-0.000000` issue has a precision regression, alongside tiny values and quantities exceeding `Double` precision.
+
+History refresh runs independently of price/balance queries. Fetched pages are merged into the existing vault by event ID; provider errors and partial pages preserve previously saved entries. Monero retains every confirmed transfer found by the local verified scanner. Loading more retrieves older periods without deleting earlier data.
+
+Availability and archive depth still depend on providers. When an EVM index is unavailable, block scanning recovers outer transactions; internal native transfers require a working call index. On BSC, internal native history requires a Moralis configuration. See the [history, precision and data-preservation audit](docs/all-network-history-2026-12-06.json) for sources, test coverage and external limits.
 
 ## APIs, RPCs and broadcasting
 

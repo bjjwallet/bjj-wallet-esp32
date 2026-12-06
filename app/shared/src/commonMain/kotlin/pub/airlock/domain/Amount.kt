@@ -3,7 +3,7 @@ package pub.airlock.domain
 /** Base-10 string arithmetic: chain amounts never pass through Float or Double. */
 object Amount {
     fun atomic(value: String, decimals: Int): String {
-        require(decimals in 0..30) { "Invalid decimals" }
+        require(decimals in 0..100) { "Invalid decimals" }
         requireInput(
             value.length <= 128 && Regex("[0-9]+(\\.[0-9]+)?").matches(value),
             InputError.INVALID_AMOUNT,
@@ -15,7 +15,7 @@ object Amount {
     }
 
     fun display(atomic: String, decimals: Int): String {
-        require(decimals in 0..30 && atomic.isNotEmpty() && atomic.all { it in '0'..'9' })
+        require(decimals in 0..100 && atomic.isNotEmpty() && atomic.all { it in '0'..'9' })
         if (decimals == 0) return normalize(atomic)
         val padded = normalize(atomic).padStart(decimals + 1, '0')
         val fraction = padded.takeLast(decimals).trimEnd('0')
@@ -26,6 +26,12 @@ object Amount {
         val x = normalize(a)
         val y = normalize(b)
         return if (x.length != y.length) x.length.compareTo(y.length) else x.compareTo(y)
+    }
+
+    /** Compare quantities in coin units even when their fractional scales differ. */
+    fun compareDecimal(a: String, b: String): Int {
+        val scale = maxOf(a.substringAfter('.', "").length, b.substringAfter('.', "").length)
+        return compare(atomic(a, scale), atomic(b, scale))
     }
 
     fun add(a: String, b: String): String {

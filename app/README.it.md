@@ -104,7 +104,7 @@ All’interno di `shared/src/commonMain/kotlin/pub/airlock`:
 
 ## Reti e monete compatibili
 
-Il catalogo attuale comprende **23 reti, 23 monete native e 63 token**, per un totale di **86 asset**. Lo stesso simbolo su due reti rappresenta integrazioni distinte.
+Il catalogo attuale comprende **23 reti, 23 monete native e 64 token**, per un totale di **87 asset**. Lo stesso simbolo su due reti rappresenta integrazioni distinte.
 
 | Rete | Moneta nativa | Token registrati |
 |---|---|---|
@@ -122,7 +122,7 @@ Il catalogo attuale comprende **23 reti, 23 monete native e 63 token**, per un t
 | Ethereum Classic | ETC | — |
 | Litecoin | LTC | — |
 | Arbitrum | ETH | BRZ, USDC, ARB, USDT, USDS, LINK, USDe |
-| Polygon | POL | USDC, USDT, LINK, BRZ |
+| Polygon | POL | USDC, USDT, LINK, BRZ, BRLA |
 | Sui | SUI | USDC |
 | Dash | DASH | — |
 | eCash | XEC | — |

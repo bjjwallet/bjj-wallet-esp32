@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_intro">Your cold wallet protects the signing keys. Safe backups and careful approval of every transaction are still essential.</string>
+    <string name="security_backup_title">Keep your recovery phrase offline</string>
+    <string name="security_backup_body">Write the words in order on paper or a suitable metal backup. Keep it safe from theft, fire and water, apart from the device. Never photograph, upload or share it.</string>
+    <string name="security_verify_title">Check before signing</string>
+    <string name="security_verify_body">Read the full recipient address, network, asset, amount and fee on the cold wallet. Reject unexpected requests or details you cannot verify. Never approve just because the phone asks.</string>
+    <string name="security_test_title">Test a new destination</string>
+    <string name="security_test_body">Verify your receiving address on the hardware. For a new destination, check the network and any required memo or tag, then send a small test amount first.</string>
+    <string name="security_pin_title">Protect access</string>
+    <string name="security_pin_body">Use strong, different PINs for the app and hardware. Lock both when finished and keep the device physically safe. A PIN does not replace your recovery backup.</string>
+    <string name="security_updates_title">Use official software</string>
+    <string name="security_updates_body">Get the app and firmware from the project’s official channels. Check the release and published hashes before updating. Ignore downloads sent in unexpected messages.</string>
+    <string name="security_pairing_title">Approve Bluetooth connections</string>
+    <string name="security_pairing_body">Pair only with phones you recognize. Compare pairing codes when shown and approve connections on the hardware. Reject unknown devices; never leave an unlocked wallet unattended.</string>
+    <string name="security_privacy_title">Protect your privacy</string>
+    <string name="security_privacy_body">Public addresses and extended public keys can reveal balances and link transactions. Share them only when needed. Support must never receive your recovery phrase, spending key or PIN.</string>
+    <string name="security_recovery_title">Prepare for loss or damage</string>
+    <string name="security_recovery_body">Check that your backup is complete and legible before relying on it. Restore only on trusted hardware. Never reset your only working wallet just to test a backup.</string>
+    <string name="security_sources">Further reading · sources in English</string>
+    <string name="security_close">Close</string>
+</resources>

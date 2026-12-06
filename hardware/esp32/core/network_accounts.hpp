@@ -106,7 +106,7 @@ inline constexpr std::array<NetworkAccountSpec, 22> network_accounts{{
      137,
      crypto::Curve::Secp256k1,
      "m/44'/60'/0'/0/0",
-     {"USDT", "USDC", "LINK", "BRZ"}},
+     {"USDT", "USDC", "LINK", "BRZ", "BRLA"}},
     {Network::Tron,
      "TRON",
      "TRX",

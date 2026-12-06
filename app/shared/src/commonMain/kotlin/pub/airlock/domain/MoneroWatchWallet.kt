@@ -60,6 +60,7 @@ data class MoneroScan(
     val height: Long,
     val lastTransfer: MoneroTransfer?,
     val unlockedBalance: String? = null,
+    val transfers: List<MoneroTransfer> = emptyList(),
 )
 
 data class MoneroTransfer(val txId: String, val amount: String, val incoming: Boolean)

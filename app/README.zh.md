@@ -104,7 +104,7 @@ app/
 
 ## 支持的网络与币种
 
-当前目录包含 **23 个网络、23 种原生币和 63 种代币**，合计 **86 种资产**。不同网络上同一符号对应独立集成。
+当前目录包含 **23 个网络、23 种原生币和 64 种代币**，合计 **87 种资产**。不同网络上同一符号对应独立集成。
 
 | 网络 | 原生币 | 已登记代币 |
 |---|---|---|
@@ -122,7 +122,7 @@ app/
 | Ethereum Classic | ETC | — |
 | Litecoin | LTC | — |
 | Arbitrum | ETH | BRZ, USDC, ARB, USDT, USDS, LINK, USDe |
-| Polygon | POL | USDC, USDT, LINK, BRZ |
+| Polygon | POL | USDC, USDT, LINK, BRZ, BRLA |
 | Sui | SUI | USDC |
 | Dash | DASH | — |
 | eCash | XEC | — |

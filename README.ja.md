@@ -53,7 +53,7 @@ ESP32-S3 を使用したタッチスクリーン付きハードウェアウォ�
 
 **シードと支出用秘密鍵はコールドウォレット内に留まります。アプリは動作のためにシードを要求・取り込みません。** アプリはアクセス認証情報を扱います。Monero の監視専用モードでは、暗号化保管庫に秘密閲覧鍵を保存する場合があります。この鍵で取引を確認できますが、支出は承認できません。
 
-現在のカタログは **23 ネットワーク、86 資産（ネイティブコイン 23、トークン 63）**です。Bitcoin、Ethereum と EVM ネットワーク、Solana、Cardano、TRON、XRP Ledger、TON、Sui、Stellar、Litecoin、Dogecoin、Bitcoin Cash、Dash、eCash、Monero を含みます。現在のファームウェアの Monero 処理は **stagenet** を使用します。ネットワーク別・トークン別の一覧はアプリの README にあります。
+現在のカタログは **23 ネットワーク、87 資産（ネイティブコイン 23、トークン 64）**です。Bitcoin、Ethereum と EVM ネットワーク、Solana、Cardano、TRON、XRP Ledger、TON、Sui、Stellar、Litecoin、Dogecoin、Bitcoin Cash、Dash、eCash、Monero を含みます。現在のファームウェアの Monero 処理は **stagenet** を使用します。ネットワーク別・トークン別の一覧はアプリの README にあります。
 
 アプリは **Kotlin Multiplatform と Compose Multiplatform** を使用し、Android・iOS のネイティブ機能と連携します。
 

@@ -104,7 +104,7 @@ app/
 
 ## 対応ネットワークと通貨
 
-現在は **23 ネットワーク、ネイティブコイン 23、トークン 63、合計 86 資産**を登録しています。別ネットワークの同じシンボルは別々の連携です。
+現在は **23 ネットワーク、ネイティブコイン 23、トークン 64、合計 87 資産**を登録しています。別ネットワークの同じシンボルは別々の連携です。
 
 | ネットワーク | ネイティブコイン | 登録済みトークン |
 |---|---|---|
@@ -122,7 +122,7 @@ app/
 | Ethereum Classic | ETC | — |
 | Litecoin | LTC | — |
 | Arbitrum | ETH | BRZ, USDC, ARB, USDT, USDS, LINK, USDe |
-| Polygon | POL | USDC, USDT, LINK, BRZ |
+| Polygon | POL | USDC, USDT, LINK, BRZ, BRLA |
 | Sui | SUI | USDC |
 | Dash | DASH | — |
 | eCash | XEC | — |

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_intro">La cold wallet protegge le chiavi di firma. Restano essenziali copie di recupero sicure e la verifica di ogni transazione.</string>
+    <string name="security_backup_title">Conserva offline la frase di recupero</string>
+    <string name="security_backup_body">Annota le parole in ordine su carta o su un supporto metallico adatto. Proteggi la copia da furti, fuoco e acqua, separata dal dispositivo. Non fotografarla, caricarla online o condividerla.</string>
+    <string name="security_verify_title">Controlla prima di firmare</string>
+    <string name="security_verify_body">Leggi sulla cold wallet indirizzo completo del destinatario, rete, valuta, importo e commissione. Rifiuta richieste inattese o dati non verificabili. Non approvare solo perché lo chiede il telefono.</string>
+    <string name="security_test_title">Prova una nuova destinazione</string>
+    <string name="security_test_body">Verifica il tuo indirizzo di ricezione sul dispositivo hardware. Per una nuova destinazione, controlla rete ed eventuale memo o tag richiesto e invia prima un piccolo importo di prova.</string>
+    <string name="security_pin_title">Proteggi l’accesso</string>
+    <string name="security_pin_body">Usa PIN robusti e diversi per app e hardware. Blocca entrambi dopo l’uso e proteggi fisicamente il dispositivo. Il PIN non sostituisce la copia di recupero.</string>
+    <string name="security_updates_title">Usa software ufficiale</string>
+    <string name="security_updates_body">Scarica app e firmware dai canali ufficiali del progetto. Controlla versione e hash pubblicati prima di aggiornare. Ignora download ricevuti in messaggi inattesi.</string>
+    <string name="security_pairing_title">Autorizza le connessioni Bluetooth</string>
+    <string name="security_pairing_body">Associa solo telefoni conosciuti. Confronta i codici quando vengono mostrati e autorizza le connessioni sull’hardware. Rifiuta dispositivi sconosciuti; non lasciare mai la wallet sbloccata incustodita.</string>
+    <string name="security_privacy_title">Proteggi la tua privacy</string>
+    <string name="security_privacy_body">Indirizzi e chiavi pubbliche estese possono rivelare saldi e collegare transazioni. Condividili solo se necessario. Non fornire mai all’assistenza frase di recupero, chiave privata di spesa o PIN.</string>
+    <string name="security_recovery_title">Preparati a perdita o danni</string>
+    <string name="security_recovery_body">Verifica che la copia sia completa e leggibile prima di affidarti a essa. Ripristina solo su hardware affidabile. Non cancellare mai la tua unica wallet funzionante solo per provare una copia.</string>
+    <string name="security_sources">Approfondimenti · fonti in inglese</string>
+    <string name="security_close">Chiudi</string>
+</resources>

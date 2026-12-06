@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-06",
+  "firmware_version": "2026.12.06-release1",
+  "previous_firmware_version": "2026.12.06-brla1",
+  "artifact": "../../instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-06-release1.zip",
+  "artifact_sha256": "e9a8695c39009e2aebab79b02a5d18b251d340bc0361acb4da0f2cd8b92e6b8e",
+  "artifact_bytes": 1266868,
+  "firmware_sha256": {
+    "airlock_board_check.bin": "fb3f3e62a66856473fb99c22a62b3527b15faea642df49c1a19df97d4f7fa207",
+    "bootloader/bootloader.bin": "4e6c953f23f8c682da75ea0b424fec60a38d3ba8717d3624264e306fcb63c326",
+    "partition_table/partition-table.bin": "5159fa370dbcbe52cd3e0f14912c24f6d153422605242f01564d9072dbfd9a68"
+  },
+  "policy": {
+    "target": "ESP32-S3 ES3C28P touch",
+    "usb_power_only_during_application": true,
+    "console": false,
+    "usb_agent_control": false,
+    "permanent_efuse_changes": false,
+    "physical_boot_reset_recovery": true,
+    "monero_signer_sha256": "6a353b4f91e5e0a10d79bf6810b40ab2c15b88c9015e2c1046206d38c80c0fab",
+    "monero_signer_linked": true,
+    "monero_stagenet_sync": true,
+    "firmware_version": "2026.12.06-release1"
+  },
+  "partition_table_unchanged_from_previous_release": true,
+  "catalog": {
+    "networks": 23,
+    "native_assets": 23,
+    "tokens": 64,
+    "includes_polygon_brla": true
+  },
+  "validation": {
+    "esp_idf": "5.4.2",
+    "firmware_build": "passed",
+    "elf_policy_audit": "passed: USB power only; no application USB driver; 10 Wi-Fi/microSD denials retained",
+    "catalog_generation_checks": "passed",
+    "zip_integrity_and_image_hashes": "passed",
+    "installer_checks": [
+      {
+        "case": "existing-compatible",
+        "passed": true,
+        "writes": 1,
+        "usb_mocked": true
+      },
+      {
+        "case": "verify-only",
+        "passed": true,
+        "writes": 0,
+        "usb_mocked": true
+      },
+      {
+        "case": "reject-mismatched",
+        "passed": true,
+        "writes": 0,
+        "usb_mocked": true
+      },
+      {
+        "case": "reject-new-mode-on-existing",
+        "passed": true,
+        "writes": 0,
+        "usb_mocked": true
+      },
+      {
+        "case": "empty-new-board",
+        "passed": true,
+        "writes": 1,
+        "usb_mocked": true
+      }
+    ]
+  },
+  "physical_installation_performed": false,
+  "physical_usb_access_performed": false,
+  "wallet_storage_read_or_modified": false,
+  "efuses_modified": false,
+  "apk_generated": false,
+  "commit_created": false,
+  "push_performed": false,
+  "archived_previous_artifact": "../../historico/instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-06-brla1.zip",
+  "archived_previous_artifact_sha256": "f74c8b894d46debfcb5d6fbe454e4d29f98d59614eb5c7cafea02bfdd443df9b",
+  "normal_update": "Compatible installed partition table required; write only application at 0x10000; preserve nvs and wallet_nvs.",
+  "installer_regeneration": {
+    "date": "2026-12-06",
+    "requested_with_monero_mainnet_todo": true,
+    "extracted_folder": "../../instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-06-release1",
+    "firmware_unchanged_from_previous_package": true,
+    "firmware_build_and_elf_audits": "passed",
+    "zip_integrity_and_all_image_hashes": "passed",
+    "installer_python_syntax_and_verify_files": "passed",
+    "hardware_flashing_performed": false,
+    "monero_mainnet_enabled": false,
+    "monero_mainnet_todo": "../../../TODO.md"
+  }
+}
