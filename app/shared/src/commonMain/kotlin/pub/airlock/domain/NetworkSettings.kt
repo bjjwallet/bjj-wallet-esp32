@@ -24,7 +24,8 @@ enum class NetworkProvider(val label: String) {
     EVM_RPC("EVM mainnet RPC"),
     XRP_RPC("XRP Ledger RPC"),
     SUI_RPC("Sui RPC"),
-    TON_API("TON API");
+    TON_API("TON API"),
+    BLOCKCHAIR("Blockchair");
 
     companion object {
         val explorers = listOf(BLOCKSTREAM, MEMPOOL, FREEDOM)
@@ -54,6 +55,7 @@ enum class NetworkProvider(val label: String) {
             XRP_RPC -> "https://xrplcluster.com"
             SUI_RPC -> "https://graphql.mainnet.sui.io/graphql"
             TON_API -> "https://toncenter.com/api/v2"
+            BLOCKCHAIR -> "https://api.blockchair.com"
             EVM_RPC -> "" // A fixed chain-specific endpoint is supplied by EvmNetworks.
         }
 
@@ -128,6 +130,7 @@ data class NetworkSettings(
             NetworkProvider.XRP_RPC,
             NetworkProvider.SUI_RPC,
             NetworkProvider.TON_API,
+            NetworkProvider.BLOCKCHAIR,
             NetworkProvider.EVM_RPC -> ""
             NetworkProvider.ALCHEMY -> alchemyKey
             NetworkProvider.ANKR -> ankrKey
@@ -152,6 +155,7 @@ data class NetworkSettings(
             NetworkProvider.XRP_RPC,
             NetworkProvider.SUI_RPC,
             NetworkProvider.TON_API,
+            NetworkProvider.BLOCKCHAIR,
             NetworkProvider.EVM_RPC -> this
             NetworkProvider.ALCHEMY -> copy(alchemyKey = value)
             NetworkProvider.ANKR -> copy(ankrKey = value)
@@ -305,6 +309,7 @@ object ProviderCoverage {
             NetworkProvider.XRP_RPC -> setOf("ripple")
             NetworkProvider.SUI_RPC -> setOf("sui")
             NetworkProvider.TON_API -> setOf("ton")
+            NetworkProvider.BLOCKCHAIR -> UtxoNetworks.supported
             NetworkProvider.EVM_RPC -> EvmNetworks.chainIds.keys
         }
 

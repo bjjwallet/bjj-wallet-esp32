@@ -132,6 +132,9 @@ internal object TonPayment {
         return bytes.copyOfRange(2, 34)
     }
 
+    internal fun canonicalAddress(value: String): String =
+        rawAddress(address(if (value.startsWith("0:")) value.lowercase() else value))
+
     private fun rawAddress(hash: ByteArray) = "0:" + hash.hex()
 
     private fun JsonObject.n(key: String) =

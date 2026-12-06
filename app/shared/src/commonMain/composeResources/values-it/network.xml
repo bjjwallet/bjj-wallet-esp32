@@ -52,4 +52,5 @@
     <string name="network_moralis_history_unsupported">La cronologia delle transazioni Moralis non è disponibile per questo asset.</string>
     <string name="network_history_more">Carica altre transazioni</string>
     <string name="network_rate_limited">È stato raggiunto il limite di richieste al server. Riprova più tardi.</string>
+    <string name="network_history_older">Potrebbero esserci transazioni precedenti. Caricane altre per continuare la ricerca.</string>
 </resources>

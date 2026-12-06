@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 set(IDF_TARGET esp32s3 CACHE STRING "ES3C28P SoC")
-set(PROJECT_VER "2026.11.21-allassets1" CACHE STRING "Firmware release version" FORCE)
+set(PROJECT_VER "2026.12.06-release1" CACHE STRING "Firmware release version" FORCE)
 set(EXTRA_COMPONENT_DIRS "${CMAKE_CURRENT_LIST_DIR}/../idf_components")
 set(COMPONENTS main)
 option(AIRLOCK_BOARD_NO_TOUCH "ES3N28P board validation without a touch controller" OFF)

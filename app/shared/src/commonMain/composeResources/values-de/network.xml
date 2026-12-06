@@ -52,4 +52,5 @@
     <string name="network_moralis_history_unsupported">Der Moralis-Transaktionsverlauf ist für diesen Vermögenswert nicht verfügbar.</string>
     <string name="network_history_more">Weitere Transaktionen laden</string>
     <string name="network_rate_limited">Das Anfragelimit des Servers wurde erreicht. Versuche es später erneut.</string>
+    <string name="network_history_older">Es können ältere Transaktionen vorhanden sein. Laden Sie weitere, um die Suche fortzusetzen.</string>
 </resources>

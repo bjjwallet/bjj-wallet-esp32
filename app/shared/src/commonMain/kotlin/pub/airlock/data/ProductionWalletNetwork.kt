@@ -13,6 +13,8 @@ class ProductionWalletNetwork(
     private val snapshot: (suspend () -> VaultSnapshot)? = null,
 ) : WalletNetwork {
     private val transport = client?.let(::ProviderTransport)
+    private val historyTransport = transport?.let(::HistoryTransport)
+    private val solanaHistory = historyTransport?.let(::SolanaHistory)
 
     private fun nativeProvider(asset: Asset): WalletProvider? {
         if (asset.coin !in EvmNetworks.rpcUrls) return null
@@ -215,14 +217,73 @@ class ProductionWalletNetwork(
         }
     }
 
-    override suspend fun transactionHistory(asset: Asset, cursor: String?) =
-        read(asset.coin, Capability.HISTORY) { provider ->
-            when (provider) {
-                is UtxoExplorerProvider -> provider.history(asset, cursor)
-                is MoralisProvider -> provider.history(asset, cursor)
-                else -> throw ProviderFailure(Failure.UNSUPPORTED)
+    override suspend fun transactionHistory(asset: Asset, cursor: String?): TransactionPage {
+        requireInput(HistoryCoverage.supports(asset), InputError.NETWORK_UNSUPPORTED)
+        val saved = snapshot?.invoke() ?: throw InputException(InputError.INTEGRATION_UNAVAILABLE)
+        val preferred = saved.networkSettings.preferred
+        if (
+            preferred == NetworkProvider.MORALIS &&
+                ProviderCoverage.canReadHistory(preferred, asset)
+        )
+            return read(asset.coin, Capability.HISTORY) {
+                (it as MoralisProvider).history(asset, cursor)
             }
+        if (
+            asset.coin == "bitcoin" &&
+                preferred in setOf(NetworkProvider.BLOCKSTREAM, NetworkProvider.MEMPOOL)
+        )
+            return read(asset.coin, Capability.HISTORY) {
+                (it as UtxoExplorerProvider).history(asset, cursor)
+            }
+        val http = historyTransport ?: throw InputException(InputError.INTEGRATION_UNAVAILABLE)
+        return try {
+            val native = CoinCatalog.get(asset.coin)
+            requireInput(
+                if (asset.contract.isEmpty())
+                    asset.symbol == native.symbol && asset.decimals == native.decimals
+                else Stablecoins.definition(asset) != null,
+                InputError.NETWORK_UNSUPPORTED,
+            )
+            val page =
+                when (asset.coin) {
+                    in EvmNetworks.chainIds ->
+                        PublicTransactionHistory(AirLockApi(client!!) { saved.apiUrl }, http)
+                            .history(asset, cursor)
+                    in UtxoNetworks.supported -> UtxoHistory(http).history(asset, cursor)
+                    "solana" -> solanaHistory!!.history(asset, cursor)
+                    "stellar" -> StructuredHistory(http).stellar(asset, cursor)
+                    "cardano" -> StructuredHistory(http).cardano(asset, cursor)
+                    "sui" -> StructuredHistory(http).sui(asset, cursor)
+                    "ripple" -> LedgerHistory(http).xrp(asset, cursor)
+                    "tron" -> LedgerHistory(http).tron(asset, cursor)
+                    "ton" -> LedgerHistory(http).ton(asset, cursor)
+                    "monero" -> throw InputException(InputError.MONERO_VIEW_SYNC_REQUIRED)
+                    else -> throw InputException(InputError.NETWORK_UNSUPPORTED)
+                }
+            lastProvider =
+                when (asset.coin) {
+                    in EvmNetworks.chainIds -> EvmNetworks.paymentProvider(asset)
+                    in UtxoNetworks.supported -> NetworkProvider.BLOCKCHAIR
+                    "solana" -> NetworkProvider.SOLANA_RPC
+                    "stellar" -> NetworkProvider.STELLAR_HORIZON
+                    "cardano" -> NetworkProvider.KOIOS
+                    "sui" -> NetworkProvider.SUI_RPC
+                    "ripple" -> NetworkProvider.XRP_RPC
+                    "tron" -> NetworkProvider.TRON_RPC
+                    "ton" -> NetworkProvider.TON_API
+                    else -> null
+                }
+            page
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: InputException) {
+            throw e
+        } catch (e: ProviderFailure) {
+            throw InputException(e.kind.inputError())
+        } catch (_: Exception) {
+            throw InputException(InputError.PROVIDER_UNAVAILABLE)
         }
+    }
 
     override suspend fun addressActivity(asset: Asset): AddressActivity =
         if (asset.coin == "ecash")

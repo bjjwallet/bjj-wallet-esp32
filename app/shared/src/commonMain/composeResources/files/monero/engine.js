@@ -81,6 +81,25 @@
       throw new Error('Invalid wallet2 result');
     return value;
   };
+  const readVerifiedTransfers = (encodedTxs) => {
+    const txData = object(encodedTxs.replace(/("(?:amount|fee)"\s*:\s*)([0-9]+)/g, '$1"$2"'));
+    const transfers = [];
+    for (const block of txData.blocks || []) {
+      for (const tx of block.txs || []) {
+        if (!tx.isConfirmed || tx.isFailed) continue;
+        const outgoing = tx.outgoingTransfer;
+        const incoming = tx.incomingTransfers || [];
+        const amount = outgoing
+          ? String(outgoing.amount)
+          : incoming.reduce((sum, transfer) => sum + BigInt(transfer.amount), 0n).toString();
+        if (!/^[0-9]+$/.test(amount)) throw new Error('Invalid history amount');
+        if (BigInt(amount) === 0n) continue;
+        transfers.push({ txId: tx.hash, amountAtomic: amount, incoming: !outgoing });
+      }
+    }
+    return transfers;
+  };
+
   const createWatchWallet = async (input, server) => {
     const handle = await call(
       'create_full_wallet',
@@ -183,7 +202,11 @@
       if (!fee) throw new Error('Invalid transfer fee');
       return { kind: 'prepared', hex: unsigned, feeAtomic: fee[1] };
     }
-    return { kind: 'verified', height, atomic: balance[1], unlockedAtomic: unlocked[1] };
+    const encodedTxs = await call('get_txs', wallet, JSON.stringify({ txs: [{ isConfirmed: true, inTxPool: false }] }));
+    // wallet2 serializes atomic uint64 values as JSON numbers. Quote the original digits
+    // before JSON.parse, so even quantities above 2^53 never pass through a JS Number.
+    const transfers = readVerifiedTransfers(encodedTxs);
+    return { kind: 'verified', height, atomic: balance[1], unlockedAtomic: unlocked[1], transfers };
   };
 
   globalThis.airlockStart = (input) => {

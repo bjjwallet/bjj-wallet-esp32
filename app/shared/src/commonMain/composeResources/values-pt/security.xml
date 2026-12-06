@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_intro">A cold wallet protege as chaves de assinatura. Cópias de recuperação seguras e a conferência de cada transação continuam essenciais.</string>
+    <string name="security_backup_title">Mantenha a frase de recuperação offline</string>
+    <string name="security_backup_body">Anote as palavras em ordem em papel ou em uma cópia de metal adequada. Guarde-a protegida de roubo, fogo e água, separada do dispositivo. Nunca fotografe, envie à nuvem ou compartilhe.</string>
+    <string name="security_verify_title">Confira antes de assinar</string>
+    <string name="security_verify_body">Leia o endereço completo do destinatário, a rede, a moeda, o valor e a taxa na cold wallet. Recuse pedidos inesperados ou dados que não consiga conferir. Nunca aprove só porque o celular pediu.</string>
+    <string name="security_test_title">Teste um novo destino</string>
+    <string name="security_test_body">Confira seu endereço de recebimento no hardware. Para um novo destino, verifique a rede e o memo ou tag exigido e envie primeiro um valor pequeno de teste.</string>
+    <string name="security_pin_title">Proteja o acesso</string>
+    <string name="security_pin_body">Use PINs fortes e diferentes para o app e o hardware. Bloqueie os dois ao terminar e proteja fisicamente o dispositivo. O PIN não substitui a cópia de recuperação.</string>
+    <string name="security_updates_title">Use software oficial</string>
+    <string name="security_updates_body">Baixe o app e o firmware pelos canais oficiais do projeto. Confira a versão e os hashes publicados antes de atualizar. Ignore downloads enviados em mensagens inesperadas.</string>
+    <string name="security_pairing_title">Autorize as conexões Bluetooth</string>
+    <string name="security_pairing_body">Pareie apenas com celulares conhecidos. Compare os códigos de pareamento quando exibidos e autorize as conexões no hardware. Recuse aparelhos desconhecidos; nunca deixe a carteira desbloqueada sem supervisão.</string>
+    <string name="security_privacy_title">Proteja sua privacidade</string>
+    <string name="security_privacy_body">Endereços públicos e chaves públicas estendidas podem revelar saldos e relacionar transações. Compartilhe apenas quando necessário. Nunca forneça frase de recuperação, chave privada de gasto ou PIN ao suporte.</string>
+    <string name="security_recovery_title">Prepare-se para perda ou dano</string>
+    <string name="security_recovery_body">Confira se a cópia está completa e legível antes de depender dela. Restaure somente em hardware confiável. Nunca apague sua única carteira funcionando apenas para testar uma cópia.</string>
+    <string name="security_sources">Leitura complementar · fontes em inglês</string>
+    <string name="security_close">Fechar</string>
+</resources>

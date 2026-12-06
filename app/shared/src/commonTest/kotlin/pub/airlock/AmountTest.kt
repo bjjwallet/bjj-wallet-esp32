@@ -2,6 +2,7 @@ package pub.airlock
 
 import kotlin.test.*
 import pub.airlock.domain.Amount
+import pub.airlock.domain.InputException
 
 class AmountTest {
     @Test
@@ -29,6 +30,16 @@ class AmountTest {
         listOf("1.000000001", "-1", "1e8", "NaN", "1,2", "1.", " 1", "١").forEach { input ->
             assertFailsWith<IllegalArgumentException>(input) { Amount.atomic(input, 8) }
         }
+    }
+
+    @Test
+    fun minimumBalanceFilterComparesDifferentCoinPrecisionsWithoutFallingBackToZero() {
+        assertTrue(Amount.compareDecimal("0", "0.0000001") < 0)
+        assertTrue(Amount.compareDecimal("0.000001", "0.0000001") > 0)
+        assertTrue(Amount.compareDecimal("42", "42.000000000000000001") < 0)
+        assertEquals(0, Amount.compareDecimal("42", "42.000000000000000000"))
+        assertTrue(Amount.compareDecimal("0.000000000000000001", "0") > 0)
+        assertFailsWith<InputException> { Amount.compareDecimal("1", "NaN") }
     }
 
     @Test

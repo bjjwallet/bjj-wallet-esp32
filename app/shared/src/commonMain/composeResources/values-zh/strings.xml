@@ -127,7 +127,7 @@
     <string name="settings_node_caption">配置 API 连接地址</string>
     <string name="settings_export_caption">导出账户公钥</string>
     <string name="settings_security">安全实践</string>
-    <string name="settings_security_caption">物理隔离与离线签名指南</string>
+    <string name="settings_security_caption">保护密钥、备份和转账</string>
     <string name="settings_docs_caption">了解 BJJ-App-Wallet 安全机制</string>
     <string name="settings_source_caption">查看应用和 BJJ-Cold-Wallet 固件的源代码</string>
     <string name="settings_terms">服务条款</string>

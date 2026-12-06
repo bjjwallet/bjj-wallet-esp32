@@ -52,4 +52,5 @@
     <string name="network_moralis_history_unsupported">Moralis transaction history is unavailable for this asset.</string>
     <string name="network_history_more">Load more transactions</string>
     <string name="network_rate_limited">The server request limit was reached. Try again later.</string>
+    <string name="network_history_older">Older transactions may exist. Load more to continue searching.</string>
 </resources>

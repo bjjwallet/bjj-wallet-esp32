@@ -130,7 +130,7 @@ A desconexão USB ocorre antes de abrir as carteiras ou iniciar o Bluetooth. O m
 
 ## Redes, moedas e assinadores
 
-O catálogo compartilhado com o app contém **23 redes e 86 ativos**, incluindo as moedas nativas e os 63 tokens cadastrados. A [matriz completa por rede e token](../app/README.md#supported-networks) fica no README do app.
+O catálogo compartilhado com o app contém **23 redes e 87 ativos**, incluindo as moedas nativas e os 64 tokens cadastrados. A [matriz completa por rede e token](../app/README.md#supported-networks) fica no README do app.
 
 | Família | Implementação e integração |
 |---|---|
@@ -197,9 +197,15 @@ O caminho LVGL pressupõe que as dependências gerenciadas do projeto ESP-IDF j�
 
 ## Firmware pronto para instalar
 
-O pacote incluído para a versão `2026.11.21-allassets1` está em:
+O pacote incluído para a versão `2026.12.06-release1` está em:
 
-**[BJJ-Cold-Wallet-ES3C28P-2026-11-21-allassets1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-11-21-allassets1.zip)**
+**[BJJ-Cold-Wallet-ES3C28P-2026-12-06-release1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-06-release1.zip)**
+
+SHA-256: `e9a8695c39009e2aebab79b02a5d18b251d340bc0361acb4da0f2cd8b92e6b8e`
+
+Pacote recompilado em 06/12/2026, com BRLA na Polygon, USB somente para alimentação durante a aplicação e assinador Monero preservado na stagenet. Esta versão não foi instalada na placa nesta geração. [Validação da release](esp32/docs/release-validation-2026-12-06.json).
+
+A instalação física da versão anterior `2026.12.06-brla1` foi verificada por leitura da aplicação e comparação exata de `nvs`, `wallet_nvs` e tabela de partições. O usuário confirmou as carteiras presentes e BRLA no visor naquela versão. [Registro da instalação anterior e preservação](esp32/docs/brla-validation-2026-12-06.json).
 
 As versões anteriores estão no [histórico de instaladores](historico/instaladores/). A pasta `instaladores` contém somente o ZIP atual.
 

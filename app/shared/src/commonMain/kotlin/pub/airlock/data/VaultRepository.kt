@@ -129,6 +129,7 @@ class VaultRepository(
     /** Atomic local reset. It never sends a command to the cold wallet. */
     suspend fun resetForSynchronization(): VaultSnapshot = mutex.withLock { save(VaultSnapshot()) }
 
+<<<<<<< Updated upstream
     suspend fun clearAppData() = mutex.withLock {
         try {
             withContext(dispatcher) { storage.clear() }
@@ -138,6 +139,21 @@ class VaultRepository(
         }
     }
 
+=======
+<<<<<<< Updated upstream
+=======
+    suspend fun clearAppData() =
+        mutex.withLock {
+            try {
+                withContext(dispatcher) { storage.clear() }
+            } finally {
+                // Reload durable state even if deletion completed just before cancellation.
+                cache = null
+            }
+        }
+
+>>>>>>> Stashed changes
+>>>>>>> Stashed changes
     suspend fun prepareAppSecurity(pin: String?): AppSecurityConfiguration {
         val record =
             pin?.let {
@@ -638,22 +654,24 @@ class VaultRepository(
             }
         val accountId = "${mode.name}:monero"
         val assetId = "$accountId:0"
-        val transfer =
-            scan.lastTransfer?.let {
-                requireInput(
-                    it.txId.matches(Regex("[0-9a-f]{64}")) &&
-                        Amount.atomic(it.amount, coin.decimals) != "0",
-                    InputError.PUBLIC_DATA_INVALID,
-                )
-                Transfer(
-                    it.txId,
-                    assetId,
-                    it.amount,
-                    if (it.incoming) wallet.address else "",
-                    it.incoming,
-                    TransferStatus.CONFIRMED,
-                )
-            }
+        val scannedTransfers =
+            (scan.transfers + listOfNotNull(scan.lastTransfer))
+                .distinctBy { it.txId }
+                .map {
+                    requireInput(
+                        it.txId.matches(Regex("[0-9a-f]{64}")) &&
+                            Amount.atomic(it.amount, coin.decimals) != "0",
+                        InputError.PUBLIC_DATA_INVALID,
+                    )
+                    Transfer(
+                        it.txId,
+                        assetId,
+                        it.amount,
+                        if (it.incoming) wallet.address else "",
+                        it.incoming,
+                        TransferStatus.CONFIRMED,
+                    )
+                }
         requireInput(scan.height >= wallet.scanFromHeight, InputError.PUBLIC_DATA_INVALID)
         return mutex.withLock {
             val current = load()
@@ -686,14 +704,29 @@ class VaultRepository(
                 current.copy(
                     accounts = current.accounts.filterNot { it.id == accountId } + account,
                     assets = current.assets.filterNot { it.id == assetId } + asset,
-                    transfers =
-                        if (transfer == null) current.transfers
-                        else current.transfers.filterNot { it.assetId == assetId } + transfer,
+                    transfers = TransferHistory.cache(current.transfers, scannedTransfers),
                     moneroWatchWallets = current.moneroWatchWallets + (mode to wallet),
                     moneroScanHeights = current.moneroScanHeights + (mode to scan.height),
                 )
             if (next != current) save(next)
             true
+        }
+    }
+
+    /**
+     * Add verified public history to the existing encrypted vault, without replacing older pages.
+     */
+    suspend fun cacheHistory(walletId: String?, assetId: String, transfers: List<Transfer>) {
+        transfers.forEach {
+            requireInput(
+                it.assetId == assetId && !LedgerAmount.decimal(it.amount).startsWith('-'),
+                InputError.PUBLIC_DATA_INVALID,
+            )
+        }
+        update { current ->
+            if (current.activeWalletId != walletId || current.assets.none { it.id == assetId })
+                current
+            else current.copy(transfers = TransferHistory.cache(current.transfers, transfers))
         }
     }
 

@@ -12,6 +12,7 @@ import io.ktor.http.content.OutgoingContent
 import io.ktor.http.headersOf
 import kotlin.io.encoding.Base64
 import kotlin.test.Test
+import kotlin.test.assertNotNull
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -159,6 +160,33 @@ class LocalMoneroScannerTest {
         }
     }
 
+    @Test
+    fun keepsEveryAtomicHistoryQuantityAboveTheJavascriptSafeIntegerLimit() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(dispatcher)
+        val client =
+            HttpClient(MockEngine { error("No network needed for a completed fixture scan") })
+        val runtime =
+            TestRuntime().apply {
+                finishAfter = 0
+                verified =
+                    """{"kind":"verified","atomic":"9007199254740993","unlockedAtomic":"9007199254740993","height":42,"transfers":[{"txId":"${"a".repeat(64)}","amountAtomic":"18446744073709551615","incoming":true},{"txId":"${"b".repeat(64)}","amountAtomic":"1","incoming":false}]}"""
+            }
+        val scanner = LocalMoneroScanner(client, { runtime }, dispatcher) { emptyMap() }
+        try {
+            val scan = assertNotNull(scanner.scan(wallet))
+            assertEquals("9007.199254740993", scan.balance)
+            assertEquals(
+                listOf("18446744.073709551615", "0.000000000001"),
+                scan.transfers.map { it.amount },
+            )
+        } finally {
+            scanner.clear()
+            client.close()
+            Dispatchers.resetMain()
+        }
+    }
+
     private class TestRuntime(
         private val stalled: Boolean = false,
         private val rpc: String =
@@ -168,6 +196,7 @@ class LocalMoneroScannerTest {
         var closes = 0
         var replies = 0
         var finishAfter = Int.MAX_VALUE
+        var verified = """{"kind":"verified","atomic":"0","unlockedAtomic":"0","height":42}"""
 
         override fun load(files: Map<String, ByteArray>) = Unit
 
@@ -180,8 +209,7 @@ class LocalMoneroScannerTest {
                 }
                 script == "airlockNext()" -> {
                     if (stalled) awaitCancellation()
-                    if (replies == finishAfter)
-                        """{"kind":"verified","atomic":"0","unlockedAtomic":"0","height":42}"""
+                    if (replies == finishAfter) verified
                     else {
                         delay(40_000)
                         rpc

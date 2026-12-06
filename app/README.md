@@ -104,7 +104,7 @@ Dentro de `shared/src/commonMain/kotlin/pub/airlock`:
 
 ## Redes e moedas compatíveis
 
-O catálogo atual contém **23 redes, 23 moedas nativas e 63 tokens**, totalizando **86 ativos**. Um mesmo símbolo em duas redes representa integrações diferentes.
+O catálogo atual contém **23 redes, 23 moedas nativas e 64 tokens**, totalizando **87 ativos**. Um mesmo símbolo em duas redes representa integrações diferentes.
 
 | Rede | Moeda nativa | Tokens cadastrados |
 |---|---|---|
@@ -122,7 +122,7 @@ O catálogo atual contém **23 redes, 23 moedas nativas e 63 tokens**, totalizan
 | Ethereum Classic | ETC | — |
 | Litecoin | LTC | — |
 | Arbitrum | ETH | BRZ, USDC, ARB, USDT, USDS, LINK, USDe |
-| Polygon | POL | USDC, USDT, LINK, BRZ |
+| Polygon | POL | USDC, USDT, LINK, BRZ, BRLA |
 | Sui | SUI | USDC |
 | Dash | DASH | — |
 | eCash | XEC | — |
@@ -132,9 +132,17 @@ O catálogo atual contém **23 redes, 23 moedas nativas e 63 tokens**, totalizan
 | HyperEVM | HYPE | USDC, LINK |
 | Robinhood Chain | ETH | USDG |
 
+BRLA na Polygon foi adicionada sem alterar o formato do cofre ou recriar carteiras. Os endereços Polygon existentes são reutilizados; o cadastro é aditivo e preserva saldos salvos, histórico, PIN e pendências. [Validação de BRLA e preservação dos dados](docs/brla-polygon-2026-12-06.json).
+
 Os contratos, emissores, mints e precisões são definidos em [CoinCatalog.kt](shared/src/commonMain/kotlin/pub/airlock/domain/CoinCatalog.kt) e [Stablecoins.kt](shared/src/commonMain/kotlin/pub/airlock/domain/Stablecoins.kt). Esses arquivos também alimentam os catálogos do firmware.
 
 As assinaturas dos 86 ativos foram verificadas localmente. Isso não equivale a uma confirmação de transferência real em cada blockchain. O fluxo Monero atual é stagenet. Na Cardano, a seleção de tokens usa UTXOs de ADA puro ou contendo apenas o token escolhido; UTXOs misturados com outros ativos são preservados. Consulte a [matriz de assinatura e seus limites](docs/all-assets-signing-2026-11-21.md).
+
+O histórico de Android e iOS usa os mesmos adaptadores de protocolo para os **87 ativos das 23 redes**. As quantidades vêm de unidades inteiras do ledger ou decimais exatos do protocolo; valores arredondados de um índice não substituem o valor da transferência. O caso BRLA `-0.000000` é coberto por regressão de precisão, assim como valores pequenos e quantidades acima da precisão de `Double`.
+
+A atualização do histórico independe da consulta de preço/saldo. As páginas consultadas são salvas no cofre existente por união de eventos; erro de provedor ou página parcial preserva o que já estava salvo. O Monero mantém todas as transações confirmadas encontradas na sincronização local. A ação de carregar mais busca períodos antigos sem apagar dados anteriores.
+
+A disponibilidade e a profundidade do histórico ainda dependem dos provedores. Quando um índice EVM está indisponível, a varredura de blocos recupera transferências externas; transferências nativas internas exigem um índice de chamadas disponível. Na BSC, esse histórico interno depende da configuração Moralis. Consulte a [auditoria de histórico, precisão e preservação](docs/all-network-history-2026-12-06.json) para fontes, cobertura dos testes e limites externos.
 
 ## APIs, RPCs e transmissão
 

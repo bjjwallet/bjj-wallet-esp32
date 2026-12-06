@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_intro">冷钱包保护用于签名的私钥。妥善保存恢复备份并仔细核对每笔交易仍然至关重要。</string>
+    <string name="security_backup_title">离线保存助记词</string>
+    <string name="security_backup_body">将助记词按顺序写在纸上或合适的金属备份板上。与设备分开保管，防止盗窃、火灾和水损。切勿拍照、上传至云端或分享。</string>
+    <string name="security_verify_title">签名前仔细核对</string>
+    <string name="security_verify_body">在冷钱包上核对完整的收款地址、网络、币种、金额和手续费。拒绝意外请求或无法核实的内容。不要仅因手机提示就批准。</string>
+    <string name="security_test_title">先测试新收款地址</string>
+    <string name="security_test_body">在硬件上核对自己的收款地址。向新地址转账时，先检查网络及所需的 memo 或 tag，再发送小额测试转账。</string>
+    <string name="security_pin_title">保护访问权限</string>
+    <string name="security_pin_body">为应用和硬件设置不同且安全的 PIN。使用后锁定两者，并妥善保管设备。PIN 不能代替恢复备份。</string>
+    <string name="security_updates_title">使用官方软件</string>
+    <string name="security_updates_body">从项目官方渠道下载应用和固件。更新前核对版本和公布的哈希值。不要下载意外消息中提供的文件。</string>
+    <string name="security_pairing_title">确认蓝牙连接</string>
+    <string name="security_pairing_body">仅与认识的手机配对。显示配对码时仔细比较，并在硬件上批准连接。拒绝陌生设备；切勿让已解锁的钱包处于无人看管的状态。</string>
+    <string name="security_privacy_title">保护隐私</string>
+    <string name="security_privacy_body">公开地址和扩展公钥可能暴露余额并关联交易。仅在必要时分享。切勿向客服提供助记词、用于花费的私钥或 PIN。</string>
+    <string name="security_recovery_title">为丢失或损坏做好准备</string>
+    <string name="security_recovery_body">提前确认备份完整且清晰可读。仅在可信硬件上恢复。切勿仅为测试备份而清除唯一正常使用的钱包。</string>
+    <string name="security_sources">延伸阅读 · 英文资料</string>
+    <string name="security_close">关闭</string>
+</resources>

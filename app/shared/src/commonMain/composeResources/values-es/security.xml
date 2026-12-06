@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_intro">La cold wallet protege las claves de firma. Las copias de recuperación seguras y la revisión de cada transacción siguen siendo esenciales.</string>
+    <string name="security_backup_title">Guarda la frase de recuperación sin conexión</string>
+    <string name="security_backup_body">Anota las palabras en orden en papel o en un respaldo metálico adecuado. Protégelo del robo, fuego y agua, separado del dispositivo. Nunca lo fotografíes, subas a la nube ni compartas.</string>
+    <string name="security_verify_title">Comprueba antes de firmar</string>
+    <string name="security_verify_body">Lee en la cold wallet la dirección completa del destinatario, red, moneda, importe y comisión. Rechaza solicitudes inesperadas o datos que no puedas verificar. No apruebes solo porque lo pida el teléfono.</string>
+    <string name="security_test_title">Prueba un destino nuevo</string>
+    <string name="security_test_body">Comprueba tu dirección de recepción en el hardware. Para un destino nuevo, revisa la red y el memo o tag requerido y envía primero un importe pequeño de prueba.</string>
+    <string name="security_pin_title">Protege el acceso</string>
+    <string name="security_pin_body">Usa PIN seguros y distintos para la app y el hardware. Bloquea ambos al terminar y protege físicamente el dispositivo. El PIN no sustituye la copia de recuperación.</string>
+    <string name="security_updates_title">Usa software oficial</string>
+    <string name="security_updates_body">Descarga la app y el firmware desde los canales oficiales del proyecto. Comprueba la versión y los hashes publicados antes de actualizar. Ignora descargas recibidas en mensajes inesperados.</string>
+    <string name="security_pairing_title">Autoriza las conexiones Bluetooth</string>
+    <string name="security_pairing_body">Empareja solo teléfonos conocidos. Compara los códigos cuando se muestren y autoriza las conexiones en el hardware. Rechaza dispositivos desconocidos; nunca dejes la cartera desbloqueada sin supervisión.</string>
+    <string name="security_privacy_title">Protege tu privacidad</string>
+    <string name="security_privacy_body">Las direcciones y claves públicas extendidas pueden revelar saldos y vincular transacciones. Compártelas solo cuando sea necesario. Nunca entregues al soporte la frase de recuperación, clave privada de gasto ni PIN.</string>
+    <string name="security_recovery_title">Prepárate para pérdida o daños</string>
+    <string name="security_recovery_body">Comprueba que la copia esté completa y legible antes de depender de ella. Restaura solo en hardware de confianza. Nunca borres tu única cartera operativa solo para probar una copia.</string>
+    <string name="security_sources">Lecturas complementarias · fuentes en inglés</string>
+    <string name="security_close">Cerrar</string>
+</resources>

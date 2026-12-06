@@ -130,7 +130,7 @@ USB data disconnects before wallets are opened or Bluetooth starts. ROM flashing
 
 ## Networks, coins and signers
 
-The catalog shared with the app contains **23 networks and 86 assets**, including native coins and the 63 registered tokens. The [complete network/token matrix](../app/README.en.md#supported-networks) is in the app README.
+The catalog shared with the app contains **23 networks and 87 assets**, including native coins and the 64 registered tokens. The [complete network/token matrix](../app/README.en.md#supported-networks) is in the app README.
 
 | Family | Implementation and integration |
 |---|---|
@@ -197,9 +197,13 @@ The LVGL path assumes ESP-IDF managed dependencies have already been resolved. F
 
 ## Installable firmware
 
-The included package for version `2026.11.21-allassets1` is:
+The included package for version `2026.12.06-release1` is:
 
-**[BJJ-Cold-Wallet-ES3C28P-2026-11-21-allassets1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-11-21-allassets1.zip)**
+**[BJJ-Cold-Wallet-ES3C28P-2026-12-06-release1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-06-release1.zip)**
+
+SHA-256: `e9a8695c39009e2aebab79b02a5d18b251d340bc0361acb4da0f2cd8b92e6b8e`
+
+Rebuilt on 2026-12-06 with Polygon BRLA, USB power only during the application and the existing Monero stagenet signer. This release was not flashed to a device during packaging. [Release validation](esp32/docs/release-validation-2026-12-06.json).
 
 Previous releases are in the [installer history](historico/instaladores/). The `instaladores` folder contains only the current ZIP.
 

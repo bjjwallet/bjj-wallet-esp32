@@ -52,4 +52,5 @@
     <string name="network_moralis_history_unsupported">この資産にはMoralisの取引履歴を利用できません。</string>
     <string name="network_history_more">さらに取引を表示</string>
     <string name="network_rate_limited">サーバーのリクエスト上限に達しました。時間をおいて再試行してください。</string>
+    <string name="network_history_older">過去の取引がある可能性があります。さらに読み込んで検索を続けてください。</string>
 </resources>

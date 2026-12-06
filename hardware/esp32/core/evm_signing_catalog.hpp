@@ -55,6 +55,7 @@ inline constexpr EvmSigningAsset evm_signing_assets[] = {
     {137, "USDT", "c2132d05d31c914a87c6611c10748aeb04b58e8f", "Polygon PoS", "POL", "m/44'/60'/0'/0/", 6},
     {137, "LINK", "b0897686c545045afc77cf20ec7a532e3120e0f1", "Polygon PoS", "POL", "m/44'/60'/0'/0/", 18},
     {137, "BRZ", "4ed141110f6eeeaba9a1df36d8c26f684d2475dc", "Polygon PoS", "POL", "m/44'/60'/0'/0/", 18},
+    {137, "BRLA", "e6a537a407488807f0bbeb0038b79004f19dddfb", "Polygon PoS", "POL", "m/44'/60'/0'/0/", 18},
     {4663, "USDG", "5fc5360d0400a0fd4f2af552add042d716f1d168", "Robinhood Chain", "ETH", "m/44'/60'/0'/0/", 6},
 };
 inline const EvmSigningAsset* evm_signing_asset(std::uint64_t chain, std::string_view symbol) {

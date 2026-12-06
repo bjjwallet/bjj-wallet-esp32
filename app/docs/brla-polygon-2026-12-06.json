@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-06T15:55:29.830042-03:00",
+  "token": {
+    "network": "polygon",
+    "chain_id": 137,
+    "symbol": "BRLA",
+    "contract": "0xe6a537a407488807f0bbeb0038b79004f19dddfb",
+    "decimals": 18,
+    "fee_symbol": "POL"
+  },
+  "catalog": {
+    "networks": 23,
+    "native_coins": 23,
+    "tokens": 64,
+    "assets": 87
+  },
+  "android_apk_built": true,
+  "android_apk_sha256": "5da0f428e4c09a85063ee7c385866ded9d25f0c3c5b9fb392e38be7a8e2824c4",
+  "ios_device_arm64_shared_compilation": "passed",
+  "physical_mobile_install_and_tests": "User will install and test; no mobile app was installed by this task.",
+  "storage_schema_changed": false,
+  "wallets_reset": false,
+  "migration": "Add only missing BRLA assets; tested both modes and multiple saved wallets, including failed durable writes.",
+  "brla_and_affected_test_suites": {
+    "pub.airlock.EvmFirmwareSigningTest": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "pub.airlock.BrlaPolygonTest": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "pub.airlock.StablecoinTest": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "pub.airlock.TokenRpcRoutingTest": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "full_suite": {
+    "tests": 259,
+    "failures": 3,
+    "errors": 0,
+    "skipped": 0
+  },
+  "preexisting_failures": [
+    "pub.airlock.BitcoinSignatureTestTest.broadcastUsesSignedBytesAndDistinguishesRejectionFromOutage",
+    "pub.airlock.BitcoinSignatureTestTest.zeroBalanceFlowSignsBeforeSubmissionAndNeverCreatesAPayment",
+    "pub.airlock.BitcoinSignatureTestTest.syntheticInputNeedsNoBalanceAndKeepsCryptographicChecks"
+  ],
+  "preexisting_failure_reason": "Synthetic Bitcoin fixtures expect TEST_MODE=true; TEST_MODE=false was preserved for normal funded payments.",
+  "firmware_evm_vectors": 47,
+  "previous_evm_vectors_unchanged": 46,
+  "portable_firmware_tests": {
+    "tests": 23,
+    "failures": 0
+  },
+  "sanitizers": "ASan/UBSan binaries terminated with SIGILL in this host environment; the 23 CTests passed after rebuilding without sanitizers.",
+  "rpc_metadata_validation": {
+    "providers": [
+      "https://polygon-bor-rpc.publicnode.com",
+      "https://1rpc.io/matic"
+    ],
+    "chain_id": 137,
+    "symbol": "BRLA",
+    "decimals": 18,
+    "configured_polygon_rpc_single_call_passed": true
+  },
+  "icon_source": "https://coin-images.coingecko.com/coins/images/40062/large/IconGreen400.png?1725459580",
+  "issuer_contract_reference": "https://app.avenia.io/Avenia-TC.pdf#page=20",
+  "transactions_broadcast": false
+}

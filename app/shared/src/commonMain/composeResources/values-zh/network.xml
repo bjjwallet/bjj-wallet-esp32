@@ -52,4 +52,5 @@
     <string name="network_moralis_history_unsupported">Moralis 暂不支持查询此资产的交易记录。</string>
     <string name="network_history_more">加载更多交易</string>
     <string name="network_rate_limited">已达到服务器查询上限。请稍后重试。</string>
+    <string name="network_history_older">可能还有更早的交易。请加载更多以继续查找。</string>
 </resources>

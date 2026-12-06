@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-06",
+  "platforms": [
+    "Android",
+    "iOS"
+  ],
+  "settings_links": {
+    "Documentation": "https://github.com/bjjwallet/bjj-wallet-esp32",
+    "Source Code": "https://github.com/bjjwallet/bjj-wallet-esp32/tree/main/app",
+    "Privacy Policy": "https://bjj-wallet.xyz/",
+    "Terms of Service": "https://bjj-wallet.xyz/"
+  },
+  "security_practices": {
+    "presentation": "Shared Compose ModalBottomSheet, scrollable body, explicit close and swipe dismissal, offline guide",
+    "languages": [
+      "en",
+      "pt",
+      "es",
+      "fr",
+      "zh",
+      "ja",
+      "it",
+      "de"
+    ],
+    "new_resources_per_language": 19,
+    "localized_settings_caption": true,
+    "topics": [
+      "offline recovery backup",
+      "hardware transaction verification",
+      "small test transfer and network/memo checks",
+      "separate app and hardware PINs",
+      "official app/firmware updates",
+      "Bluetooth approval",
+      "public-key privacy",
+      "loss and recovery without wiping the working wallet"
+    ],
+    "sources": [
+      {
+        "title": "Best practices for securing your wallet backup",
+        "publisher": "Trezor",
+        "url": "https://trezor.io/blog/security/best-practices-for-securing-your-wallet-backup"
+      },
+      {
+        "title": "Security Tips for Hardware Wallets",
+        "publisher": "Ledger",
+        "url": "https://www.ledger.com/academy/hardwarewallet/best-practices-when-using-a-hardware-wallet"
+      }
+    ],
+    "content": "Original, adapted guidance; no copied article text; English source links labelled in each app language"
+  },
+  "export_public_key_menu_removed": true,
+  "validation": {
+    "android_shared_compile": "passed",
+    "ios_arm64_shared_compile": "passed",
+    "new_translation_keys_and_nonempty_values_all_languages": "passed",
+    "duplicate_resources_and_default_references": "passed",
+    "hardware_readme_links_eight_languages": "passed",
+    "unrelated_preexisting_signing_flow_translation_gaps": {
+      "es": 13,
+      "fr": 13,
+      "zh": 13,
+      "ja": 13,
+      "it": 13,
+      "de": 13
+    },
+    "physical_mobile_run": false
+  },
+  "storage_schema_changed": false,
+  "data_erased": false,
+  "apk_generated": false,
+  "hardware_flashed": false,
+  "git_commit_created": false,
+  "remote_publish_performed": false,
+  "hardware_release": "../../hardware/esp32/docs/release-validation-2026-12-06.json"
+}

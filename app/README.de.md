@@ -104,7 +104,7 @@ Unter `shared/src/commonMain/kotlin/pub/airlock`:
 
 ## Unterstützte Netzwerke und Coins
 
-Der Katalog enthält **23 Netzwerke, 23 native Coins und 63 Token**, insgesamt **86 Assets**. Gleiche Symbole auf verschiedenen Netzwerken sind getrennte Integrationen.
+Der Katalog enthält **23 Netzwerke, 23 native Coins und 64 Token**, insgesamt **87 Assets**. Gleiche Symbole auf verschiedenen Netzwerken sind getrennte Integrationen.
 
 | Netzwerk | Nativer Coin | Registrierte Token |
 |---|---|---|
@@ -122,7 +122,7 @@ Der Katalog enthält **23 Netzwerke, 23 native Coins und 63 Token**, insgesamt *
 | Ethereum Classic | ETC | — |
 | Litecoin | LTC | — |
 | Arbitrum | ETH | BRZ, USDC, ARB, USDT, USDS, LINK, USDe |
-| Polygon | POL | USDC, USDT, LINK, BRZ |
+| Polygon | POL | USDC, USDT, LINK, BRZ, BRLA |
 | Sui | SUI | USDC |
 | Dash | DASH | — |
 | eCash | XEC | — |

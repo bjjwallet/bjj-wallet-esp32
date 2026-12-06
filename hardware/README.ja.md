@@ -130,7 +130,7 @@ hardware/
 
 ## ネットワーク、通貨、署名器
 
-共通カタログは **23 ネットワーク、86 資産**で、ネイティブコインと登録トークン 63 種を含みます。[全ネットワーク／トークン一覧](../app/README.ja.md#supported-networks)はアプリ README にあります。
+共通カタログは **23 ネットワーク、87 資産**で、ネイティブコインと登録トークン 64 種を含みます。[全ネットワーク／トークン一覧](../app/README.ja.md#supported-networks)はアプリ README にあります。
 
 | 分類 | 実装と連携 |
 |---|---|
@@ -197,9 +197,13 @@ LVGL パスは ESP-IDF 管理依存関係が解決済みである前提です。
 
 ## インストール用ファームウェア
 
-同梱バージョン `2026.11.21-allassets1` のパッケージ：
+同梱バージョン `2026.12.06-release1` のパッケージ：
 
-**[BJJ-Cold-Wallet-ES3C28P-2026-11-21-allassets1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-11-21-allassets1.zip)**
+**[BJJ-Cold-Wallet-ES3C28P-2026-12-06-release1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-06-release1.zip)**
+
+SHA-256: `e9a8695c39009e2aebab79b02a5d18b251d340bc0361acb4da0f2cd8b92e6b8e`
+
+2026年12月6日に再ビルド。Polygon の BRLA、アプリ実行中の USB 給電専用動作、既存の Monero stagenet 署名機能を維持しています。今回のパッケージ生成では基板に書き込んでいません。[リリース検証](esp32/docs/release-validation-2026-12-06.json)。
 
 過去のバージョンは[インストーラー履歴](historico/instaladores/)にあります。`instaladores` フォルダーには現行 ZIP のみを置いています。
 

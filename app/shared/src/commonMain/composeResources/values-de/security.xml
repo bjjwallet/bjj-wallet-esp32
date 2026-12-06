@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_intro">Die Cold Wallet schützt die Signaturschlüssel. Sichere Wiederherstellungskopien und die Prüfung jeder Transaktion bleiben unverzichtbar.</string>
+    <string name="security_backup_title">Wiederherstellungswörter offline aufbewahren</string>
+    <string name="security_backup_body">Schreibe die Wörter in der richtigen Reihenfolge auf Papier oder einen geeigneten Metallträger. Bewahre die Kopie getrennt vom Gerät und geschützt vor Diebstahl, Feuer und Wasser auf. Niemals fotografieren, hochladen oder teilen.</string>
+    <string name="security_verify_title">Vor dem Signieren prüfen</string>
+    <string name="security_verify_body">Prüfe vollständige Empfängeradresse, Netzwerk, Vermögenswert, Betrag und Gebühr auf der Cold Wallet. Lehne unerwartete Anfragen und nicht überprüfbare Angaben ab. Bestätige niemals allein auf Aufforderung des Telefons.</string>
+    <string name="security_test_title">Neue Empfänger testen</string>
+    <string name="security_test_body">Prüfe deine Empfangsadresse auf dem Hardwaregerät. Kontrolliere bei neuen Empfängern Netzwerk und erforderliches Memo oder Tag. Sende zuerst einen kleinen Testbetrag.</string>
+    <string name="security_pin_title">Zugriff schützen</string>
+    <string name="security_pin_body">Verwende starke, unterschiedliche PINs für App und Hardware. Sperre beide nach Gebrauch und schütze das Gerät physisch. Eine PIN ersetzt keine Wiederherstellungskopie.</string>
+    <string name="security_updates_title">Offizielle Software verwenden</string>
+    <string name="security_updates_body">Lade App und Firmware nur über die offiziellen Projektkanäle herunter. Prüfe Version und veröffentlichte Hashwerte vor Updates. Ignoriere Downloads aus unerwarteten Nachrichten.</string>
+    <string name="security_pairing_title">Bluetooth-Verbindungen bestätigen</string>
+    <string name="security_pairing_body">Kopple nur bekannte Telefone. Vergleiche angezeigte Kopplungscodes und bestätige Verbindungen auf der Hardware. Lehne unbekannte Geräte ab. Lass eine entsperrte Wallet nie unbeaufsichtigt.</string>
+    <string name="security_privacy_title">Privatsphäre schützen</string>
+    <string name="security_privacy_body">Öffentliche Adressen und erweiterte öffentliche Schlüssel können Guthaben offenlegen und Transaktionen verknüpfen. Teile sie nur bei Bedarf. Gib dem Support niemals Wiederherstellungswörter, private Ausgabeschlüssel oder PINs.</string>
+    <string name="security_recovery_title">Verlust oder Schäden einplanen</string>
+    <string name="security_recovery_body">Prüfe rechtzeitig, ob deine Kopie vollständig und lesbar ist. Stelle die Wallet nur auf vertrauenswürdiger Hardware wieder her. Lösche niemals deine einzige funktionierende Wallet, nur um eine Kopie zu testen.</string>
+    <string name="security_sources">Weiterlesen · Quellen auf Englisch</string>
+    <string name="security_close">Schließen</string>
+</resources>
