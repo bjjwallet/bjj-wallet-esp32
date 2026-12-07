@@ -92,7 +92,10 @@ class BitcoinSignatureTestTest {
             )
         }
         val raw = signed(q)
-        assertEquals(Transaction.read(raw).txid.toString(), UtxoStrategy.transactionId(raw, q))
+        assertEquals(
+            Transaction.read(raw).txid.toString(),
+            UtxoStrategy.transactionId(raw, q, transferTestMode = true),
+        )
         val tx = Transaction.read(raw)
         val tampered =
             tx.copy(
@@ -102,7 +105,63 @@ class BitcoinSignatureTestTest {
                     }
             )
         assertFailsWith<InputException> {
-            UtxoStrategy.transactionId(Transaction.write(tampered).hex(), q)
+            UtxoStrategy.transactionId(
+                Transaction.write(tampered).hex(),
+                q,
+                transferTestMode = true,
+            )
+        }
+        val witness = tx.txIn.single().witness
+        val signature = witness.stack[0].toByteArray().copyOf()
+        signature[signature.lastIndex - 1] =
+            (signature[signature.lastIndex - 1].toInt() xor 1).toByte()
+        assertTrue(Crypto.isDERSignature(signature))
+        val corrupted =
+            tx.copy(
+                txIn =
+                    listOf(
+                        tx.txIn
+                            .single()
+                            .copy(
+                                witness =
+                                    ScriptWitness(listOf(ByteVector(signature), witness.stack[1]))
+                            )
+                    )
+            )
+        assertEquals(tx.txid, corrupted.txid)
+        assertFailsWith<InputException> {
+            UtxoStrategy.transactionId(
+                Transaction.write(corrupted).hex(),
+                q,
+                transferTestMode = true,
+            )
+        }
+    }
+
+    @Test
+    fun disabledTestModeRejectsSyntheticFundingBeforeAnyHttpRequest() = runTest {
+        val q = quote()
+        val raw = signed(q)
+        var requests = 0
+        val client =
+            HttpClient(
+                MockEngine {
+                    requests++
+                    error("Synthetic funding must never be submitted with test mode disabled")
+                }
+            )
+        try {
+            val network =
+                ProductionWalletNetwork(client, transferTestMode = false) { VaultSnapshot() }
+            assertFailsWith<InputException> { UtxoStrategy.validate(q, transferTestMode = false) }
+            assertFailsWith<InputException> {
+                UtxoStrategy.transactionId(raw, q, transferTestMode = false)
+            }
+            assertFailsWith<InputException> { network.transactionId(raw, q) }
+            assertFailsWith<InputException> { network.broadcast(raw, q) }
+            assertEquals(0, requests)
+        } finally {
+            client.close()
         }
     }
 
@@ -127,7 +186,8 @@ class BitcoinSignatureTestTest {
                     }
                 )
             try {
-                val network = ProductionWalletNetwork(client) { VaultSnapshot() }
+                val network =
+                    ProductionWalletNetwork(client, transferTestMode = true) { VaultSnapshot() }
                 assertEquals(
                     expected,
                     assertFailsWith<InputException> { network.broadcast(raw, q) }.reason,
@@ -166,7 +226,7 @@ class BitcoinSignatureTestTest {
                     assets = listOf(asset),
                 )
             }
-            val production = ProductionWalletNetwork()
+            val production = ProductionWalletNetwork(transferTestMode = true)
             val network =
                 object : WalletNetwork by MockWalletNetwork() {
                     override suspend fun estimate(

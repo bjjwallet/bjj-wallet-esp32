@@ -129,19 +129,6 @@ class VaultRepository(
     /** Atomic local reset. It never sends a command to the cold wallet. */
     suspend fun resetForSynchronization(): VaultSnapshot = mutex.withLock { save(VaultSnapshot()) }
 
-<<<<<<< Updated upstream
-    suspend fun clearAppData() = mutex.withLock {
-        try {
-            withContext(dispatcher) { storage.clear() }
-        } finally {
-            // Reload durable state even if deletion completed just before cancellation.
-            cache = null
-        }
-    }
-
-=======
-<<<<<<< Updated upstream
-=======
     suspend fun clearAppData() =
         mutex.withLock {
             try {
@@ -152,8 +139,6 @@ class VaultRepository(
             }
         }
 
->>>>>>> Stashed changes
->>>>>>> Stashed changes
     suspend fun prepareAppSecurity(pin: String?): AppSecurityConfiguration {
         val record =
             pin?.let {

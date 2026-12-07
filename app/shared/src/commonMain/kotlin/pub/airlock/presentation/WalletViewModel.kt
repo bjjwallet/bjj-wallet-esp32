@@ -1301,15 +1301,7 @@ class WalletViewModel(
             val current = state.value
             if (!current.simulated && current.networkSettings.preferred == NetworkProvider.MORALIS)
                 return
-            val symbols =
-                current.assets
-                    .filter {
-                        it.coin != "monero" &&
-                            (current.simulated ||
-                                ProviderCoverage.canRead(current.networkSettings.preferred, it))
-                    }
-                    .map { it.symbol }
-                    .distinct()
+            val symbols = current.assets.filter { it.coin != "monero" }.map { it.symbol }.distinct()
             if (symbols.isEmpty()) return
             val prices = network.prices(symbols)
             mutableState.update { it.copy(prices = prices) }

@@ -10,6 +10,7 @@ import pub.airlock.domain.*
 class ProductionWalletNetwork(
     private val client: HttpClient? = null,
     private val ed25519: Ed25519Verifier? = null,
+    private val transferTestMode: Boolean = TransferTestConfig.TEST_MODE,
     private val snapshot: (suspend () -> VaultSnapshot)? = null,
 ) : WalletNetwork {
     private val transport = client?.let(::ProviderTransport)
@@ -295,7 +296,30 @@ class ProductionWalletNetwork(
     override suspend fun prices(symbols: List<String>): Map<String, String> {
         if (symbols.isEmpty()) return emptyMap()
         airLock()?.let {
-            return it.prices(symbols).also { lastProvider = NetworkProvider.AIRLOCK }
+            val prices = it.prices(symbols).toMutableMap()
+            // AirLock does not quote BRLA. Use its explicit market ID rather than a symbol search.
+            if ("BRLA" in symbols && "BRLA" !in prices) {
+                try {
+                    val response =
+                        (transport ?: throw InputException(InputError.INTEGRATION_UNAVAILABLE))
+                            .json(
+                                "https://api.coingecko.com/api/v3/simple/price",
+                                query =
+                                    listOf("ids" to "brla-digital-brla", "vs_currencies" to "usd"),
+                            )
+                    val value =
+                        (response["brla-digital-brla"] as? JsonObject)?.get("usd")
+                            ?: throw ProviderFailure(Failure.INVALID_RESPONSE)
+                    val price = decimalValue(value, 18)
+                    if (Amount.compareDecimal(price, "0") > 0) prices["BRLA"] = price
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (_: ProviderFailure) {
+                    // Keep the missing quote unknown; never turn it into a zero valuation.
+                }
+            }
+            lastProvider = NetworkProvider.AIRLOCK
+            return prices
         }
         return read("", Capability.PRICES) { it.prices(symbols) }
     }
@@ -446,7 +470,7 @@ class ProductionWalletNetwork(
                     ed25519 ?: throw InputException(InputError.INTEGRATION_UNAVAILABLE),
                 )
             quote.asset.coin in UtxoNetworks.supported ->
-                UtxoStrategy.transactionId(signedTransaction, quote)
+                UtxoStrategy.transactionId(signedTransaction, quote, transferTestMode)
             else -> EvmEncoding.transactionId(signedTransaction, quote)
         }
 
@@ -471,7 +495,7 @@ class ProductionWalletNetwork(
             }
         }
         if (quote.bitcoinSignatureTest) {
-            BitcoinSignatureTest.validate(quote, TransferTestConfig.TEST_MODE)
+            BitcoinSignatureTest.validate(quote, transferTestMode)
             val provider =
                 selected("bitcoin", Capability.BALANCE) as? UtxoExplorerProvider
                     ?: throw InputException(InputError.NETWORK_UNSUPPORTED)

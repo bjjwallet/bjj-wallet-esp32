@@ -181,9 +181,11 @@ internal object UtxoStrategy {
         throw InputException(InputError.INSUFFICIENT_BALANCE)
     }
 
-    fun validate(quote: TransferQuote): UtxoTransactionPlan {
-        if (quote.bitcoinSignatureTest)
-            BitcoinSignatureTest.validate(quote, TransferTestConfig.TEST_MODE)
+    fun validate(
+        quote: TransferQuote,
+        transferTestMode: Boolean = TransferTestConfig.TEST_MODE,
+    ): UtxoTransactionPlan {
+        if (quote.bitcoinSignatureTest) BitcoinSignatureTest.validate(quote, transferTestMode)
         val plan = quote.utxoPlan ?: throw InputException(InputError.INVALID_QUOTE)
         require(
             quote.evmPlan == null &&
@@ -216,9 +218,13 @@ internal object UtxoStrategy {
         return plan
     }
 
-    fun transactionId(raw: String, quote: TransferQuote): String =
+    fun transactionId(
+        raw: String,
+        quote: TransferQuote,
+        transferTestMode: Boolean = TransferTestConfig.TEST_MODE,
+    ): String =
         try {
-            val plan = validate(quote)
+            val plan = validate(quote, transferTestMode)
             require(raw.length <= 100000 && raw.matches(Regex("(?:[0-9a-fA-F]{2})+")))
             val tx = Transaction.read(raw)
             require(Transaction.write(tx).hex() == raw.lowercase())
