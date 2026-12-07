@@ -294,6 +294,10 @@ private fun WalletUiState.usd(assets: List<Asset>): String {
     )
 }
 
+internal fun WalletUiState.networkUsd(account: Account): String =
+    if (account.pendingPublicData || isMoneroBalancePending(account.coin)) "—"
+    else usd(assets.filter { it.accountId == account.id })
+
 private fun shortAddress(value: String) =
     if (value.length > 24) value.take(10) + "…" + value.takeLast(8) else value
 
@@ -700,21 +704,6 @@ private fun AccountsScreen(state: WalletUiState, vm: WalletViewModel) {
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
                                     )
-                                    if (standalone) {
-                                        val native = assets.filter { it.contract.isEmpty() }
-                                        val amount =
-                                            if (account.pendingPublicData || balancePending) "—"
-                                            else
-                                                CoinAmount.display(
-                                                    Amount.display(
-                                                        currencyBalance(native),
-                                                        CoinCatalog.get(account.coin).decimals,
-                                                    ),
-                                                    CoinCatalog.get(account.coin).decimals,
-                                                    LocalAppLanguage.current.code,
-                                                )
-                                        Text("$amount ${account.symbol}", fontSize = 15.sp)
-                                    }
                                     if (account.enabled && account.pendingPublicData)
                                         Text(
                                             stringResource(Res.string.account_public_data_pending),
@@ -734,11 +723,27 @@ private fun AccountsScreen(state: WalletUiState, vm: WalletViewModel) {
                                         Text("Stagenet", color = AirLockGrey, fontSize = 12.sp)
                                     }
                                 }
-                                Text(
-                                    "≈ $${if (account.pendingPublicData || balancePending) "—" else state.usd(assets)}",
-                                    color = AirLockGrey,
-                                    fontSize = 14.sp,
-                                )
+                                if (standalone) {
+                                    val native = assets.filter { it.contract.isEmpty() }
+                                    val amount =
+                                        if (account.pendingPublicData || balancePending) "—"
+                                        else
+                                            CoinAmount.display(
+                                                Amount.display(
+                                                    currencyBalance(native),
+                                                    CoinCatalog.get(account.coin).decimals,
+                                                ),
+                                                CoinCatalog.get(account.coin).decimals,
+                                                LocalAppLanguage.current.code,
+                                            )
+                                    Text(
+                                        "$amount ${account.symbol}",
+                                        fontSize = 15.sp,
+                                        textAlign = TextAlign.End,
+                                        modifier =
+                                            Modifier.testTag("account-quantity-${account.coin}"),
+                                    )
+                                }
                             }
                         }
                     }
@@ -912,6 +917,9 @@ private fun AssetsScreen(state: WalletUiState, vm: WalletViewModel) {
     val all =
         if (state.showingAddresses) state.selectedCurrencyAssets
         else state.assets.filter { it.accountId == account.id }
+    val totalUsd =
+        if (!state.showingAddresses) state.networkUsd(account)
+        else if (account.pendingPublicData) "—" else state.usd(all)
     val catalog =
         if (state.showingAddresses) emptyList()
         else
@@ -970,10 +978,11 @@ private fun AssetsScreen(state: WalletUiState, vm: WalletViewModel) {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        "$ ${if (state.selectedAccount?.pendingPublicData == true) "—" else state.usd(all)}",
+                        "$ $totalUsd",
                         color = Color.White,
                         fontSize = 32.sp,
                         fontWeight = FontWeight.Bold,
+                        modifier = Modifier.testTag("assets-total-usd"),
                     )
                     Text(
                         if (state.showingAddresses) state.selectedAsset?.symbol.orEmpty()
@@ -2124,14 +2133,7 @@ private fun DeviceScreen(state: WalletUiState, vm: WalletViewModel) {
                 )
             },
             confirmButton = {
-<<<<<<< Updated upstream
-                TextButton(
-                    enabled = !state.busy,
-                    onClick = vm::confirmDeviceCommand,
-                ) {
-=======
                 TextButton(enabled = !state.busy, onClick = vm::confirmDeviceCommand) {
->>>>>>> Stashed changes
                     Text(stringResource(Res.string.common_ok))
                 }
             },

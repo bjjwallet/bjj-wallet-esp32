@@ -134,45 +134,6 @@ internal fun NetworkSettingsDialog(
 
 @Composable
 internal fun NetworkFailureSection(state: WalletUiState, vm: WalletViewModel) {
-<<<<<<< Updated upstream
-    var showFailures by remember(state.activeWalletId) { mutableStateOf(false) }
-    val hasFailures =
-        state.networkFailure != null ||
-            state.pendingTransfers.isNotEmpty() ||
-            state.failedBalances.isNotEmpty()
-    LaunchedEffect(hasFailures) {
-        if (!hasFailures) showFailures = false
-=======
-<<<<<<< Updated upstream
-    TextButton(onClick = { vm.navigate(Screen.SETTINGS) }, enabled = !state.busy) {
-        Text(stringResource(Res.string.network_selected, state.networkSettings.preferred.label))
->>>>>>> Stashed changes
-    }
-    Row(
-        Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        TextButton(
-            onClick = { vm.navigate(Screen.SETTINGS) },
-            enabled = !state.busy,
-            modifier = Modifier.weight(1f, fill = false),
-        ) {
-            Text(stringResource(Res.string.network_selected, state.networkSettings.preferred.label))
-        }
-        if (hasFailures)
-            IconButton(
-                onClick = { showFailures = true },
-                modifier = Modifier.testTag("network-failures-warning"),
-            ) {
-                Icon(
-                    Icons.Default.WarningAmber,
-                    stringResource(Res.string.network_failures_title),
-                    tint = MaterialTheme.colorScheme.error,
-                )
-            }
-<<<<<<< Updated upstream
-=======
-=======
     var showFailures by remember(state.activeWalletId) { mutableStateOf(false) }
     val hasFailures =
         state.networkFailure != null ||
@@ -198,7 +159,6 @@ internal fun NetworkFailureSection(state: WalletUiState, vm: WalletViewModel) {
                     tint = MaterialTheme.colorScheme.error,
                 )
             }
->>>>>>> Stashed changes
     }
     if (!showFailures || !hasFailures) return
     AlertDialog(
@@ -225,22 +185,12 @@ private fun NetworkFailureDetails(
     chooseServer: () -> Unit,
 ) {
     Column(
-<<<<<<< Updated upstream
-        Modifier.fillMaxWidth()
-            .verticalScroll(rememberScrollState())
-            .testTag("network-failures"),
-=======
         Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).testTag("network-failures"),
->>>>>>> Stashed changes
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         state.networkFailure?.let { Text(stringResource(it.resource)) }
         if (state.failedBalances.isNotEmpty()) {
             Text(stringResource(Res.string.network_cached_balances))
-<<<<<<< Updated upstream
-=======
->>>>>>> Stashed changes
->>>>>>> Stashed changes
             Text(
                 state.assets
                     .filter { it.id in state.failedBalances }
@@ -249,13 +199,6 @@ private fun NetworkFailureDetails(
                     .joinToString(", "),
                 style = MaterialTheme.typography.bodySmall,
             )
-<<<<<<< Updated upstream
-=======
-<<<<<<< Updated upstream
-            TextButton(onClick = { vm.navigate(Screen.SETTINGS) }, enabled = !state.busy) {
-                Text(stringResource(Res.string.network_choose))
-=======
->>>>>>> Stashed changes
         }
         Text(
             stringResource(Res.string.network_retry_help),
@@ -266,16 +209,12 @@ private fun NetworkFailureDetails(
         }
         state.pendingTransfers.forEach { pending ->
             HorizontalDivider()
-<<<<<<< Updated upstream
-            Text("${pending.amount} ${pending.symbol} · ${CoinCatalog.get(pending.coin).name}")
-=======
             val decimals = state.assets.firstOrNull { it.id == pending.assetId }?.decimals
             val amount =
                 if (decimals == null)
                     CoinAmount.history(pending.amount, LocalAppLanguage.current.code)
                 else CoinAmount.display(pending.amount, decimals, LocalAppLanguage.current.code)
             Text("$amount ${pending.symbol} · ${CoinCatalog.get(pending.coin).name}")
->>>>>>> Stashed changes
             Text(pending.destination, style = MaterialTheme.typography.bodySmall)
             Text(pending.txId, style = MaterialTheme.typography.bodySmall)
             val supported = pending.canRetry
@@ -285,10 +224,6 @@ private fun NetworkFailureDetails(
                 modifier = Modifier.testTag("retry-${pending.txId}"),
             ) {
                 Text(stringResource(Res.string.network_check_resume))
-<<<<<<< Updated upstream
-=======
->>>>>>> Stashed changes
->>>>>>> Stashed changes
             }
             if (!supported)
                 Text(
