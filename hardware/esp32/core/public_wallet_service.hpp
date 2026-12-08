@@ -17,6 +17,7 @@ struct MoneroRequest {
     std::string_view wallet_id, archive_hex;
     std::string_view recipient{};
     std::uint64_t amount = 0, fee = 0;
+    std::string_view network = "stagenet";
 };
 inline constexpr std::size_t monero_max_archive_hex = 2 * (256 * 1024 + 93);
 enum class PublicWalletError {

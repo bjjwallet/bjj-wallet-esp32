@@ -44,7 +44,8 @@ MoneroTransferError sign_monero_transfer_archive(const Seed& seed, Bytes encrypt
                                                  std::string_view recipient, std::uint64_t amount,
                                                  std::uint64_t fee, RandomSource& random,
                                                  MoneroSignedTransfer& result,
-                                                 void (*yield)() = nullptr);
+                                                 void (*yield)() = nullptr,
+                                                 MoneroNetwork network = MoneroNetwork::Stagenet);
 
 enum class MoneroKeyImageError { None, InvalidOutputs, TooManyOutputs, Crypto };
 inline constexpr std::size_t monero_max_key_images = 128;

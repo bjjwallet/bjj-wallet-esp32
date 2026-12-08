@@ -12,10 +12,10 @@ import io.ktor.http.content.OutgoingContent
 import io.ktor.http.headersOf
 import kotlin.io.encoding.Base64
 import kotlin.test.Test
-import kotlin.test.assertNotNull
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertNotNull
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.delay
@@ -38,7 +38,9 @@ class LocalMoneroScannerTest {
         val engine =
             MockEngine.create {
                 this.dispatcher = dispatcher
-                addHandler {
+                addHandler { request ->
+                    if (request.url.encodedPath == "/get_info")
+                        return@addHandler respond("""{"status":"OK","nettype":"mainnet"}""")
                     requests++
                     if (requests == 1) respond("", HttpStatusCode.ServiceUnavailable)
                     else respond("{}")
@@ -69,7 +71,9 @@ class LocalMoneroScannerTest {
         val engine =
             MockEngine.create {
                 this.dispatcher = dispatcher
-                addHandler {
+                addHandler { request ->
+                    if (request.url.encodedPath == "/get_info")
+                        return@addHandler respond("""{"status":"OK","nettype":"mainnet"}""")
                     if (available) respond("{}") else respond("", HttpStatusCode.ServiceUnavailable)
                 }
             }
@@ -110,6 +114,8 @@ class LocalMoneroScannerTest {
             MockEngine.create {
                 this.dispatcher = dispatcher
                 addHandler { request ->
+                    if (request.url.encodedPath == "/get_info")
+                        return@addHandler respond("""{"status":"OK","nettype":"mainnet"}""")
                     val bytes = (request.body as OutgoingContent.ByteArrayContent).bytes()
                     when (++requests) {
                         1 -> {
@@ -144,8 +150,11 @@ class LocalMoneroScannerTest {
     fun stopsAndClosesTheRuntimeWhenTheScannerStopsResponding() = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         Dispatchers.setMain(dispatcher)
-        val engine = MockEngine { error("No daemon request expected") }
-        val client = HttpClient(engine)
+        val engine = MockEngine { request ->
+            check(request.url.encodedPath == "/get_info")
+            respond("""{"status":"OK","nettype":"mainnet"}""")
+        }
+        val client = HttpClient(engine) { install(HttpTimeout) }
         val runtime = TestRuntime(stalled = true)
         val scanner = LocalMoneroScanner(client, { runtime }, dispatcher) { emptyMap() }
         try {
@@ -165,7 +174,14 @@ class LocalMoneroScannerTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         Dispatchers.setMain(dispatcher)
         val client =
-            HttpClient(MockEngine { error("No network needed for a completed fixture scan") })
+            HttpClient(
+                MockEngine { request ->
+                    check(request.url.encodedPath == "/get_info")
+                    respond("""{"status":"OK","nettype":"mainnet"}""")
+                }
+            ) {
+                install(HttpTimeout)
+            }
         val runtime =
             TestRuntime().apply {
                 finishAfter = 0

@@ -45,10 +45,14 @@ class ProductionHardwareWallet(
 
     override suspend fun discover() = connection.discover()
 
+    private var selectedMoneroNetwork: MoneroNetwork? = null
+    private var explicitMoneroNetwork = false
     private var connectedDeviceId: String? = null
     private var synchronizedDeviceId: String? = null
 
     override suspend fun connect(deviceId: String) {
+        selectedMoneroNetwork = null
+        explicitMoneroNetwork = false
         progress.value = TransferStage.CONNECTING
         connection.connect(deviceId)
         connectedDeviceId = deviceId
@@ -65,6 +69,8 @@ class ProductionHardwareWallet(
     }
 
     override suspend fun connectMonero(deviceId: String, onPairing: () -> Unit) {
+        selectedMoneroNetwork = null
+        explicitMoneroNetwork = false
         connection.connectMonero(deviceId, onPairing)
         connectedDeviceId = deviceId
     }
@@ -232,10 +238,44 @@ class ProductionHardwareWallet(
         (connection.request("get_device_info") as? JsonObject)?.get("monero_sync_version") ==
             JsonPrimitive(1)
 
+    override suspend fun selectMoneroNetwork(network: MoneroNetwork) {
+        val info = connection.request("get_device_info").jsonObject
+        val explicit = info["monero_network_selection_version"] == JsonPrimitive(2)
+        val advertised =
+            if (explicit)
+                (info["monero_networks"] as? JsonArray).orEmpty().mapNotNull {
+                    (it as? JsonPrimitive)?.content
+                }
+            else listOf((info["monero_network"] as? JsonPrimitive)?.content ?: "stagenet")
+        requireInput(network.wireName in advertised, InputError.NETWORK_MISMATCH)
+        selectedMoneroNetwork = network
+        explicitMoneroNetwork = explicit
+    }
+
+    private suspend fun ensureMoneroNetwork(): MoneroNetwork {
+        selectedMoneroNetwork?.let {
+            return it
+        }
+        val info = connection.request("get_device_info").jsonObject
+        val defaultNetwork =
+            if (info["monero_network_selection_version"] == JsonPrimitive(2))
+                info["monero_default_network"] ?: JsonPrimitive("mainnet")
+            else info["monero_network"]
+        val network =
+            if (defaultNetwork == JsonPrimitive("mainnet")) MoneroNetwork.MAINNET
+            else MoneroNetwork.STAGENET
+        selectMoneroNetwork(network)
+        return network
+    }
+
     override suspend fun supportsMoneroSigning(): Boolean =
         (connection.request("get_device_info") as? JsonObject)?.let {
             it["monero_signing_version"] == JsonPrimitive(1) &&
-                it["monero_network"] == JsonPrimitive("stagenet")
+                (it["monero_network"] ==
+                    JsonPrimitive((selectedMoneroNetwork ?: MoneroNetwork.STAGENET).wireName) ||
+                    (it["monero_network_selection_version"] == JsonPrimitive(2) &&
+                        JsonPrimitive((selectedMoneroNetwork ?: MoneroNetwork.MAINNET).wireName) in
+                            (it["monero_networks"] as? JsonArray).orEmpty()))
         } == true
 
     override suspend fun signMoneroTransfer(
@@ -245,17 +285,19 @@ class ProductionHardwareWallet(
         unsigned: MoneroUnsignedTransfer,
     ): MoneroSignedTransfer {
         requireMoneroDevice()
+        val network = ensureMoneroNetwork()
         requireInput(
             quote.asset.coin == "monero" &&
                 quote.asset.decimals == 12 &&
-                isMoneroAddress(quote.destination, MoneroNetwork.STAGENET) &&
+                isMoneroAddress(quote.asset.address, network) &&
+                isMoneroAddress(quote.destination, network) &&
                 Amount.atomic(quote.fee, 12) == unsigned.feeAtomic,
             InputError.INVALID_QUOTE,
         )
         val data =
             try {
                 moneroRequest("monero_sign_transfer", walletId, mode) {
-                    put("network", "stagenet")
+                    put("network", network.wireName)
                     put("recipient", quote.destination)
                     put("amount_atomic", Amount.atomic(quote.amount, 12))
                     put("fee_atomic", unsigned.feeAtomic)
@@ -280,7 +322,7 @@ class ProductionHardwareWallet(
             }
         requireInput(
             data.keys == setOf("wallet_id", "mode", "network", "txid", "tx_hex") &&
-                data.text("network") == "stagenet",
+                data.text("network") == network.wireName,
             InputError.PUBLIC_DATA_INVALID,
         )
         return MoneroSignedTransfer(data.text("txid"), data.text("tx_hex"))
@@ -306,7 +348,9 @@ class ProductionHardwareWallet(
             data.keys == setOf("wallet_id", "mode", "network", "address"),
             InputError.PUBLIC_DATA_INVALID,
         )
-        return MoneroReceiveAddress(data.text("address"), moneroNetwork(data))
+        val network = moneroNetwork(data)
+        requireInput(network == selectedMoneroNetwork, InputError.NETWORK_MISMATCH)
+        return MoneroReceiveAddress(data.text("address"), network)
     }
 
     override suspend fun moneroWatchWallet(walletId: String, mode: WalletMode): MoneroWatchWallet {
@@ -339,6 +383,7 @@ class ProductionHardwareWallet(
         val height =
             (data["restore_height"] as? JsonPrimitive)?.takeUnless { it.isString }?.longOrNull
                 ?: throw InputException(InputError.PUBLIC_DATA_INVALID)
+        requireInput(moneroNetwork(data) == selectedMoneroNetwork, InputError.NETWORK_MISMATCH)
         return MoneroWatchWallet(
             data.text("address"),
             data.text("private_view_key"),
@@ -372,7 +417,10 @@ class ProductionHardwareWallet(
             }
         val rows = data["signed_key_images"] as? JsonArray
         requireInput(
-            data["offset"] == JsonPrimitive(0) && rows?.size == outputs.count,
+            data["offset"] == JsonPrimitive(0) &&
+                rows?.size == outputs.count &&
+                (!explicitMoneroNetwork ||
+                    data["network"] == JsonPrimitive(selectedMoneroNetwork!!.wireName)),
             InputError.PUBLIC_DATA_INVALID,
         )
         return rows!!
@@ -396,12 +444,14 @@ class ProductionHardwareWallet(
         payload: JsonObjectBuilder.() -> Unit = {},
     ): JsonObject {
         requireInput(validColdWalletId(walletId), InputError.PUBLIC_DATA_INVALID)
+        val network = ensureMoneroNetwork()
         val data =
             connection.request(
                 method,
                 buildJsonObject {
                     put("wallet_id", walletId)
                     put("mode", mode.name)
+                    if (explicitMoneroNetwork) put("network", network.wireName)
                     payload()
                 },
             ) as? JsonObject ?: throw InputException(InputError.PUBLIC_DATA_INVALID)

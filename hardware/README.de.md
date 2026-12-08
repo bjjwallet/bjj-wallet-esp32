@@ -143,7 +143,7 @@ Der mit der App geteilte Katalog umfasst **23 Netzwerke und 87 Assets**, darunte
 | Stellar | XLM und Assets nach Code/Emittent |
 | Sui | SUI und USDC mit expliziten Typen beim Zahlungsaufbau |
 | TON | V4R2-Wallet und USDT, abgeleitete und geprüfte Jetton-Wallet-Identität |
-| Monero | wallet2-Archiv, RingCT mit CLSAG/Bulletproof+; derzeit Stagenet |
+| Monero | wallet2-Archiv, RingCT mit CLSAG/Bulletproof+; derzeit Mainnet / Stagenet |
 
 Firmware-Adress- und Tokenkataloge entstehen aus `CoinCatalog.kt` und `Stablecoins.kt` der App. Prüfungen lehnen abweichende Kataloge ab. Erzeugen oder prüfen im Projektstamm:
 
@@ -197,13 +197,13 @@ Der LVGL-Pfad setzt aufgelöste verwaltete ESP-IDF-Abhängigkeiten voraus. Inter
 
 ## Installierbare Firmware
 
-Enthaltenes Paket für Version `2026.12.06-release1`:
+Enthaltenes Paket für Version `2026.12.07-monero-mainnet1`:
 
-**[BJJ-Cold-Wallet-ES3C28P-2026-12-06-release1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-06-release1.zip)**
+**[BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip)**
 
-SHA-256: `e9a8695c39009e2aebab79b02a5d18b251d340bc0361acb4da0f2cd8b92e6b8e`
+SHA-256: `61f7200a2511adf7b274ff271ef2685d88bb625ab7bdcac553950cda31bcd961`
 
-Am 06.12.2026 neu kompiliert: BRLA auf Polygon, USB nur zur Stromversorgung während der Anwendung und der bestehende Monero-Signierer auf Stagenet. Diese Version wurde bei der Paketerstellung nicht auf ein Gerät geflasht. [Release-Prüfung](esp32/docs/release-validation-2026-12-06.json).
+Am 06.12.2026 neu kompiliert: BRLA auf Polygon, USB nur zur Stromversorgung während der Anwendung und der bestehende Monero-Signierer auf Stagenet. Diese Version wurde bei der Paketerstellung nicht auf ein Gerät geflasht. [Release-Prüfung](esp32/docs/monero-mainnet-validation-2026-12-07.json).
 
 Frühere Versionen liegen im [Installer-Archiv](historico/instaladores/). Der Ordner `instaladores` enthält nur die aktuelle ZIP-Datei.
 

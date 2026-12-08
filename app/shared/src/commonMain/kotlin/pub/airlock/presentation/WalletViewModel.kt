@@ -73,7 +73,7 @@ data class TransferDraft(
 
 internal val WalletUiState.canSendMonero: Boolean
     get() =
-        moneroNetwork == MoneroNetwork.STAGENET &&
+        moneroNetwork != null &&
             moneroScannerAvailable &&
             moneroWatchImported &&
             moneroHeight != null &&
@@ -258,6 +258,7 @@ class WalletViewModel(
         val mode: WalletMode,
         val outputs: MoneroOutputs?,
         val addressOnly: Boolean,
+        val network: MoneroNetwork,
         val payment: MoneroPayment? = null,
     )
 
@@ -546,6 +547,30 @@ class WalletViewModel(
             else it
         }
 
+    fun selectMoneroNetwork(network: MoneroNetwork) = runOperation {
+        val current = state.value
+        val mode = current.mode ?: return@runOperation
+        val walletId = current.activeWalletId ?: return@runOperation
+        if (
+            current.screen != Screen.MONERO_SYNC ||
+                current.selectedAccount?.coin != "monero" ||
+                !appAuthorized
+        )
+            return@runOperation
+        moneroScanner?.clear()
+        vault.selectMoneroNetwork(mode, walletId, network)
+        publishMonero(mode)
+        mutableState.update {
+            it.copy(
+                moneroNeedsImages = false,
+                quote = null,
+                selectedAsset = null,
+                chainHistory = emptyMap(),
+                historyErrors = emptyMap(),
+            )
+        }
+    }
+
     fun setMoneroRestoreHeight(height: Long?) = runOperation {
         val current = state.value
         val mode = current.mode ?: return@runOperation
@@ -618,7 +643,16 @@ class WalletViewModel(
             withTimeoutOrNull(30_000L) { hardware.discover() }?.filter { it.id == deviceId }
                 ?: throw InputException(InputError.DEVICE_DISCONNECTED)
         requireInput(devices.isNotEmpty(), InputError.DEVICE_DISCONNECTED)
-        pendingMonero = MoneroSync(wallet.id, coldId, mode, outputs, addressOnly, payment)
+        pendingMonero =
+            MoneroSync(
+                wallet.id,
+                coldId,
+                mode,
+                outputs,
+                addressOnly,
+                snapshot.moneroNetwork(mode),
+                payment,
+            )
         mutableState.update {
             it.copy(
                 screen = Screen.MONERO_DEVICE,
@@ -656,6 +690,7 @@ class WalletViewModel(
                     if (sync.outputs == null) InputError.MONERO_VIEW_SYNC_REQUIRED
                     else InputError.MONERO_KEY_IMAGES_UNAVAILABLE,
                 )
+            hardware.selectMoneroNetwork(sync.network)
             if (vault.snapshot().hardwareBlockedUntil > now()) startBlockCountdown()
             else if (hardwareRequiresPin == true)
                 mutableState.update { it.copy(screen = Screen.MONERO_PIN) }
@@ -913,12 +948,14 @@ class WalletViewModel(
                 )
                 if (sync.addressOnly) {
                     val address = hardware.moneroReceiveAddress(sync.coldId, sync.mode)
+                    requireInput(address.network == sync.network, InputError.NETWORK_MISMATCH)
                     vault.saveMoneroReceiveAddress(sync.mode, address, sync.localId)
                     publishMonero(sync.mode)
                     return
                 }
                 if (sync.outputs == null) {
                     val watch = hardware.moneroWatchWallet(sync.coldId, sync.mode)
+                    requireInput(watch.network == sync.network, InputError.NETWORK_MISMATCH)
                     vault.saveMoneroWatchWallet(sync.mode, watch, sync.localId)
                     publishMonero(sync.mode)
                     null
@@ -956,14 +993,6 @@ class WalletViewModel(
             )
         }
         withContext(NonCancellable) { hardware.disconnect() }
-    }
-
-    private fun VaultSnapshot.moneroNetwork(mode: WalletMode): MoneroNetwork? {
-        moneroWatchWallets[mode]?.let {
-            return it.network
-        }
-        val asset = assets.singleOrNull { it.id == "${mode.name}:monero:0" } ?: return null
-        return MoneroNetwork.entries.firstOrNull { isMoneroAddress(asset.address, it) }
     }
 
     private suspend fun publishMonero(mode: WalletMode) {
@@ -1301,7 +1330,13 @@ class WalletViewModel(
             val current = state.value
             if (!current.simulated && current.networkSettings.preferred == NetworkProvider.MORALIS)
                 return
-            val symbols = current.assets.filter { it.coin != "monero" }.map { it.symbol }.distinct()
+            val symbols =
+                current.assets
+                    .filter {
+                        it.coin != "monero" || current.moneroNetwork == MoneroNetwork.MAINNET
+                    }
+                    .map { it.symbol }
+                    .distinct()
             if (symbols.isEmpty()) return
             val prices = network.prices(symbols)
             mutableState.update { it.copy(prices = prices) }
@@ -2078,7 +2113,14 @@ class WalletViewModel(
             if (quote.asset.coin == "monero") {
                 val scanner =
                     moneroScanner ?: throw InputException(InputError.MONERO_SCANNER_UNAVAILABLE)
-                scanner.submitTransfer(txId, pending.signedTransaction)
+                val network =
+                    MoneroNetwork.entries.singleOrNull { isMoneroAddress(quote.asset.address, it) }
+                        ?: throw InputException(InputError.NETWORK_MISMATCH)
+                requireInput(
+                    isMoneroAddress(quote.destination, network),
+                    InputError.NETWORK_MISMATCH,
+                )
+                scanner.submitTransfer(network, txId, pending.signedTransaction)
             } else {
                 requireInput(
                     network.broadcast(pending.signedTransaction, quote) == txId,

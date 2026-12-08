@@ -127,7 +127,7 @@ O catálogo atual contém **23 redes, 23 moedas nativas e 64 tokens**, totalizan
 | Dash | DASH | — |
 | eCash | XEC | — |
 | Base | ETH | USDC, USDS, EURC, LINK, BRZ, USDe, USDT |
-| Monero — stagenet no fluxo Monero atual | XMR | — |
+| Monero — mainnet / stagenet no fluxo Monero atual | XMR | — |
 | Stellar | XLM | USDC, BRLP, BRZ |
 | HyperEVM | HYPE | USDC, LINK |
 | Robinhood Chain | ETH | USDG |
@@ -136,7 +136,7 @@ BRLA na Polygon foi adicionada sem alterar o formato do cofre ou recriar carteir
 
 Os contratos, emissores, mints e precisões são definidos em [CoinCatalog.kt](shared/src/commonMain/kotlin/pub/airlock/domain/CoinCatalog.kt) e [Stablecoins.kt](shared/src/commonMain/kotlin/pub/airlock/domain/Stablecoins.kt). Esses arquivos também alimentam os catálogos do firmware.
 
-As assinaturas dos 86 ativos foram verificadas localmente. Isso não equivale a uma confirmação de transferência real em cada blockchain. O fluxo Monero atual é stagenet. Na Cardano, a seleção de tokens usa UTXOs de ADA puro ou contendo apenas o token escolhido; UTXOs misturados com outros ativos são preservados. Consulte a [matriz de assinatura e seus limites](docs/all-assets-signing-2026-11-21.md).
+As assinaturas dos 86 ativos foram verificadas localmente. Isso não equivale a uma confirmação de transferência real em cada blockchain. O fluxo Monero atual é mainnet / stagenet. Na Cardano, a seleção de tokens usa UTXOs de ADA puro ou contendo apenas o token escolhido; UTXOs misturados com outros ativos são preservados. Consulte a [matriz de assinatura e seus limites](docs/all-assets-signing-2026-11-21.md).
 
 O histórico de Android e iOS usa os mesmos adaptadores de protocolo para os **87 ativos das 23 redes**. As quantidades vêm de unidades inteiras do ledger ou decimais exatos do protocolo; valores arredondados de um índice não substituem o valor da transferência. O caso BRLA `-0.000000` é coberto por regressão de precisão, assim como valores pequenos e quantidades acima da precisão de `Double`.
 
@@ -157,7 +157,7 @@ O app separa a consulta a provedores da construção e verificação de transaç
 - **Stellar:** API Horizon.
 - **Sui:** GraphQL para consulta, preparação e execução.
 - **TON:** APIs TON Center para TON e USDT.
-- **Monero:** scanner e fluxo watch-only próprios, com assinatura no hardware e rede stagenet no firmware atual.
+- **Monero:** scanner e fluxo watch-only próprios, com assinatura no hardware e rede mainnet / stagenet no firmware atual.
 
 AirLock e Moralis continuam disponíveis nas operações cobertas por seus adaptadores. A escolha de um explorador Bitcoin não substitui o RPC próprio de outra rede. O botão SEND depende da existência de uma rota de envio para o ativo; consultar um saldo não é suficiente para autorizar a transmissão.
 

@@ -127,14 +127,14 @@ app/
 | Dash | DASH | — |
 | eCash | XEC | — |
 | Base | ETH | USDC, USDS, EURC, LINK, BRZ, USDe, USDT |
-| Monero——当前流程使用 stagenet | XMR | — |
+| Monero——当前流程使用 mainnet / stagenet | XMR | — |
 | Stellar | XLM | USDC, BRLP, BRZ |
 | HyperEVM | HYPE | USDC, LINK |
 | Robinhood Chain | ETH | USDG |
 
 合约、发行方、mint 和精度定义位于 [CoinCatalog.kt](shared/src/commonMain/kotlin/pub/airlock/domain/CoinCatalog.kt) 和 [Stablecoins.kt](shared/src/commonMain/kotlin/pub/airlock/domain/Stablecoins.kt)。这些文件也用于生成固件目录。
 
-全部 86 种资产的签名已在本地验证。这不表示每条区块链上的真实转账均已确认。当前 Monero 流程使用 stagenet。Cardano 代币选择使用纯 ADA UTXO 或仅含所选代币的 UTXO；混有其他资产的 UTXO 保持不动。详见[签名矩阵与限制](docs/all-assets-signing-2026-11-21.md)。
+全部 86 种资产的签名已在本地验证。这不表示每条区块链上的真实转账均已确认。当前 Monero 流程使用 mainnet / stagenet。Cardano 代币选择使用纯 ADA UTXO 或仅含所选代币的 UTXO；混有其他资产的 UTXO 保持不动。详见[签名矩阵与限制](docs/all-assets-signing-2026-11-21.md)。
 
 ## API、RPC 与广播
 
@@ -149,7 +149,7 @@ app/
 - **Stellar：** Horizon API。
 - **Sui：** GraphQL 查询、准备与执行。
 - **TON：** TON Center API 支持 TON 和 USDT。
-- **Monero：** 专用扫描器及只读观察流程，硬件签名；当前固件使用 stagenet。
+- **Monero：** 专用扫描器及只读观察流程，硬件签名；当前固件使用 mainnet / stagenet。
 
 AirLock 和 Moralis 继续用于各自适配器支持的操作。选择 Bitcoin 浏览器不会替换其他网络自身的 RPC。SEND 按钮要求该资产已实现提交路径；能查询余额不等于能广播交易。
 

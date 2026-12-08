@@ -53,7 +53,7 @@ Déroulement d’un transfert :
 
 **La seed et les clés privées de dépense restent dans la cold wallet. L’application ne demande ni n’importe la seed pour fonctionner.** Elle traite les identifiants d’accès ; le mode watch-only Monero peut conserver la clé privée de visualisation dans le coffre chiffré. Cette clé permet de consulter les mouvements, pas d’autoriser des dépenses.
 
-Le catalogue comprend **23 réseaux et 87 actifs : 23 monnaies natives et 64 tokens**. Il inclut Bitcoin, Ethereum et les réseaux EVM, Solana, Cardano, TRON, XRP Ledger, TON, Sui, Stellar, Litecoin, Dogecoin, Bitcoin Cash, Dash, eCash et Monero. Le firmware actuel utilise **stagenet** pour Monero. La matrice par réseau et token figure dans le README de l’application.
+Le catalogue comprend **23 réseaux et 87 actifs : 23 monnaies natives et 64 tokens**. Il inclut Bitcoin, Ethereum et les réseaux EVM, Solana, Cardano, TRON, XRP Ledger, TON, Sui, Stellar, Litecoin, Dogecoin, Bitcoin Cash, Dash, eCash et Monero. Le firmware actuel utilise **mainnet / stagenet** pour Monero. La matrice par réseau et token figure dans le README de l’application.
 
 L’application utilise **Kotlin Multiplatform et Compose Multiplatform**, avec des intégrations natives Android et iOS.
 

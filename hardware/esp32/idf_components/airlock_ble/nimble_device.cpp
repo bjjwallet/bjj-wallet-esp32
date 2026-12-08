@@ -858,6 +858,7 @@ std::string NimbleDeviceService::request_monero(const MoneroRequest& request,
     prompt.request.connection = connection;
     prompt.request.monero = request.operation;
     prompt.request.monero_mode = request.mode;
+    prompt.request.monero_network = request.network;
     prompt.request.wallet_id = request.wallet_id;
     if (request.operation == MoneroOperation::SignTransfer) {
         prompt.request.monero_recipient = request.recipient;
@@ -927,7 +928,7 @@ std::string NimbleDeviceService::wait_for_signature(TransactionPrompt&& prompt,
                 result.success = state.wallet.run_monero(
                     {*request.monero, request.monero_mode, request.wallet_id,
                      request.payload.view(), request.monero_recipient, request.monero_amount,
-                     request.monero_fee},
+                     request.monero_fee, request.monero_network},
                     request.password.view(), result.encoded, result.error);
             } else {
                 result.success = state.wallet.sign_transaction(

@@ -127,14 +127,14 @@ app/
 | Dash | DASH | — |
 | eCash | XEC | — |
 | Base | ETH | USDC, USDS, EURC, LINK, BRZ, USDe, USDT |
-| Monero — 現在の処理は stagenet | XMR | — |
+| Monero — 現在の処理は mainnet / stagenet | XMR | — |
 | Stellar | XLM | USDC, BRLP, BRZ |
 | HyperEVM | HYPE | USDC, LINK |
 | Robinhood Chain | ETH | USDG |
 
 コントラクト、発行者、mint、小数桁数は [CoinCatalog.kt](shared/src/commonMain/kotlin/pub/airlock/domain/CoinCatalog.kt) と [Stablecoins.kt](shared/src/commonMain/kotlin/pub/airlock/domain/Stablecoins.kt) で定義し、ファームウェアのカタログ生成にも使用します。
 
-86 資産すべての署名をローカル検証済みです。各ブロックチェーンで実際の送金が確定したことは示しません。Monero は現在 stagenet を使用します。Cardano は ADA のみ、または選択トークンのみを含む UTXO を選び、他資産が混在した UTXO は変更しません。[署名一覧と制限](docs/all-assets-signing-2026-11-21.md)を参照してください。
+86 資産すべての署名をローカル検証済みです。各ブロックチェーンで実際の送金が確定したことは示しません。Monero は現在 mainnet / stagenet を使用します。Cardano は ADA のみ、または選択トークンのみを含む UTXO を選び、他資産が混在した UTXO は変更しません。[署名一覧と制限](docs/all-assets-signing-2026-11-21.md)を参照してください。
 
 ## API、RPC、配信
 
@@ -149,7 +149,7 @@ app/
 - **Stellar：** Horizon API。
 - **Sui：** 照会・準備・実行に GraphQL。
 - **TON：** TON と USDT に TON Center API。
-- **Monero：** 専用スキャナーと監視専用処理、ハードウェア署名。現在のファームウェアは stagenet。
+- **Monero：** 専用スキャナーと監視専用処理、ハードウェア署名。現在のファームウェアは mainnet / stagenet。
 
 AirLock と Moralis は各アダプターが対応する操作に利用できます。Bitcoin エクスプローラーを選んでも別ネットワークの RPC は置き換わりません。SEND は対象資産の送信経路が実装されている場合に有効になります。残高を読めるだけでは配信できません。
 

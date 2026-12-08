@@ -679,13 +679,16 @@ void saved_wallet_flow() {
     watch.coin = "Wallet A";
     watch.request.connection = 7;
     watch.request.monero = MoneroOperation::WatchWallet;
+    watch.request.monero_network = "mainnet";
     app.poll_signing(device, d.now);
     CHECK(contains_text(view.root(), "Wallet A") && contains_text(view.root(), "STANDARD"));
+    CHECK(contains_text(view.root(), "Mainnet"));
     snapshot(view, "device-monero-approval.ppm");
     d.action("ok");
     CHECK(!device.job);
     d.text("Public Phrase A");
     CHECK(device.job && device.job->request.monero == MoneroOperation::WatchWallet &&
+          device.job->request.monero_network == "mainnet" &&
           device.job->request.password.equals("Public Phrase A"));
     device.result = SigningResult{device.job->token, 7, "fixture-view-response", {}, true};
     app.poll_signing(device, d.now);

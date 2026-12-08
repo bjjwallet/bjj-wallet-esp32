@@ -127,7 +127,7 @@ The current catalog contains **23 networks, 23 native coins and 64 tokens**, tot
 | Dash | DASH | — |
 | eCash | XEC | — |
 | Base | ETH | USDC, USDS, EURC, LINK, BRZ, USDe, USDT |
-| Monero — stagenet in the current Monero flow | XMR | — |
+| Monero — mainnet / stagenet in the current Monero flow | XMR | — |
 | Stellar | XLM | USDC, BRLP, BRZ |
 | HyperEVM | HYPE | USDC, LINK |
 | Robinhood Chain | ETH | USDG |
@@ -136,7 +136,7 @@ BRLA on Polygon was added without changing the vault format or recreating wallet
 
 Contracts, issuers, mints and precisions are defined in [CoinCatalog.kt](shared/src/commonMain/kotlin/pub/airlock/domain/CoinCatalog.kt) and [Stablecoins.kt](shared/src/commonMain/kotlin/pub/airlock/domain/Stablecoins.kt). These files also feed the firmware catalogs.
 
-Signatures for all 86 assets were verified locally. This does not demonstrate a real transfer confirmation on every blockchain. The current Monero flow uses stagenet. Cardano token selection uses pure ADA UTXOs or UTXOs containing only the selected token; UTXOs mixed with other assets are left untouched. See the [signature matrix and limitations](docs/all-assets-signing-2026-11-21.md).
+Signatures for all 86 assets were verified locally. This does not demonstrate a real transfer confirmation on every blockchain. The current Monero flow uses mainnet / stagenet. Cardano token selection uses pure ADA UTXOs or UTXOs containing only the selected token; UTXOs mixed with other assets are left untouched. See the [signature matrix and limitations](docs/all-assets-signing-2026-11-21.md).
 
 Android and iOS share protocol history adapters for **87 assets on 23 networks**. Quantities come from integer ledger units or exact protocol decimals; rounded index display values do not replace transfer amounts. The BRLA `-0.000000` issue has a precision regression, alongside tiny values and quantities exceeding `Double` precision.
 
@@ -157,7 +157,7 @@ The app separates provider queries from transaction construction and verificatio
 - **Stellar:** Horizon API.
 - **Sui:** GraphQL for queries, preparation and execution.
 - **TON:** TON Center APIs for TON and USDT.
-- **Monero:** Dedicated scanner and watch-only flow, with hardware signing and stagenet in the current firmware.
+- **Monero:** Dedicated scanner and watch-only flow, with hardware signing and mainnet / stagenet in the current firmware.
 
 AirLock and Moralis remain available for operations covered by their adapters. Selecting a Bitcoin explorer does not replace another network’s own RPC. The SEND button requires an implemented submission route for the asset; reading a balance alone does not authorize broadcasting.
 

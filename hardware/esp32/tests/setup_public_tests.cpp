@@ -360,8 +360,10 @@ void multi_wallet_sync() {
         Credential payload;
         CHECK(vault.monero_view_qr(session, "Public Shared Phrase", 0, request.mode, payload,
                                    force_view_key ||
-                                       request.operation == MoneroOperation::WatchWallet) ==
-              VaultError::None);
+                                       request.operation == MoneroOperation::WatchWallet,
+                                   request.network == "mainnet"
+                                       ? crypto::MoneroNetwork::Mainnet
+                                       : crypto::MoneroNetwork::Stagenet) == VaultError::None);
         return std::string(payload.view());
     };
     reply = json_exchange(rpc, transport, watch_request(first));
@@ -383,6 +385,19 @@ void multi_wallet_sync() {
           field(public_address, "network") == "stagenet");
     CHECK(field(json_exchange(rpc, transport, address_request(second)).get(), "error") ==
           "MONERO_DISABLED");
+    const auto with_network = [](std::string request, std::string_view network) {
+        request.insert(request.size() - 2, ",\"network\":\"" + std::string(network) + "\"");
+        return request;
+    };
+    const auto main_address_reply =
+        json_exchange(rpc, transport, with_network(address_request(first), "mainnet"));
+    const auto* main_address = cJSON_GetObjectItemCaseSensitive(main_address_reply.get(), "data");
+    CHECK(field(main_address, "network") == "mainnet");
+    CHECK(field(main_address, "address").size() == 95 &&
+          field(main_address, "address") != field(public_address, "address"));
+    CHECK(
+        field(json_exchange(rpc, transport, with_network(address_request(first), "testnet")).get(),
+              "error") == "INVALID_PARAMS");
     force_view_key = true;
     const auto rejected_address = exchange(rpc, transport, address_request(first));
     CHECK(rejected_address.find("MONERO_FAILED") != rejected_address.npos &&

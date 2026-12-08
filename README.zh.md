@@ -53,7 +53,7 @@
 
 **种子和用于支出的私钥保留在冷钱包中。应用运行钱包时不会索取或导入种子。** 应用会处理访问凭据；Monero 只读观察模式可能将私有查看密钥保存在加密保险库中。该密钥可以查看交易，但不能授权支出。
 
-当前目录包含 **23 个网络、87 种资产：23 种原生币和 64 种代币**。涵盖 Bitcoin、Ethereum 及 EVM 网络、Solana、Cardano、TRON、XRP Ledger、TON、Sui、Stellar、Litecoin、Dogecoin、Bitcoin Cash、Dash、eCash 和 Monero。当前固件的 Monero 流程使用 **stagenet**。各网络和代币的完整矩阵见应用 README。
+当前目录包含 **23 个网络、87 种资产：23 种原生币和 64 种代币**。涵盖 Bitcoin、Ethereum 及 EVM 网络、Solana、Cardano、TRON、XRP Ledger、TON、Sui、Stellar、Litecoin、Dogecoin、Bitcoin Cash、Dash、eCash 和 Monero。当前固件的 Monero 流程使用 **mainnet / stagenet**。各网络和代币的完整矩阵见应用 README。
 
 应用采用 **Kotlin Multiplatform 和 Compose Multiplatform**，结合 Android 与 iOS 原生集成。
 

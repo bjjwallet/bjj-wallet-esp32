@@ -153,7 +153,7 @@ Catálogo de origem em [pt_br.json](../ui/locales/pt_br.json).
 | `transfer_fee` | `"Taxa"` |
 | `transfer_change` | `"Troco"` |
 | `transfer_change_address` | `"Endereço de troco"` |
-| `monero_view_setup` | `"Monero (stagenet)"` |
+| `monero_view_setup` | `"Monero (XMR)"` |
 | `monero_export_receive_address` | `"Compartilhar o endereço público de recebimento com o app conectado?"` |
 | `monero_preparing_receive_address` | `"Preparando o endereço de recebimento…"` |
 | `monero_transfer_review` | `"Confirmar envio de XMR"` |

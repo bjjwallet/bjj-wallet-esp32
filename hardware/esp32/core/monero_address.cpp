@@ -409,7 +409,8 @@ bool monero_transfer_supported() {
 MoneroTransferError sign_monero_transfer_archive(const Seed& seed, Bytes encrypted,
                                                  std::string_view recipient, std::uint64_t amount,
                                                  std::uint64_t fee, RandomSource& random,
-                                                 MoneroSignedTransfer& result, void (*yield)()) {
+                                                 MoneroSignedTransfer& result, void (*yield)(),
+                                                 MoneroNetwork network) {
     result = {};
     if (encrypted.size > monero_max_unsigned_bytes || recipient.size() != 95)
         return MoneroTransferError::Capacity;
@@ -438,7 +439,7 @@ MoneroTransferError sign_monero_transfer_archive(const Seed& seed, Bytes encrypt
                                            recipient.size(),
                                            amount,
                                            fee,
-                                           true};
+                                           network == MoneroNetwork::Stagenet};
     std::size_t written = 0;
     const auto error = airlock_monero_sign_on_worker(
         request, result.transaction.data(), result.transaction.size(), written, result.txid.data());
@@ -466,7 +467,8 @@ MoneroTransferError sign_monero_transfer_archive(const Seed& seed, Bytes encrypt
 #else
 MoneroTransferError sign_monero_transfer_archive(const Seed&, Bytes, std::string_view,
                                                  std::uint64_t, std::uint64_t, RandomSource&,
-                                                 MoneroSignedTransfer& result, void (*)()) {
+                                                 MoneroSignedTransfer& result, void (*)(),
+                                                 MoneroNetwork) {
     result = {};
     return MoneroTransferError::Unsupported;
 }

@@ -146,7 +146,7 @@
     "transfer_fee": "Commissione",
     "transfer_change": "Importo restituito al tuo wallet",
     "transfer_change_address": "Indirizzo di restituzione",
-    "monero_view_setup": "Monero (stagenet)",
+    "monero_view_setup": "Monero (XMR)",
     "monero_export_receive_address": "Condividere l’indirizzo pubblico di ricezione con l’app connessa?",
     "monero_preparing_receive_address": "Preparazione dell’indirizzo di ricezione…",
     "monero_transfer_review": "Conferma invio di XMR",

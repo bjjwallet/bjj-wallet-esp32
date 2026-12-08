@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
+#include "core/monero_address.hpp"
 #include "core/network_accounts.hpp"
 #include "core/public_wallet_service.hpp"
 #include "core/secure_allocation.hpp"
@@ -174,7 +175,8 @@ class SetupVault {
                                    std::vector<ReceivingAddress>& output, std::size_t index = 0);
     VaultError monero_view_qr(const UnlockSession& session, std::string_view phrase,
                               std::size_t index, PublicWalletMode mode, Credential& qr,
-                              bool include_view_key = true);
+                              bool include_view_key = true,
+                              crypto::MoneroNetwork network = crypto::MoneroNetwork::Stagenet);
 
   private:
     SetupStore& store_;

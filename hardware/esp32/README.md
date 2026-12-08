@@ -1059,8 +1059,19 @@ obrigar um cliente antigo a solicitar, armazenar ou mostrar as duas carteiras.
 
 ### Monero stagenet por Bluetooth
 
-A imagem de teste com `AIRLOCK_MONERO_STAGENET_SYNC=ON` anuncia
-`monero_sync_version: 1`. Em **Configurações → Monero (stagenet)**, o usuário
+A distribuição com `AIRLOCK_MONERO_SYNC=ON` habilita **mainnet e stagenet**.
+O alias antigo `AIRLOCK_MONERO_STAGENET_SYNC` continua aceito no build.
+`get_device_info` anuncia `monero_network_selection_version: 2`,
+`monero_networks: ["mainnet", "stagenet"]`, `monero_default_network: "mainnet"`
+e mantém `monero_network: "stagenet"` para os clientes antigos sem seleção.
+Os comandos Monero novos incluem `network` explicitamente; a ausência mantém
+a semântica stagenet antiga. Respostas, aprovação local e assinatura preservam
+a rede selecionada. A migração do app mantém dados de stagenet separados,
+incluindo pendências e progresso, por carteira e modo. Veja o
+[plano de validação mainnet](../../docs/MONERO_MAINNET.md).
+
+A capacidade `monero_sync_version: 1` continua válida.
+Em **Configurações → Monero (XMR)**, o usuário
 pode habilitar ou desabilitar Monero por carteira. O padrão é habilitado.
 `get_wallets` e os grupos de `get_accounts` retornam o mesmo
 `config.monero_enabled`.
@@ -1078,7 +1089,7 @@ demais moedas se o usuário recusar.
 descriptografado por arquivo. Retorna o lote completo com `offset: 0`
 ou um erro, preservando o ID e o enquadramento `###EOF###`.
 
-Para testar envio em stagenet, compile a biblioteca estática com o compilador
+Para testar envio nas duas redes, compile a biblioteca estática com o compilador
 Xtensa e o componente `rust-src` da mesma versão (validado com 1.90.0.0).
 A partir de `hardware`:
 
@@ -1087,12 +1098,12 @@ cargo +esp -Z build-std=core,alloc build --locked --release --no-default-feature
   --target xtensa-esp32s3-none-elf --manifest-path esp32/monero_signer/Cargo.toml
 
 idf.py -C esp32/firmware -B "$PWD/esp32/build-monero-board" \
-  -DAIRLOCK_MONERO_STAGENET_SYNC=ON \
+  -DAIRLOCK_MONERO_SYNC=ON \
   -DAIRLOCK_MONERO_SIGNER_ARCHIVE="$PWD/esp32/monero_signer/target/xtensa-esp32s3-none-elf/release/libairlock_monero_signer.a" build
 ```
 
 Essa imagem anuncia `monero_signing_version: 1`. `monero_sign_transfer`
-recebe `wallet_id`, `mode`, `network: "stagenet"`, `recipient`, `amount_atomic`,
+recebe `wallet_id`, `mode`, `network: "mainnet"` ou `"stagenet"`, `recipient`, `amount_atomic`,
 `fee_atomic` e `unsigned_txset`. Valor e taxa são strings inteiras em
 unidades atômicas. O visor mostra carteira, modo, rede, destinatário completo,
 valor e taxa. A frase de transação é digitada na cold. O assinador compara os

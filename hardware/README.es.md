@@ -143,7 +143,7 @@ El catálogo compartido contiene **23 redes y 87 activos**, con las monedas nati
 | Stellar | XLM y activos identificados por código/emisor |
 | Sui | SUI y USDC con tipos explícitos al construir pagos |
 | TON | Cartera V4R2 y USDT, con identidad jetton derivada y verificada |
-| Monero | Archivo wallet2, firma RingCT con CLSAG/Bulletproof+; stagenet actual |
+| Monero | Archivo wallet2, firma RingCT con CLSAG/Bulletproof+; mainnet / stagenet actual |
 
 Los catálogos de direcciones y tokens se generan a partir de `CoinCatalog.kt` y `Stablecoins.kt` de la aplicación. Las verificaciones rechazan divergencias. Para generar o comprobar, ejecuta desde la raíz del repositorio:
 
@@ -197,13 +197,13 @@ La ruta LVGL presupone que las dependencias gestionadas ESP-IDF ya están resuel
 
 ## Firmware listo para instalar
 
-El paquete incluido para la versión `2026.12.06-release1` está en:
+El paquete incluido para la versión `2026.12.07-monero-mainnet1` está en:
 
-**[BJJ-Cold-Wallet-ES3C28P-2026-12-06-release1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-06-release1.zip)**
+**[BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip)**
 
-SHA-256: `e9a8695c39009e2aebab79b02a5d18b251d340bc0361acb4da0f2cd8b92e6b8e`
+SHA-256: `61f7200a2511adf7b274ff271ef2685d88bb625ab7bdcac553950cda31bcd961`
 
-Recompilado el 06/12/2026 con BRLA en Polygon, USB solo para alimentación durante la aplicación y el firmante Monero existente en stagenet. Esta versión no se instaló en la placa al generar el paquete. [Validación de la versión](esp32/docs/release-validation-2026-12-06.json).
+Recompilado el 07/12/2026 con BRLA en Polygon, USB solo para alimentación durante la aplicación y el firmante Monero existente en mainnet / stagenet. Esta versión no se instaló en la placa al generar el paquete. [Validación de la versión](esp32/docs/monero-mainnet-validation-2026-12-07.json).
 
 Las versiones anteriores están en el [historial de instaladores](historico/instaladores/). La carpeta `instaladores` contiene solo el ZIP actual.
 

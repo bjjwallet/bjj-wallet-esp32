@@ -562,7 +562,7 @@ VaultError SetupVault::recover(const UnlockSession& session, std::string_view tr
 }
 VaultError SetupVault::monero_view_qr(const UnlockSession& session, std::string_view phrase,
                                       std::size_t index, PublicWalletMode mode, Credential& qr,
-                                      bool include_view_key) {
+                                      bool include_view_key, crypto::MoneroNetwork network) {
     qr.clear();
     if (!session.authorized)
         return VaultError::WrongPin;
@@ -594,8 +594,8 @@ VaultError SetupVault::monero_view_qr(const UnlockSession& session, std::string_
         return status;
     std::string address;
     crypto::Key view;
-    if (crypto::derive_monero_view_wallet(seed, crypto::MoneroNetwork::Stagenet, random_, address,
-                                          view) != crypto::HdError::None)
+    if (crypto::derive_monero_view_wallet(seed, network, random_, address, view) !=
+        crypto::HdError::None)
         return VaultError::Crypto;
     const auto hex = [](const auto& bytes, auto* out) {
         constexpr char digits[] = "0123456789abcdef";
@@ -611,19 +611,20 @@ VaultError SetupVault::monero_view_qr(const UnlockSession& session, std::string_
     crypto::Sensitive<384> payload;
     auto* text = reinterpret_cast<char*>(payload.value.data());
     const char* mode_name = mode == PublicWalletMode::Standard ? "STANDARD" : "HIDDEN";
+    const char* network_name = network == crypto::MoneroNetwork::Mainnet ? "mainnet" : "stagenet";
     if (include_view_key)
         hex(view.value, key.value.data());
     const auto size = include_view_key
                           ? std::snprintf(text, payload.value.size(),
                                           "{\"wallet_id\":\"%s\",\"mode\":\"%s\",\"network\":"
-                                          "\"stagenet\",\"address\":\"%s\","
+                                          "\"%s\",\"address\":\"%s\","
                                           "\"private_view_key\":\"%s\",\"restore_height\":0}",
-                                          id, mode_name, address.c_str(),
+                                          id, mode_name, network_name, address.c_str(),
                                           reinterpret_cast<const char*>(key.value.data()))
                           : std::snprintf(text, payload.value.size(),
                                           "{\"wallet_id\":\"%s\",\"mode\":\"%s\",\"network\":"
-                                          "\"stagenet\",\"address\":\"%s\"}",
-                                          id, mode_name, address.c_str());
+                                          "\"%s\",\"address\":\"%s\"}",
+                                          id, mode_name, network_name, address.c_str());
     if (size < 0 || static_cast<std::size_t>(size) >= payload.value.size() ||
         !qr.assign({text, static_cast<std::size_t>(size)}))
         return VaultError::Crypto;

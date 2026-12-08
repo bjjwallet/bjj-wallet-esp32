@@ -456,9 +456,14 @@ std::string PublicWalletRpc::dispatch(std::string_view request) {
         if (service_.utxo_signing_supported() &&
             !cJSON_AddNumberToObject(info.get(), "ledger_signing_version", 1))
             return {};
+        const char* monero_networks[] = {"mainnet", "stagenet"};
         if (service_.monero_sync_supported() &&
-            (!cJSON_AddNumberToObject(info.get(), "monero_sync_version", 1) ||
+            (!cJSON_AddNumberToObject(info.get(), "monero_network_selection_version", 2) ||
+             !cJSON_AddItemToObject(info.get(), "monero_networks",
+                                    cJSON_CreateStringArray(monero_networks, 2)) ||
+             !cJSON_AddNumberToObject(info.get(), "monero_sync_version", 1) ||
              !cJSON_AddNumberToObject(info.get(), "monero_receive_address_version", 1) ||
+             !cJSON_AddStringToObject(info.get(), "monero_default_network", "mainnet") ||
              !cJSON_AddStringToObject(info.get(), "monero_network", "stagenet")))
             return {};
         if (service_.monero_transfer_supported() &&
@@ -581,6 +586,15 @@ std::string PublicWalletRpc::dispatch(std::string_view request) {
         MoneroRequest operation{
             kind, mode_name == "STANDARD" ? PublicWalletMode::Standard : PublicWalletMode::Hidden,
             wallet->valuestring, hex};
+        const auto* selected_network = cJSON_GetObjectItemCaseSensitive(params, "network");
+        if (selected_network) {
+            if (!text(selected_network, 8) ||
+                (std::string_view(selected_network->valuestring) != "mainnet" &&
+                 std::string_view(selected_network->valuestring) != "stagenet"))
+                return response(id, nullptr, "INVALID_PARAMS");
+            operation.network = selected_network->valuestring;
+        }
+        // Requests from older apps omit the network and retain their original stagenet meaning.
         if (sign_monero) {
             const auto* network = cJSON_GetObjectItemCaseSensitive(params, "network");
             const auto* recipient = cJSON_GetObjectItemCaseSensitive(params, "recipient");
@@ -595,8 +609,9 @@ std::string PublicWalletRpc::dispatch(std::string_view request) {
             constexpr std::string_view base58 =
                 "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
             if (cJSON_GetArraySize(params) != 7 || !text(network, 8) ||
-                std::string_view(network->valuestring) != "stagenet" || !text(recipient, 95) ||
-                std::strlen(recipient->valuestring) != 95 ||
+                (std::string_view(network->valuestring) != "stagenet" &&
+                 std::string_view(network->valuestring) != "mainnet") ||
+                !text(recipient, 95) || std::strlen(recipient->valuestring) != 95 ||
                 std::string_view(recipient->valuestring).find_first_not_of(base58) !=
                     std::string_view::npos ||
                 !amount("amount_atomic", operation.amount) || !amount("fee_atomic", operation.fee))
@@ -621,7 +636,7 @@ std::string PublicWalletRpc::dispatch(std::string_view request) {
                 !text(exported_wallet, 64) ||
                 std::string_view(wallet->valuestring) != exported_wallet->valuestring ||
                 !text(exported_mode, 8) || mode_name != exported_mode->valuestring ||
-                !text(network, 8) || std::string_view(network->valuestring) != "stagenet")
+                !text(network, 8) || std::string_view(network->valuestring) != operation.network)
                 return response(id, nullptr, "MONERO_FAILED");
         }
         return response(id, data.release());

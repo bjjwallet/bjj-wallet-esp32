@@ -127,14 +127,14 @@ Le catalogue comprend **23 réseaux, 23 monnaies natives et 64 tokens**, soit **
 | Dash | DASH | — |
 | eCash | XEC | — |
 | Base | ETH | USDC, USDS, EURC, LINK, BRZ, USDe, USDT |
-| Monero — stagenet pour le flux Monero actuel | XMR | — |
+| Monero — mainnet / stagenet pour le flux Monero actuel | XMR | — |
 | Stellar | XLM | USDC, BRLP, BRZ |
 | HyperEVM | HYPE | USDC, LINK |
 | Robinhood Chain | ETH | USDG |
 
 Contrats, émetteurs, mints et précisions sont définis dans [CoinCatalog.kt](shared/src/commonMain/kotlin/pub/airlock/domain/CoinCatalog.kt) et [Stablecoins.kt](shared/src/commonMain/kotlin/pub/airlock/domain/Stablecoins.kt), qui alimentent aussi les catalogues du firmware.
 
-Les signatures des 86 actifs ont été vérifiées localement. Cela ne prouve pas une confirmation réelle sur chaque blockchain. Monero utilise stagenet. Cardano sélectionne des UTXOs d’ADA pur ou contenant uniquement le token choisi ; les UTXOs mélangés à d’autres actifs restent intacts. Voir la [matrice de signatures et ses limites](docs/all-assets-signing-2026-11-21.md).
+Les signatures des 86 actifs ont été vérifiées localement. Cela ne prouve pas une confirmation réelle sur chaque blockchain. Monero utilise mainnet / stagenet. Cardano sélectionne des UTXOs d’ADA pur ou contenant uniquement le token choisi ; les UTXOs mélangés à d’autres actifs restent intacts. Voir la [matrice de signatures et ses limites](docs/all-assets-signing-2026-11-21.md).
 
 ## APIs, RPCs et diffusion
 
@@ -149,7 +149,7 @@ L’application distingue les requêtes aux fournisseurs de la construction et v
 - **Stellar :** API Horizon.
 - **Sui :** GraphQL pour consulter, préparer et exécuter.
 - **TON :** APIs TON Center pour TON et USDT.
-- **Monero :** Scanner et flux watch-only dédiés, signature matérielle et stagenet dans le firmware actuel.
+- **Monero :** Scanner et flux watch-only dédiés, signature matérielle et mainnet / stagenet dans le firmware actuel.
 
 AirLock et Moralis restent disponibles pour les opérations de leurs adaptateurs. Choisir un explorateur Bitcoin ne remplace pas le RPC d’un autre réseau. SEND exige une route d’envoi implémentée pour l’actif ; consulter un solde ne suffit pas à autoriser une diffusion.
 

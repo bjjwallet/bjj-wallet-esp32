@@ -143,7 +143,7 @@ Le catalogue commun comporte **23 réseaux et 87 actifs**, dont les monnaies nat
 | Stellar | XLM et actifs identifiés par code/émetteur |
 | Sui | SUI et USDC avec types explicites dans les paiements |
 | TON | Portefeuille V4R2 et USDT, identité jetton dérivée et vérifiée |
-| Monero | Archive wallet2, signature RingCT CLSAG/Bulletproof+ ; stagenet actuel |
+| Monero | Archive wallet2, signature RingCT CLSAG/Bulletproof+ ; mainnet / stagenet actuel |
 
 Les catalogues d’adresses et tokens du firmware proviennent de `CoinCatalog.kt` et `Stablecoins.kt`. Les contrôles refusent les divergences. Pour générer ou vérifier, depuis la racine du dépôt :
 
@@ -197,13 +197,13 @@ Le chemin LVGL suppose les dépendances gérées ESP-IDF déjà résolues. Pour 
 
 ## Firmware prêt à installer
 
-Le paquet fourni pour la version `2026.12.06-release1` est :
+Le paquet fourni pour la version `2026.12.07-monero-mainnet1` est :
 
-**[BJJ-Cold-Wallet-ES3C28P-2026-12-06-release1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-06-release1.zip)**
+**[BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip)**
 
-SHA-256: `e9a8695c39009e2aebab79b02a5d18b251d340bc0361acb4da0f2cd8b92e6b8e`
+SHA-256: `61f7200a2511adf7b274ff271ef2685d88bb625ab7bdcac553950cda31bcd961`
 
-Recompilé le 06/12/2026 avec BRLA sur Polygon, USB réservé à l’alimentation pendant l’application et le signataire Monero existant sur stagenet. Cette version n’a pas été installée sur une carte lors de la génération du paquet. [Validation de la version](esp32/docs/release-validation-2026-12-06.json).
+Recompilé le 07/12/2026 avec BRLA sur Polygon, USB réservé à l’alimentation pendant l’application et le signataire Monero existant sur mainnet / stagenet. Cette version n’a pas été installée sur une carte lors de la génération du paquet. [Validation de la version](esp32/docs/monero-mainnet-validation-2026-12-07.json).
 
 Les versions précédentes sont dans [l’historique des installateurs](historico/instaladores/). Le dossier `instaladores` contient uniquement le ZIP actuel.
 
