@@ -156,4 +156,6 @@
     <string name="hardware_approval_required">コールドウォレット画面で接続要求を承認してください。PINは誤りとして数えられていません。</string>
     <string name="hardware_failure">コールドウォレットで認証または公開データのエクスポートを完了できませんでした。これはデバイスのエラーであり、PINが誤っているという確認ではありません。保存済みウォレットは保持されています。</string>
     <string name="hardware_pin_setup_required">接続する前に、コールドウォレットで必須のアクセス PIN を設定してください。</string>
+    <string name="metal_gold">金</string>
+    <string name="metal_silver">銀</string>
 </resources>

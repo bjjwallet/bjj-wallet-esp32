@@ -845,6 +845,11 @@ class ProductionHardwareWallet(
         try {
             connect(deviceId)
             val capabilities = connection.request("get_device_info").jsonObject
+            requireInput(
+                !PreciousMetals.supportedByHardware(asset) ||
+                    capabilities["precious_metals_signing_version"] == JsonPrimitive(1),
+                InputError.INTEGRATION_UNAVAILABLE,
+            )
             val generic = capabilities["evm_transfer_signing_version"] == JsonPrimitive(1)
             requireInput(
                 generic ||

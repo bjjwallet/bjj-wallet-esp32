@@ -855,11 +855,11 @@ private fun AddAccountScreen(state: WalletUiState, vm: WalletViewModel) {
                         val (tokens, unsupportedTokens) =
                             Stablecoins.forNetwork(coin.coin).partition(state::supportsToken)
                         val symbols =
-                            if (supported) listOf(coin.symbol) + tokens.map { it.symbol }
+                            if (supported) listOf(coin.symbol) + tokens.map { it.labeledSymbol() }
                             else emptyList()
                         val unsupported =
                             (listOfNotNull(coin.symbol.takeUnless { supported }) +
-                                    unsupportedTokens.map { it.symbol } +
+                                    unsupportedTokens.map { it.labeledSymbol() } +
                                     PendingAssets.tokens[coin.coin].orEmpty())
                                 .distinct()
                         if (symbols.isNotEmpty())
@@ -998,7 +998,7 @@ private fun AssetsScreen(state: WalletUiState, vm: WalletViewModel) {
                         modifier = Modifier.testTag("assets-total-usd"),
                     )
                     Text(
-                        if (state.showingAddresses) state.selectedAsset?.symbol.orEmpty()
+                        if (state.showingAddresses) state.selectedAsset?.labeledSymbol().orEmpty()
                         else state.selectedAccount?.name.orEmpty(),
                         color = Color.White,
                         fontSize = 10.sp,
@@ -1070,12 +1070,13 @@ private fun AssetsScreen(state: WalletUiState, vm: WalletViewModel) {
                         Modifier.fillMaxWidth().padding(16.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        CoinIcon(asset.displayIcon, asset.symbol, 38)
+                        CoinIcon(asset.displayIcon, asset.labeledSymbol(), 38)
                         Column(Modifier.weight(1f).padding(horizontal = 16.dp)) {
                             Text(
-                                "${asset.name} · ${asset.symbol}",
+                                "${asset.name} · ${asset.labeledSymbol()}",
                                 fontSize = 16.sp,
-                                maxLines = 1,
+                                maxLines =
+                                    if (PreciousMetals.kind(asset) != null) Int.MAX_VALUE else 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
                             if (state.showingAddresses)
@@ -1094,7 +1095,7 @@ private fun AssetsScreen(state: WalletUiState, vm: WalletViewModel) {
                                     LocalAppLanguage.current.code,
                                 )
                             Text(
-                                "$balance ${asset.symbol}",
+                                "$balance ${asset.labeledSymbol()}",
                                 fontSize = 14.sp,
                                 textAlign = TextAlign.End,
                             )
@@ -1109,6 +1110,10 @@ private fun AssetsScreen(state: WalletUiState, vm: WalletViewModel) {
                 }
             }
             items(missing, key = { "catalog-${it.first}" }) { (symbol, name, icon) ->
+                val label =
+                    Stablecoins.forNetwork(account.coin)
+                        .find { it.symbol == symbol }
+                        ?.labeledSymbol() ?: symbol
                 Surface(
                     onClick = { vm.openCatalogAsset(symbol) },
                     enabled = !state.busy,
@@ -1117,10 +1122,8 @@ private fun AssetsScreen(state: WalletUiState, vm: WalletViewModel) {
                     modifier = Modifier.testTag("catalog-asset-$symbol"),
                 ) {
                     ListItem(
-                        headlineContent = {
-                            Text(if (name == symbol) symbol else "$name · $symbol")
-                        },
-                        leadingContent = { CoinIcon(icon, symbol, 38) },
+                        headlineContent = { Text(if (name == symbol) label else "$name · $label") },
+                        leadingContent = { CoinIcon(icon, label, 38) },
                         trailingContent = { Text("—", color = AirLockGrey) },
                     )
                 }
@@ -1311,7 +1314,7 @@ private fun AssetScreen(state: WalletUiState, vm: WalletViewModel, actions: Addr
                                 .background(Color.White, RoundedCornerShape(24.dp))
                                 .padding(2.dp)
                         ) {
-                            CoinIcon(asset.displayIcon, asset.symbol, 22)
+                            CoinIcon(asset.displayIcon, asset.labeledSymbol(), 22)
                         }
                     }
                     Spacer(Modifier.width(48.dp))
@@ -1321,7 +1324,7 @@ private fun AssetScreen(state: WalletUiState, vm: WalletViewModel, actions: Addr
                         "Stagenet"
                     else networkName(asset)
                 Text(
-                    "${asset.symbol} · $network",
+                    "${asset.labeledSymbol()} · $network",
                     color = Color.White,
                     fontSize = 14.sp,
                     modifier = Modifier.padding(bottom = 8.dp),
@@ -1413,7 +1416,7 @@ private fun AssetScreen(state: WalletUiState, vm: WalletViewModel, actions: Addr
             enabled = !state.busy,
             modifier = Modifier.padding(horizontal = 8.dp),
         ) {
-            Text(stringResource(Res.string.transfer_transactions_title, asset.symbol))
+            Text(stringResource(Res.string.transfer_transactions_title, asset.labeledSymbol()))
         }
         val historyIds = state.selectedCurrencyAssets.map { it.id }.toSet() + asset.id
         val localTransfers = state.transfers.filter { it.assetId in historyIds }.reversed()
@@ -1480,7 +1483,7 @@ private fun AssetScreen(state: WalletUiState, vm: WalletViewModel, actions: Addr
                                         )
                                     )
                                     Text(
-                                        "${if (tx.incoming) "+" else "−"}${CoinAmount.history(tx.amount, LocalAppLanguage.current.code)} ${asset.symbol}",
+                                        "${if (tx.incoming) "+" else "−"}${CoinAmount.history(tx.amount, LocalAppLanguage.current.code)} ${asset.labeledSymbol()}",
                                         modifier = Modifier.fillMaxWidth(),
                                         color = AirLockGreen,
                                     )
@@ -1576,7 +1579,10 @@ private fun AssetScreen(state: WalletUiState, vm: WalletViewModel, actions: Addr
                 if (asset.coin == "monero" && state.moneroNetwork == MoneroNetwork.STAGENET)
                     "Monero · Stagenet"
                 else networkName(asset)
-            PageTitle(stringResource(Res.string.receive_title, asset.name), close = { vm.back() })
+            PageTitle(
+                stringResource(Res.string.receive_title, asset.labeledName()),
+                close = { vm.back() },
+            )
             Column(
                 Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -1695,7 +1701,7 @@ private fun TransferScreen(state: WalletUiState, vm: WalletViewModel, actions: A
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
         PageTitle(
             if (confirming) stringResource(Res.string.transfer_confirm)
-            else stringResource(Res.string.send_title, asset.symbol),
+            else stringResource(Res.string.send_title, asset.labeledSymbol()),
             back =
                 if (confirming) {
                     { vm.back() }
@@ -1723,7 +1729,7 @@ private fun TransferScreen(state: WalletUiState, vm: WalletViewModel, actions: A
                 DetailValue(stringResource(Res.string.transfer_source), asset.address)
                 DetailValue(
                     stringResource(Res.string.transfer_recipient_amount),
-                    "${CoinAmount.display(quote.amount, asset.decimals, language)} ${asset.symbol}",
+                    "${CoinAmount.display(quote.amount, asset.decimals, language)} ${asset.labeledSymbol()}",
                 )
                 DetailValue(
                     stringResource(Res.string.transaction_input_to_label),
@@ -1742,7 +1748,7 @@ private fun TransferScreen(state: WalletUiState, vm: WalletViewModel, actions: A
                 quote.utxoPlan?.let { plan ->
                     DetailValue(
                         stringResource(Res.string.utxo_change),
-                        "${CoinAmount.display(Amount.display(plan.change.toString(), asset.decimals), asset.decimals, language)} ${asset.symbol}",
+                        "${CoinAmount.display(Amount.display(plan.change.toString(), asset.decimals), asset.decimals, language)} ${asset.labeledSymbol()}",
                     )
                     if (plan.change > 0 && plan.changeAddress != asset.address)
                         DetailValue(
@@ -1781,7 +1787,7 @@ private fun TransferScreen(state: WalletUiState, vm: WalletViewModel, actions: A
                         stringResource(
                             Res.string.evm_confirm_hardware,
                             quote.feeCurrency.symbol,
-                            asset.symbol,
+                            asset.labeledSymbol(),
                         ),
                         style = MaterialTheme.typography.bodySmall,
                     )
@@ -1796,12 +1802,12 @@ private fun TransferScreen(state: WalletUiState, vm: WalletViewModel, actions: A
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    CoinIcon(asset.displayIcon, asset.name)
+                    CoinIcon(asset.displayIcon, asset.labeledName())
                     Text(
                         stringResource(
                             Res.string.send_available,
                             CoinAmount.display(available, asset.decimals, language),
-                            asset.symbol,
+                            asset.labeledSymbol(),
                         ),
                         modifier = Modifier.weight(1f),
                         style = MaterialTheme.typography.titleMedium,
@@ -1853,7 +1859,7 @@ private fun TransferScreen(state: WalletUiState, vm: WalletViewModel, actions: A
                         stringResource(Res.string.transaction_input_amount_label),
                         Modifier.testTag("transfer-amount"),
                         enabled = !state.busy,
-                        unit = asset.symbol,
+                        unit = asset.labeledSymbol(),
                         maximum = available,
                     )
                 }

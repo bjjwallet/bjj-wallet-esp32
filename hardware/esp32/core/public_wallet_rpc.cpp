@@ -444,6 +444,9 @@ std::string PublicWalletRpc::dispatch(std::string_view request) {
         if (service_.brz_signing_supported() &&
             !cJSON_AddNumberToObject(info.get(), "evm_transfer_signing_version", 1))
             return {};
+        if (service_.brz_signing_supported() &&
+            !cJSON_AddNumberToObject(info.get(), "precious_metals_signing_version", 1))
+            return {};
         if (service_.solana_signing_supported() &&
             !cJSON_AddNumberToObject(info.get(), "solana_signing_version", 1))
             return {};

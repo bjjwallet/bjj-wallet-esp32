@@ -174,7 +174,9 @@
     "device_block_hint": "Rejects connections from this ID without a PIN or approval prompt. Delete the blocked record to allow it again.",
     "devices_save_error": "Could not save the change.",
     "transfer_amount": "Amount to receive",
-    "transfer_signature_request": "App: sign this transfer?"
+    "transfer_signature_request": "App: sign this transfer?",
+    "metal_gold": "Gold",
+    "metal_silver": "Silver"
   },
   "original": {
     "menu.menu_items": "Read Me\nConnections\nNew Wallet\nImport Wallet\nLanguage\nSystem Info\nOfficial Site\nShutdown\nReboot",

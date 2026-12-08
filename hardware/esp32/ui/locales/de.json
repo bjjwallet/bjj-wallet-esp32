@@ -174,7 +174,9 @@
     "device_block_hint": "Lehnt Verbindungen dieser ID ohne PIN- oder Bestätigungsabfrage ab. Löschen Sie den gesperrten Eintrag, um sie erneut zuzulassen.",
     "devices_save_error": "Änderung konnte nicht gespeichert werden.",
     "transfer_amount": "Empfangsbetrag",
-    "transfer_signature_request": "App: Transfer signieren?"
+    "transfer_signature_request": "App: Transfer signieren?",
+    "metal_gold": "Gold",
+    "metal_silver": "Silber"
   },
   "original": {
     "menu.menu_items": "Bitte lesen\nVerbindungen\nNeue Wallet\nWallet importieren\nSprache\nSysteminfo\nOffizielle Website\nAusschalten\nNeustarten",

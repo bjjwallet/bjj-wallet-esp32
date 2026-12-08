@@ -104,33 +104,35 @@ app/
 
 ## 支持的网络与币种
 
-当前目录包含 **23 个网络、23 种原生币和 64 种代币**，合计 **87 种资产**。不同网络上同一符号对应独立集成。
+当前目录包含 **23 个网络、23 种原生币和 81 种代币**，合计 **104 种资产**。不同网络上同一符号对应独立集成。
 
 | 网络 | 原生币 | 已登记代币 |
 |---|---|---|
 | Bitcoin | BTC | — |
-| Ethereum | ETH | BRZ, BNB, USDT, USDC, USDS, USDe, RLUSD, EURC |
+| Ethereum | ETH | BRZ, BNB, USDT, USDC, USDS, USDe, RLUSD, EURC, PAXG (黄金), XAUT (黄金), KAU (黄金), KAG (白银), XAUM (黄金), XAGM (白银), SilverNZ (白银) |
 | Tron | TRX | USDC, USDT |
-| BNB Smart Chain | BNB | BRZ, USDT, LINK, USDC, USDe, XRP |
+| BNB Smart Chain | BNB | BRZ, USDT, LINK, USDC, USDe, XRP, XAUT (黄金), XAUM (黄金) |
 | XRP Ledger | XRP | RLUSD, USDC |
 | Dogecoin | DOGE | — |
 | Solana | SOL | BRLP, XRP, MON, USDT, USDC, BRZ, SKR, USDS, PYUSD, EURC, LINK, JUP |
 | Cardano | ADA | SNEK, MIN, IAG, WMTX, DJED |
 | Bitcoin Cash | BCH | — |
 | TON | TON | USDT |
-| Avalanche C-Chain | AVAX | USDT, USDC |
+| Avalanche C-Chain | AVAX | USDT, USDC, XAUt0 (黄金) |
 | Ethereum Classic | ETC | — |
 | Litecoin | LTC | — |
-| Arbitrum | ETH | BRZ, USDC, ARB, USDT, USDS, LINK, USDe |
-| Polygon | POL | USDC, USDT, LINK, BRZ, BRLA |
+| Arbitrum | ETH | BRZ, USDC, ARB, USDT, USDS, LINK, USDe, XAUt0 (黄金) |
+| Polygon | POL | USDC, USDT, LINK, BRZ, BRLA, XAUt0 (黄金), SilverNZ (白银) |
 | Sui | SUI | USDC |
 | Dash | DASH | — |
 | eCash | XEC | — |
-| Base | ETH | USDC, USDS, EURC, LINK, BRZ, USDe, USDT |
+| Base | ETH | USDC, USDS, EURC, LINK, BRZ, USDe, USDT, PAXG (黄金), SilverNZ (白银) |
 | Monero——当前流程使用 mainnet / stagenet | XMR | — |
 | Stellar | XLM | USDC, BRLP, BRZ |
-| HyperEVM | HYPE | USDC, LINK |
+| HyperEVM | HYPE | USDC, LINK, XAUt0 (黄金), XAUM (黄金) |
 | Robinhood Chain | ETH | USDG |
+
+已验证的17个黄金／白银 EVM 合约包含图标及所选语言标签。不包括待验证代币。SilverNZ 暂无已验证的美元报价，实机测试尚待进行。 [2026-12-08](../docs/precious-metals/README.md).
 
 合约、发行方、mint 和精度定义位于 [CoinCatalog.kt](shared/src/commonMain/kotlin/pub/airlock/domain/CoinCatalog.kt) 和 [Stablecoins.kt](shared/src/commonMain/kotlin/pub/airlock/domain/Stablecoins.kt)。这些文件也用于生成固件目录。
 

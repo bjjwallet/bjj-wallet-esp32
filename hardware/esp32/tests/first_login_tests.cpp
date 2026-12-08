@@ -11,6 +11,7 @@
 #include <map>
 #include <utility>
 
+LV_FONT_DECLARE(airlock_chinese_16);
 using namespace airlock;
 namespace {
 unsigned checks = 0;
@@ -1063,6 +1064,37 @@ void create_common_flow(bool imported) {
     reboot.text("Aa345678");
     CHECK(rebooted.page() == FirstLoginPage::Main && !rebooted.profile().shared_transaction_phrase);
 }
+void precious_metal_labels() {
+    for (const auto point : {0x9280U, 0x94F6U, 0x9EC4U}) {
+        lv_font_glyph_dsc_t glyph{};
+        CHECK(lv_font_get_glyph_dsc(&airlock_chinese_16, &glyph, point, 0));
+        CHECK(glyph.box_w > 0 && glyph.box_h > 0);
+    }
+    const std::array<std::array<const char*, 3>, 8> labels{{
+        {"en", "Gold", "Silver"},
+        {"pt-BR", "Ouro", "Prata"},
+        {"es", "Oro", "Plata"},
+        {"fr", "Or", "Argent"},
+        {"de", "Gold", "Silber"},
+        {"it", "Oro", "Argento"},
+        {"ja", "金", "銀"},
+        {"zh", "黄金", "白银"},
+    }};
+    for (const auto& label : labels) {
+        Service service;
+        service.language_code = label[0];
+        TouchView view(lv_screen_active());
+        FirstLogin app(view, service);
+        app.start(0);
+        for (const auto* symbol : {"PAXG", "XAUT", "XAUt0", "KAU", "XAUM"})
+            CHECK(app.asset_label(symbol) == std::string(symbol) + " (" + label[1] + ")");
+        for (const auto* symbol : {"KAG", "XAGM", "SilverNZ"})
+            CHECK(app.asset_label(symbol) == std::string(symbol) + " (" + label[2] + ")");
+        CHECK(app.asset_label("BTC") == "BTC");
+        CHECK(app.asset_label("FAKE") == "FAKE");
+    }
+}
+
 void language_flow() {
     Service service;
     service.language_code.clear();
@@ -1504,6 +1536,7 @@ int main() {
         create_common_flow(false);
         create_common_flow(true);
     }
+    precious_metal_labels();
     language_flow();
     selected_language_through_setup();
     if (!common_only && !language_only) {

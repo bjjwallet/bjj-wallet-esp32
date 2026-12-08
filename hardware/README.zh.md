@@ -130,7 +130,7 @@ hardware/
 
 ## 网络、币种与签名器
 
-与应用共享的目录包含 **23 个网络和 87 种资产**，包括原生币和 64 种登记代币。[完整网络／代币矩阵](../app/README.zh.md#supported-networks)见应用 README。
+与应用共享的目录包含 **23 个网络和 104 种资产**，包括原生币和 81 种登记代币。[完整网络／代币矩阵](../app/README.zh.md#supported-networks)见应用 README。
 
 | 类别 | 实现与集成 |
 |---|---|
@@ -197,13 +197,13 @@ LVGL 路径假设 ESP-IDF 托管依赖已解析。交互式桌面界面见[模�
 
 ## 可安装固件
 
-包含的 `2026.12.07-monero-mainnet1` 版本包：
+包含的 `2026.12.08-precious-metals1` 版本包：
 
-**[BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip)**
+**[BJJ-Cold-Wallet-ES3C28P-2026-12-08-precious-metals1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-08-precious-metals1.zip)**
 
-SHA-256: `61f7200a2511adf7b274ff271ef2685d88bb625ab7bdcac553950cda31bcd961`
+SHA-256: `b08f21362b7190db8791fa748b2025e2c94d341d800085f1f8fa29d1e92bb1df`
 
-于 2026 年 12 月 6 日重新构建，包含 Polygon BRLA，保留应用运行时 USB 仅供电模式及现有的 Monero stagenet 签名功能。本次生成安装包时未向设备写入固件。[发行验证](esp32/docs/monero-mainnet-validation-2026-12-07.json)。
+于2026年12月8日重新构建，加入17个已验证的黄金／白银 EVM 合约、图标及八种语言标签。保留应用运行时 USB 仅供电模式及 Monero mainnet/stagenet。本次未安装任何内容，实机测试待用户进行。[发行验证](esp32/docs/precious-metals-validation-2026-12-08.json)。
 
 旧版本位于[安装包历史目录](historico/instaladores/)。`instaladores` 目录仅保留当前 ZIP。
 

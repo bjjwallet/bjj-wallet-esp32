@@ -104,33 +104,35 @@ app/
 
 ## 対応ネットワークと通貨
 
-現在は **23 ネットワーク、ネイティブコイン 23、トークン 64、合計 87 資産**を登録しています。別ネットワークの同じシンボルは別々の連携です。
+現在は **23 ネットワーク、ネイティブコイン 23、トークン 81、合計 104 資産**を登録しています。別ネットワークの同じシンボルは別々の連携です。
 
 | ネットワーク | ネイティブコイン | 登録済みトークン |
 |---|---|---|
 | Bitcoin | BTC | — |
-| Ethereum | ETH | BRZ, BNB, USDT, USDC, USDS, USDe, RLUSD, EURC |
+| Ethereum | ETH | BRZ, BNB, USDT, USDC, USDS, USDe, RLUSD, EURC, PAXG (金), XAUT (金), KAU (金), KAG (銀), XAUM (金), XAGM (銀), SilverNZ (銀) |
 | Tron | TRX | USDC, USDT |
-| BNB Smart Chain | BNB | BRZ, USDT, LINK, USDC, USDe, XRP |
+| BNB Smart Chain | BNB | BRZ, USDT, LINK, USDC, USDe, XRP, XAUT (金), XAUM (金) |
 | XRP Ledger | XRP | RLUSD, USDC |
 | Dogecoin | DOGE | — |
 | Solana | SOL | BRLP, XRP, MON, USDT, USDC, BRZ, SKR, USDS, PYUSD, EURC, LINK, JUP |
 | Cardano | ADA | SNEK, MIN, IAG, WMTX, DJED |
 | Bitcoin Cash | BCH | — |
 | TON | TON | USDT |
-| Avalanche C-Chain | AVAX | USDT, USDC |
+| Avalanche C-Chain | AVAX | USDT, USDC, XAUt0 (金) |
 | Ethereum Classic | ETC | — |
 | Litecoin | LTC | — |
-| Arbitrum | ETH | BRZ, USDC, ARB, USDT, USDS, LINK, USDe |
-| Polygon | POL | USDC, USDT, LINK, BRZ, BRLA |
+| Arbitrum | ETH | BRZ, USDC, ARB, USDT, USDS, LINK, USDe, XAUt0 (金) |
+| Polygon | POL | USDC, USDT, LINK, BRZ, BRLA, XAUt0 (金), SilverNZ (銀) |
 | Sui | SUI | USDC |
 | Dash | DASH | — |
 | eCash | XEC | — |
-| Base | ETH | USDC, USDS, EURC, LINK, BRZ, USDe, USDT |
+| Base | ETH | USDC, USDS, EURC, LINK, BRZ, USDe, USDT, PAXG (金), SilverNZ (銀) |
 | Monero — 現在の処理は mainnet / stagenet | XMR | — |
 | Stellar | XLM | USDC, BRLP, BRZ |
-| HyperEVM | HYPE | USDC, LINK |
+| HyperEVM | HYPE | USDC, LINK, XAUt0 (金), XAUM (金) |
 | Robinhood Chain | ETH | USDG |
+
+検証済みの金・銀 EVM コントラクト17件に、アイコンと選択言語の表記を追加しました。保留中のトークンは含めません。SilverNZ の検証済み USD 価格はありません。実機テストは未実施です。 [2026-12-08](../docs/precious-metals/README.md).
 
 コントラクト、発行者、mint、小数桁数は [CoinCatalog.kt](shared/src/commonMain/kotlin/pub/airlock/domain/CoinCatalog.kt) と [Stablecoins.kt](shared/src/commonMain/kotlin/pub/airlock/domain/Stablecoins.kt) で定義し、ファームウェアのカタログ生成にも使用します。
 

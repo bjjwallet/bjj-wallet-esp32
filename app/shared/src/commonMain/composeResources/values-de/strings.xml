@@ -162,4 +162,6 @@
     <string name="hardware_approval_required">Bestätige die Verbindungsanfrage auf dem Display der Cold Wallet. Deine PIN wurde nicht als falsch gewertet.</string>
     <string name="hardware_failure">Die Cold Wallet konnte die Authentifizierung oder den Export öffentlicher Daten nicht abschließen. Das ist ein Gerätefehler und bestätigt keine falsche PIN. Deine gespeicherten Wallets bleiben erhalten.</string>
     <string name="hardware_pin_setup_required">Richte vor dem Verbinden die erforderliche Zugangs-PIN auf der Cold Wallet ein.</string>
+    <string name="metal_gold">Gold</string>
+    <string name="metal_silver">Silber</string>
 </resources>

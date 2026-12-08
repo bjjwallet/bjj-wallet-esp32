@@ -174,7 +174,9 @@
     "device_block_hint": "Refuse les connexions de cet ID sans demander de PIN ni de confirmation. Supprimez le registre bloqué pour autoriser à nouveau.",
     "devices_save_error": "Impossible d’enregistrer la modification.",
     "transfer_amount": "Montant à recevoir",
-    "transfer_signature_request": "App : signer ce transfert ?"
+    "transfer_signature_request": "App : signer ce transfert ?",
+    "metal_gold": "Or",
+    "metal_silver": "Argent"
   },
   "original": {
     "menu.menu_items": "À lire\nConnexions\nNouveau portefeuille\nImporter\nLangue\nInformations\nSite officiel\nÉteindre\nRedémarrer",

@@ -130,7 +130,7 @@ USB data disconnects before wallets are opened or Bluetooth starts. ROM flashing
 
 ## Networks, coins and signers
 
-The catalog shared with the app contains **23 networks and 87 assets**, including native coins and the 64 registered tokens. The [complete network/token matrix](../app/README.en.md#supported-networks) is in the app README.
+The catalog shared with the app contains **23 networks and 104 assets**, including native coins and the 81 registered tokens. The [complete network/token matrix](../app/README.en.md#supported-networks) is in the app README.
 
 | Family | Implementation and integration |
 |---|---|
@@ -197,13 +197,13 @@ The LVGL path assumes ESP-IDF managed dependencies have already been resolved. F
 
 ## Installable firmware
 
-The included package for version `2026.12.07-monero-mainnet1` is:
+The included package for version `2026.12.08-precious-metals1` is:
 
-**[BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip)**
+**[BJJ-Cold-Wallet-ES3C28P-2026-12-08-precious-metals1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-08-precious-metals1.zip)**
 
-SHA-256: `61f7200a2511adf7b274ff271ef2685d88bb625ab7bdcac553950cda31bcd961`
+SHA-256: `b08f21362b7190db8791fa748b2025e2c94d341d800085f1f8fa29d1e92bb1df`
 
-Rebuilt on 2026-12-07 with Polygon BRLA, USB power only during the application and the existing Monero mainnet / stagenet signer. This release was not flashed to a device during packaging. [Release validation](esp32/docs/monero-mainnet-validation-2026-12-07.json).
+Rebuilt on 2026-12-08 with 17 validated gold and silver EVM contracts, icons and labels in all eight languages. USB remains power only during the application; Monero mainnet/stagenet is preserved. Nothing was installed; physical tests are pending. [Release validation](esp32/docs/precious-metals-validation-2026-12-08.json).
 
 Previous releases are in the [installer history](historico/instaladores/). The `instaladores` folder contains only the current ZIP.
 

@@ -130,7 +130,7 @@ Les données USB sont déconnectées avant ouverture des portefeuilles ou démar
 
 ## Réseaux, monnaies et signature
 
-Le catalogue commun comporte **23 réseaux et 87 actifs**, dont les monnaies natives et 64 tokens enregistrés. La [matrice complète par réseau et token](../app/README.fr.md#supported-networks) figure dans le README de l’application.
+Le catalogue commun comporte **23 réseaux et 104 actifs**, dont les monnaies natives et 81 tokens enregistrés. La [matrice complète par réseau et token](../app/README.fr.md#supported-networks) figure dans le README de l’application.
 
 | Famille | Implémentation et intégration |
 |---|---|
@@ -197,13 +197,13 @@ Le chemin LVGL suppose les dépendances gérées ESP-IDF déjà résolues. Pour 
 
 ## Firmware prêt à installer
 
-Le paquet fourni pour la version `2026.12.07-monero-mainnet1` est :
+Le paquet fourni pour la version `2026.12.08-precious-metals1` est :
 
-**[BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip)**
+**[BJJ-Cold-Wallet-ES3C28P-2026-12-08-precious-metals1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-08-precious-metals1.zip)**
 
-SHA-256: `61f7200a2511adf7b274ff271ef2685d88bb625ab7bdcac553950cda31bcd961`
+SHA-256: `b08f21362b7190db8791fa748b2025e2c94d341d800085f1f8fa29d1e92bb1df`
 
-Recompilé le 07/12/2026 avec BRLA sur Polygon, USB réservé à l’alimentation pendant l’application et le signataire Monero existant sur mainnet / stagenet. Cette version n’a pas été installée sur une carte lors de la génération du paquet. [Validation de la version](esp32/docs/monero-mainnet-validation-2026-12-07.json).
+Recompilé le 08/12/2026 avec 17 contrats EVM validés pour l’or et l’argent, des icônes et des libellés dans les huit langues. USB reste réservé à l’alimentation pendant l’application ; Monero mainnet/stagenet est conservé. Aucune installation ; essais physiques en attente. [Validation de la version](esp32/docs/precious-metals-validation-2026-12-08.json).
 
 Les versions précédentes sont dans [l’historique des installateurs](historico/instaladores/). Le dossier `instaladores` contient uniquement le ZIP actuel.
 

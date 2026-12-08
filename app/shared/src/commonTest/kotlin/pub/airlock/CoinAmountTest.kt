@@ -5,10 +5,10 @@ import pub.airlock.domain.*
 
 class CoinAmountTest {
     @Test
-    fun all87AssetsKeepTheirSmallestUnitInEveryLanguage() {
+    fun allRegisteredAssetsKeepTheirSmallestUnitInEveryLanguage() {
         val native = CoinCatalog.coins.map { it.coin to it.decimals }
         val tokens = Stablecoins.tokens.map { "${it.coin}:${it.symbol}" to it.decimals }
-        assertEquals(87, native.size + tokens.size)
+        assertEquals(104, native.size + tokens.size)
         for ((id, decimals) in native + tokens) {
             val unit = if (decimals == 0) "1" else "0." + "0".repeat(decimals - 1) + "1"
             for (language in listOf("pt", "en", "es", "fr", "it", "de", "ja", "zh")) {

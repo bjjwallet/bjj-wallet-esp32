@@ -174,7 +174,9 @@
     "device_block_hint": "拒绝此 ID 的连接，不再询问 PIN 或确认。删除阻止记录后可重新连接。",
     "devices_save_error": "无法保存更改。",
     "transfer_amount": "接收金额",
-    "transfer_signature_request": "App：接受转账签名吗？"
+    "transfer_signature_request": "App：接受转账签名吗？",
+    "metal_gold": "黄金",
+    "metal_silver": "白银"
   },
   "original": {
     "menu.menu_items": "使用必读\n连接管理\n新建钱包\n导入钱包\n语言设置\n系统信息\n官方网站\n安全关机\n重启系统",

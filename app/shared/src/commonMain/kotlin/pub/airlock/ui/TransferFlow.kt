@@ -59,9 +59,9 @@ internal fun SigningTransferSheet(state: WalletUiState, vm: WalletViewModel) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                CoinIcon(quote.asset.displayIcon, quote.asset.name, 32)
+                CoinIcon(quote.asset.displayIcon, quote.asset.labeledName(), 32)
                 Text(
-                    "${CoinAmount.display(quote.amount, quote.asset.decimals, LocalAppLanguage.current.code)} ${quote.asset.symbol}",
+                    "${CoinAmount.display(quote.amount, quote.asset.decimals, LocalAppLanguage.current.code)} ${quote.asset.labeledSymbol()}",
                     modifier = Modifier.weight(1f),
                     style = MaterialTheme.typography.headlineSmall,
                 )
@@ -171,7 +171,7 @@ internal fun TransactionsScreen(state: WalletUiState, vm: WalletViewModel) {
         }
     Column(Modifier.fillMaxSize()) {
         PageTitle(
-            stringResource(Res.string.transfer_transactions_title, asset.symbol),
+            stringResource(Res.string.transfer_transactions_title, asset.labeledSymbol()),
             back = vm::back,
         )
         Text(
@@ -216,7 +216,7 @@ internal fun TransactionsScreen(state: WalletUiState, vm: WalletViewModel) {
                     ListItem(
                         headlineContent = {
                             Text(
-                                "${if (tx.incoming) "+" else "−"}${CoinAmount.history(tx.amount, LocalAppLanguage.current.code)} ${asset.symbol}"
+                                "${if (tx.incoming) "+" else "−"}${CoinAmount.history(tx.amount, LocalAppLanguage.current.code)} ${asset.labeledSymbol()}"
                             )
                         },
                         supportingContent = {

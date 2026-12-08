@@ -295,6 +295,38 @@ class ProductionWalletNetwork(
 
     override suspend fun prices(symbols: List<String>): Map<String, String> {
         if (symbols.isEmpty()) return emptyMap()
+        val metals = symbols.filter { it in PreciousMetals.kinds }.distinct()
+        if (metals.isNotEmpty()) {
+            val ordinary = symbols.filterNot { it in metals }
+            val prices = if (ordinary.isEmpty()) mutableMapOf() else prices(ordinary).toMutableMap()
+            val ids = metals.mapNotNull { PreciousMetals.priceIds[it] }.distinct()
+            if (ids.isNotEmpty()) {
+                try {
+                    val response =
+                        (transport ?: throw InputException(InputError.INTEGRATION_UNAVAILABLE))
+                            .json(
+                                "https://api.coingecko.com/api/v3/simple/price",
+                                query =
+                                    listOf("ids" to ids.joinToString(","), "vs_currencies" to "usd"),
+                            )
+                    for (symbol in metals) {
+                        val id = PreciousMetals.priceIds[symbol] ?: continue
+                        val value = (response[id] as? JsonObject)?.get("usd") ?: continue
+                        try {
+                            val price = decimalValue(value, 18)
+                            if (Amount.compareDecimal(price, "0") > 0) prices[symbol] = price
+                        } catch (_: ProviderFailure) {
+                            // Invalid/missing quotes remain unknown, independently per asset.
+                        }
+                    }
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (_: ProviderFailure) {
+                    // Preserve ordinary prices without inventing a quote for metal tokens.
+                }
+            }
+            return prices
+        }
         airLock()?.let {
             val prices = it.prices(symbols).toMutableMap()
             // AirLock does not quote BRLA. Use its explicit market ID rather than a symbol search.

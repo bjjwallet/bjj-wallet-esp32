@@ -130,7 +130,7 @@ USB-Daten werden vor dem Öffnen von Wallets oder Bluetooth-Start getrennt. Der 
 
 ## Netzwerke, Coins und Signierer
 
-Der mit der App geteilte Katalog umfasst **23 Netzwerke und 87 Assets**, darunter native Coins und 64 registrierte Token. Die [vollständige Netzwerk-/Token-Matrix](../app/README.de.md#supported-networks) steht in der App-README.
+Der mit der App geteilte Katalog umfasst **23 Netzwerke und 104 Assets**, darunter native Coins und 81 registrierte Token. Die [vollständige Netzwerk-/Token-Matrix](../app/README.de.md#supported-networks) steht in der App-README.
 
 | Familie | Implementierung und Integration |
 |---|---|
@@ -197,13 +197,13 @@ Der LVGL-Pfad setzt aufgelöste verwaltete ESP-IDF-Abhängigkeiten voraus. Inter
 
 ## Installierbare Firmware
 
-Enthaltenes Paket für Version `2026.12.07-monero-mainnet1`:
+Enthaltenes Paket für Version `2026.12.08-precious-metals1`:
 
-**[BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip)**
+**[BJJ-Cold-Wallet-ES3C28P-2026-12-08-precious-metals1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-08-precious-metals1.zip)**
 
-SHA-256: `61f7200a2511adf7b274ff271ef2685d88bb625ab7bdcac553950cda31bcd961`
+SHA-256: `b08f21362b7190db8791fa748b2025e2c94d341d800085f1f8fa29d1e92bb1df`
 
-Am 06.12.2026 neu kompiliert: BRLA auf Polygon, USB nur zur Stromversorgung während der Anwendung und der bestehende Monero-Signierer auf Stagenet. Diese Version wurde bei der Paketerstellung nicht auf ein Gerät geflasht. [Release-Prüfung](esp32/docs/monero-mainnet-validation-2026-12-07.json).
+Am 08.12.2026 mit 17 validierten EVM-Verträgen für Gold und Silber, Symbolen und Beschriftungen in allen acht Sprachen neu kompiliert. USB dient während der Anwendung weiterhin nur zur Stromversorgung; Monero Mainnet/Stagenet bleibt erhalten. Nichts wurde installiert; Gerätetests stehen aus. [Release-Prüfung](esp32/docs/precious-metals-validation-2026-12-08.json).
 
 Frühere Versionen liegen im [Installer-Archiv](historico/instaladores/). Der Ordner `instaladores` enthält nur die aktuelle ZIP-Datei.
 

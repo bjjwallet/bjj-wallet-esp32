@@ -174,7 +174,9 @@
     "device_block_hint": "Rechaza conexiones de este ID sin pedir PIN ni aprobación. Elimina el registro bloqueado para permitirlo de nuevo.",
     "devices_save_error": "No se pudo guardar el cambio.",
     "transfer_amount": "Importe a recibir",
-    "transfer_signature_request": "App: ¿firmar transferencia?"
+    "transfer_signature_request": "App: ¿firmar transferencia?",
+    "metal_gold": "Oro",
+    "metal_silver": "Plata"
   },
   "original": {
     "menu.menu_items": "Leer primero\nConexiones\nNueva cartera\nImportar cartera\nIdioma\nInformación\nSitio oficial\nApagar\nReiniciar",

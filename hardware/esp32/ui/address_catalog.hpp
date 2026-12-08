@@ -13,32 +13,32 @@ struct AddressCatalogToken {
 struct AddressCatalogEntry {
     std::string_view firmware_name, label, native;
     bool standalone;
-    std::array<AddressCatalogToken, 12> tokens;
+    std::array<AddressCatalogToken, 15> tokens;
 };
 
 inline constexpr AddressCatalogEntry address_catalog[] = {
     {"Bitcoin", "Bitcoin", "BTC", true, {}},
-    {"Ethereum", "Ethereum", "ETH", false, {{{"BNB", false}, {"USDT", false}, {"USDC", false}, {"USDS", false}, {"USDe", false}, {"RLUSD", false}, {"EURC", false}, {"BRZ", false}}}},
+    {"Ethereum", "Ethereum", "ETH", false, {{{"PAXG", false}, {"XAUT", false}, {"KAU", false}, {"KAG", false}, {"XAUM", false}, {"XAGM", false}, {"SilverNZ", false}, {"BNB", false}, {"USDT", false}, {"USDC", false}, {"USDS", false}, {"USDe", false}, {"RLUSD", false}, {"EURC", false}, {"BRZ", false}}}},
     {"TRON", "Tron", "TRX", false, {{{"USDC", false}, {"USDT", false}}}},
-    {"BNB Smart Chain", "BNB Smart Chain", "BNB", false, {{{"BRZ", false}, {"USDT", false}, {"LINK", false}, {"USDC", false}, {"USDe", false}, {"XRP", false}}}},
+    {"BNB Smart Chain", "BNB Smart Chain", "BNB", false, {{{"BRZ", false}, {"XAUT", false}, {"XAUM", false}, {"USDT", false}, {"LINK", false}, {"USDC", false}, {"USDe", false}, {"XRP", false}}}},
     {"XRP Ledger", "XRP Ledger", "XRP", false, {{{"RLUSD", false}, {"USDC", false}}}},
     {"Dogecoin", "Dogecoin", "DOGE", true, {}},
     {"Solana", "Solana", "SOL", false, {{{"BRLP", false}, {"XRP", false}, {"MON", false}, {"USDT", false}, {"USDC", false}, {"BRZ", false}, {"SKR", false}, {"USDS", false}, {"PYUSD", false}, {"EURC", false}, {"LINK", false}, {"JUP", false}}}},
     {"Cardano", "Cardano", "ADA", false, {{{"SNEK", false}, {"MIN", false}, {"IAG", false}, {"WMTX", false}, {"DJED", false}}}},
     {"Bitcoin Cash", "Bitcoin Cash", "BCH", true, {}},
     {"TON", "TON", "TON", false, {{{"USDT", false}}}},
-    {"Avalanche C-Chain", "Avalanche C-Chain", "AVAX", false, {{{"USDT", false}, {"USDC", false}}}},
+    {"Avalanche C-Chain", "Avalanche C-Chain", "AVAX", false, {{{"XAUt0", false}, {"USDT", false}, {"USDC", false}}}},
     {"Ethereum Classic", "Ethereum Classic", "ETC", false, {}},
     {"Litecoin", "Litecoin", "LTC", true, {}},
-    {"Arbitrum One", "Arbitrum", "ETH", false, {{{"BRZ", false}, {"USDC", false}, {"ARB", false}, {"USDT", false}, {"USDS", false}, {"LINK", false}, {"USDe", false}}}},
-    {"Polygon PoS", "Polygon", "POL", false, {{{"USDC", false}, {"USDT", false}, {"LINK", false}, {"BRZ", false}, {"BRLA", false}}}},
+    {"Arbitrum One", "Arbitrum", "ETH", false, {{{"XAUt0", false}, {"BRZ", false}, {"USDC", false}, {"ARB", false}, {"USDT", false}, {"USDS", false}, {"LINK", false}, {"USDe", false}}}},
+    {"Polygon PoS", "Polygon", "POL", false, {{{"XAUt0", false}, {"SilverNZ", false}, {"USDC", false}, {"USDT", false}, {"LINK", false}, {"BRZ", false}, {"BRLA", false}}}},
     {"Sui", "Sui", "SUI", false, {{{"USDC", false}}}},
     {"Dash", "Dash", "DASH", true, {}},
     {"eCash", "eCash", "XEC", true, {}},
-    {"Base", "Base", "ETH", false, {{{"USDC", false}, {"USDS", false}, {"EURC", false}, {"LINK", false}, {"BRZ", false}, {"USDe", false}, {"USDT", false}}}},
+    {"Base", "Base", "ETH", false, {{{"PAXG", false}, {"SilverNZ", false}, {"USDC", false}, {"USDS", false}, {"EURC", false}, {"LINK", false}, {"BRZ", false}, {"USDe", false}, {"USDT", false}}}},
     {"Monero", "Monero", "XMR", true, {}},
     {"Stellar", "Stellar", "XLM", false, {{{"USDC", false}, {"BRLP", false}, {"BRZ", false}}}},
-    {"HyperEVM", "HyperEVM", "HYPE", false, {{{"USDC", false}, {"LINK", false}}}},
+    {"HyperEVM", "HyperEVM", "HYPE", false, {{{"XAUt0", false}, {"XAUM", false}, {"USDC", false}, {"LINK", false}}}},
     {"Robinhood Chain", "Robinhood Chain", "ETH", false, {{{"USDG", false}}}},
 };
 }

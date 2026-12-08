@@ -162,4 +162,6 @@
     <string name="hardware_approval_required">请在冷钱包屏幕上确认连接请求。此次 PIN 未被判定为错误。</string>
     <string name="hardware_failure">冷钱包无法完成身份验证或导出公开数据。这是设备错误，不表示 PIN 错误。已保存的钱包保持不变。</string>
     <string name="hardware_pin_setup_required">连接前，请在冷钱包上设置必需的访问 PIN。</string>
+    <string name="metal_gold">黄金</string>
+    <string name="metal_silver">白银</string>
 </resources>
