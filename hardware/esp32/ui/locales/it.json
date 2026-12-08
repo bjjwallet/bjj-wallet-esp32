@@ -174,7 +174,9 @@
     "device_block_hint": "Rifiuta le connessioni da questo ID senza chiedere PIN o conferma. Elimina il registro bloccato per consentirlo di nuovo.",
     "devices_save_error": "Impossibile salvare la modifica.",
     "transfer_amount": "Importo da ricevere",
-    "transfer_signature_request": "App: firmare il trasferimento?"
+    "transfer_signature_request": "App: firmare il trasferimento?",
+    "metal_gold": "Oro",
+    "metal_silver": "Argento"
   },
   "original": {
     "menu.menu_items": "Leggimi\nConnessioni\nNuovo portafoglio\nImporta portafoglio\nLingua\nInformazioni\nSito ufficiale\nSpegni\nRiavvia",

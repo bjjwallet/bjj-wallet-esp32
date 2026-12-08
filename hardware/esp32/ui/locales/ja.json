@@ -174,7 +174,9 @@
     "device_block_hint": "この ID の接続を PIN や承認の要求なしで拒否します。再び許可するにはブロック済みの記録を削除してください。",
     "devices_save_error": "変更を保存できませんでした。",
     "transfer_amount": "受取額",
-    "transfer_signature_request": "App: 送金に署名しますか？"
+    "transfer_signature_request": "App: 送金に署名しますか？",
+    "metal_gold": "金",
+    "metal_silver": "銀"
   },
   "original": {
     "menu.menu_items": "最初に読む\n接続\n新しいウォレット\nウォレットをインポート\n言語\n情報\n公式サイト\n電源を切る\n再起動",

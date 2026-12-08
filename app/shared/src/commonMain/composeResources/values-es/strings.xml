@@ -162,4 +162,6 @@
     <string name="hardware_approval_required">Confirma la solicitud de conexión en la pantalla de la cold wallet. Tu PIN no se ha marcado como incorrecto.</string>
     <string name="hardware_failure">La cold wallet no pudo completar la autenticación o exportar los datos públicos. Es un error del dispositivo, no una confirmación de PIN incorrecto. Se conservaron tus carteras guardadas.</string>
     <string name="hardware_pin_setup_required">Configura el PIN de acceso obligatorio en la cold wallet antes de conectar.</string>
+    <string name="metal_gold">Oro</string>
+    <string name="metal_silver">Plata</string>
 </resources>

@@ -104,33 +104,35 @@ All’interno di `shared/src/commonMain/kotlin/pub/airlock`:
 
 ## Reti e monete compatibili
 
-Il catalogo attuale comprende **23 reti, 23 monete native e 64 token**, per un totale di **87 asset**. Lo stesso simbolo su due reti rappresenta integrazioni distinte.
+Il catalogo attuale comprende **23 reti, 23 monete native e 81 token**, per un totale di **104 asset**. Lo stesso simbolo su due reti rappresenta integrazioni distinte.
 
 | Rete | Moneta nativa | Token registrati |
 |---|---|---|
 | Bitcoin | BTC | — |
-| Ethereum | ETH | BRZ, BNB, USDT, USDC, USDS, USDe, RLUSD, EURC |
+| Ethereum | ETH | BRZ, BNB, USDT, USDC, USDS, USDe, RLUSD, EURC, PAXG (Oro), XAUT (Oro), KAU (Oro), KAG (Argento), XAUM (Oro), XAGM (Argento), SilverNZ (Argento) |
 | Tron | TRX | USDC, USDT |
-| BNB Smart Chain | BNB | BRZ, USDT, LINK, USDC, USDe, XRP |
+| BNB Smart Chain | BNB | BRZ, USDT, LINK, USDC, USDe, XRP, XAUT (Oro), XAUM (Oro) |
 | XRP Ledger | XRP | RLUSD, USDC |
 | Dogecoin | DOGE | — |
 | Solana | SOL | BRLP, XRP, MON, USDT, USDC, BRZ, SKR, USDS, PYUSD, EURC, LINK, JUP |
 | Cardano | ADA | SNEK, MIN, IAG, WMTX, DJED |
 | Bitcoin Cash | BCH | — |
 | TON | TON | USDT |
-| Avalanche C-Chain | AVAX | USDT, USDC |
+| Avalanche C-Chain | AVAX | USDT, USDC, XAUt0 (Oro) |
 | Ethereum Classic | ETC | — |
 | Litecoin | LTC | — |
-| Arbitrum | ETH | BRZ, USDC, ARB, USDT, USDS, LINK, USDe |
-| Polygon | POL | USDC, USDT, LINK, BRZ, BRLA |
+| Arbitrum | ETH | BRZ, USDC, ARB, USDT, USDS, LINK, USDe, XAUt0 (Oro) |
+| Polygon | POL | USDC, USDT, LINK, BRZ, BRLA, XAUt0 (Oro), SilverNZ (Argento) |
 | Sui | SUI | USDC |
 | Dash | DASH | — |
 | eCash | XEC | — |
-| Base | ETH | USDC, USDS, EURC, LINK, BRZ, USDe, USDT |
+| Base | ETH | USDC, USDS, EURC, LINK, BRZ, USDe, USDT, PAXG (Oro), SilverNZ (Argento) |
 | Monero — mainnet / stagenet nel flusso attuale | XMR | — |
 | Stellar | XLM | USDC, BRLP, BRZ |
-| HyperEVM | HYPE | USDC, LINK |
+| HyperEVM | HYPE | USDC, LINK, XAUt0 (Oro), XAUM (Oro) |
 | Robinhood Chain | ETH | USDG |
+
+I 17 contratti EVM convalidati per oro e argento includono icone ed etichette nella lingua selezionata. I token in attesa sono esclusi. SilverNZ non ha una quotazione USD verificata; i test fisici restano da eseguire. [2026-12-08](../docs/precious-metals/README.md).
 
 Contratti, emittenti, mint e precisioni sono definiti in [CoinCatalog.kt](shared/src/commonMain/kotlin/pub/airlock/domain/CoinCatalog.kt) e [Stablecoins.kt](shared/src/commonMain/kotlin/pub/airlock/domain/Stablecoins.kt). Questi file alimentano anche i cataloghi del firmware.
 

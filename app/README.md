@@ -104,33 +104,35 @@ Dentro de `shared/src/commonMain/kotlin/pub/airlock`:
 
 ## Redes e moedas compatíveis
 
-O catálogo atual contém **23 redes, 23 moedas nativas e 64 tokens**, totalizando **87 ativos**. Um mesmo símbolo em duas redes representa integrações diferentes.
+O catálogo atual contém **23 redes, 23 moedas nativas e 81 tokens**, totalizando **104 ativos**. Um mesmo símbolo em duas redes representa integrações diferentes.
 
 | Rede | Moeda nativa | Tokens cadastrados |
 |---|---|---|
 | Bitcoin | BTC | — |
-| Ethereum | ETH | BRZ, BNB, USDT, USDC, USDS, USDe, RLUSD, EURC |
+| Ethereum | ETH | BRZ, BNB, USDT, USDC, USDS, USDe, RLUSD, EURC, PAXG (Ouro), XAUT (Ouro), KAU (Ouro), KAG (Prata), XAUM (Ouro), XAGM (Prata), SilverNZ (Prata) |
 | Tron | TRX | USDC, USDT |
-| BNB Smart Chain | BNB | BRZ, USDT, LINK, USDC, USDe, XRP |
+| BNB Smart Chain | BNB | BRZ, USDT, LINK, USDC, USDe, XRP, XAUT (Ouro), XAUM (Ouro) |
 | XRP Ledger | XRP | RLUSD, USDC |
 | Dogecoin | DOGE | — |
 | Solana | SOL | BRLP, XRP, MON, USDT, USDC, BRZ, SKR, USDS, PYUSD, EURC, LINK, JUP |
 | Cardano | ADA | SNEK, MIN, IAG, WMTX, DJED |
 | Bitcoin Cash | BCH | — |
 | TON | TON | USDT |
-| Avalanche C-Chain | AVAX | USDT, USDC |
+| Avalanche C-Chain | AVAX | USDT, USDC, XAUt0 (Ouro) |
 | Ethereum Classic | ETC | — |
 | Litecoin | LTC | — |
-| Arbitrum | ETH | BRZ, USDC, ARB, USDT, USDS, LINK, USDe |
-| Polygon | POL | USDC, USDT, LINK, BRZ, BRLA |
+| Arbitrum | ETH | BRZ, USDC, ARB, USDT, USDS, LINK, USDe, XAUt0 (Ouro) |
+| Polygon | POL | USDC, USDT, LINK, BRZ, BRLA, XAUt0 (Ouro), SilverNZ (Prata) |
 | Sui | SUI | USDC |
 | Dash | DASH | — |
 | eCash | XEC | — |
-| Base | ETH | USDC, USDS, EURC, LINK, BRZ, USDe, USDT |
+| Base | ETH | USDC, USDS, EURC, LINK, BRZ, USDe, USDT, PAXG (Ouro), SilverNZ (Prata) |
 | Monero — mainnet / stagenet no fluxo Monero atual | XMR | — |
 | Stellar | XLM | USDC, BRLP, BRZ |
-| HyperEVM | HYPE | USDC, LINK |
+| HyperEVM | HYPE | USDC, LINK, XAUt0 (Ouro), XAUM (Ouro) |
 | Robinhood Chain | ETH | USDG |
+
+Os 17 contratos EVM validados de ouro e prata incluem ícones e rótulos no idioma selecionado. Os tokens pendentes não foram incluídos. SilverNZ permanece sem cotação em dólar verificada; os testes físicos ficam pendentes. [2026-12-08](../docs/precious-metals/README.md).
 
 BRLA na Polygon foi adicionada sem alterar o formato do cofre ou recriar carteiras. Os endereços Polygon existentes são reutilizados; o cadastro é aditivo e preserva saldos salvos, histórico, PIN e pendências. [Validação de BRLA e preservação dos dados](docs/brla-polygon-2026-12-06.json).
 

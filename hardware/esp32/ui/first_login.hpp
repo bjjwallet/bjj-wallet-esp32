@@ -63,6 +63,7 @@ enum class FirstLoginPage {
 class FirstLogin : public InternalSecretAllocation {
   public:
     FirstLogin(TouchView& view, SetupService& service);
+    std::string asset_label(std::string_view symbol) const;
     void start(std::uint64_t now_ms);
     void tick(std::uint64_t now_ms);
     void consume();

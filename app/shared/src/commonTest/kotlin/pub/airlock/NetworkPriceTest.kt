@@ -104,4 +104,84 @@ class NetworkPriceTest {
             client.close()
         }
     }
+
+    @Test
+    fun metalsUseExplicitMarketIdsAndNeverTreatSilverNzAsAnotherSilverToken() = runTest {
+        val hosts = mutableListOf<String>()
+        val client =
+            HttpClient(
+                MockEngine { request ->
+                    hosts += request.url.host
+                    if (request.url.host == "api.airlock.pub") {
+                        assertEquals("ETH", request.url.parameters["coins"])
+                        respond(
+                            """{"code":200,"data":{"ETH":3000}}""",
+                            headers = headersOf(HttpHeaders.ContentType, "application/json"),
+                        )
+                    } else {
+                        assertEquals("api.coingecko.com", request.url.host)
+                        assertEquals(
+                            "pax-gold,kinesis-silver,matrixdock-silver",
+                            request.url.parameters["ids"],
+                        )
+                        respond(
+                            """{"pax-gold":{"usd":4200.123456},"kinesis-silver":{"usd":48.2},"matrixdock-silver":{"usd":47}}""",
+                            headers = headersOf(HttpHeaders.ContentType, "application/json"),
+                        )
+                    }
+                }
+            ) {
+                install(ContentNegotiation) { json() }
+            }
+        try {
+            val network =
+                ProductionWalletNetwork(client) {
+                    VaultSnapshot(networkSettings = NetworkSettings(NetworkProvider.AIRLOCK))
+                }
+            assertEquals(
+                mapOf("ETH" to "3000", "PAXG" to "4200.123456", "KAG" to "48.2", "XAGM" to "47"),
+                network.prices(listOf("ETH", "PAXG", "KAG", "XAGM", "SilverNZ")),
+            )
+            assertEquals(listOf("api.airlock.pub", "api.coingecko.com"), hosts)
+        } finally {
+            client.close()
+        }
+    }
+
+    @Test
+    fun unavailableOrInvalidMetalPricesRemainUnknown() = runTest {
+        for (body in
+            listOf(null, """{"pax-gold":{"usd":-1},"matrixdock-silver":{"usd":"invalid"}}""")) {
+            val client =
+                HttpClient(
+                    MockEngine {
+                        if (body == null) respond("unavailable", HttpStatusCode.TooManyRequests)
+                        else
+                            respond(
+                                body,
+                                headers = headersOf(HttpHeaders.ContentType, "application/json"),
+                            )
+                    }
+                )
+            try {
+                val network = ProductionWalletNetwork(client) { VaultSnapshot() }
+                assertEquals(emptyMap(), network.prices(listOf("PAXG", "XAGM", "SilverNZ")))
+            } finally {
+                client.close()
+            }
+        }
+    }
+
+    @Test
+    fun silverNzWithoutOtherAssetsDoesNotQueryAnUnverifiedPriceFeed() = runTest {
+        val client = HttpClient(MockEngine { error("No verified SilverNZ price feed") })
+        try {
+            assertEquals(
+                emptyMap(),
+                ProductionWalletNetwork(client) { VaultSnapshot() }.prices(listOf("SilverNZ")),
+            )
+        } finally {
+            client.close()
+        }
+    }
 }

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "ui/first_login.hpp"
 #include "ui/address_catalog.hpp"
+#include "core/precious_metals_signing_catalog.hpp"
 #include "core/rules.hpp"
 #include "setup_strings.hpp"
 #include <algorithm>
@@ -37,6 +38,16 @@ void pop_word(Credential& mnemonic) {
 }
 } // namespace
 FirstLogin::FirstLogin(TouchView& view, SetupService& service) : view_(view), service_(service) {}
+std::string FirstLogin::asset_label(std::string_view symbol) const {
+    auto label = std::string(symbol);
+    const auto metal = precious_metal(symbol);
+    if (metal != PreciousMetal::None) {
+        label += " (";
+        label += tr(metal == PreciousMetal::Gold ? Text::metal_gold : Text::metal_silver);
+        label += ")";
+    }
+    return label;
+}
 void FirstLogin::start(std::uint64_t now_ms) {
     language_ready_ = false;
     initial_language_choice_ = true;
@@ -443,8 +454,8 @@ void FirstLogin::render(FirstLoginPage page, const char* error) {
                     break;
                 icons.emplace_back(token.symbol);
                 names.push_back(token.pending
-                                    ? std::string(token.symbol) + " - " + tr(Text::em_breve_091)
-                                    : std::string(token.symbol));
+                                    ? asset_label(token.symbol) + " - " + tr(Text::em_breve_091)
+                                    : asset_label(token.symbol));
             }
             view_.menu(network.label.data(), names, true, network.native.data(), icons);
             break;
@@ -456,16 +467,17 @@ void FirstLogin::render(FirstLoginPage page, const char* error) {
                                    : network.tokens[address_asset_index_ - 1];
             const auto address = find_address(addresses_, network.firmware_name);
             if (token.pending || address == addresses_.end()) {
-                const auto heading = address_asset_index_ == 0 ? network.label : token.symbol;
+                const auto heading = address_asset_index_ == 0 ? std::string(network.label)
+                                                               : asset_label(token.symbol);
                 const auto message = token.pending
                                          ? Text::esta_opcao_sera_implementada_posteriormente_092
                                          : Text::nao_foi_possivel_gerar_os_enderecos_109;
                 view_.text(heading.data(), tr(message), tr(Text::voltar_067), false, false, nullptr,
                            token.symbol.data());
             } else {
-                const auto* heading =
-                    address_asset_index_ == 0 ? address->network.c_str() : token.symbol.data();
-                view_.public_address(heading, address->value.c_str(), token.symbol.data());
+                const auto heading =
+                    address_asset_index_ == 0 ? address->network : asset_label(token.symbol);
+                view_.public_address(heading.c_str(), address->value.c_str(), token.symbol.data());
             }
             break;
         }
@@ -1198,7 +1210,7 @@ void FirstLogin::poll_signing(DeviceService& device, std::uint64_t now) {
                 amount.pop_back();
         }
         amount += " ";
-        amount += symbol.empty() ? std::string_view(prompt->symbol) : symbol;
+        amount += asset_label(symbol.empty() ? std::string_view(prompt->symbol) : symbol);
         return amount;
     };
     if (const auto operation = prompt->request.monero) {
@@ -1267,7 +1279,7 @@ void FirstLogin::poll_signing(DeviceService& device, std::uint64_t now) {
                    prompt->symbol == "POL" || prompt->symbol == "SOL" || prompt->symbol == "ADA" ||
                            prompt->symbol == "ETH"
                        ? prompt->coin.c_str()
-                       : "",
+                       : prompt->symbol.c_str(),
                    local_phrase);
 }
 void FirstLogin::consume() {
@@ -1277,13 +1289,13 @@ void FirstLogin::consume() {
     if (signing_.stage() != SignStage::Idle) {
         if (signing_.stage() == SignStage::Review) {
             const bool local_payment = !signing_payment_symbol_.empty();
-            const auto* phrase_title =
-                local_payment ? signing_payment_symbol_.c_str() : tr(Text::monero_view_setup);
-            const auto* phrase_icon = local_payment ? "" : "Monero";
+            const auto phrase_title = local_payment ? asset_label(signing_payment_symbol_)
+                                                    : std::string(tr(Text::monero_view_setup));
+            const auto* phrase_icon = local_payment ? signing_payment_symbol_.c_str() : "Monero";
             if (event->action == TouchAction::Confirm && !signing_phrase_) {
                 if (signing_monero_ || local_payment) {
                     signing_phrase_ = true;
-                    view_.input(phrase_title,
+                    view_.input(phrase_title.c_str(),
                                 tr(Text::digite_a_transactionphrase_atual_desta_carteira_078), true,
                                 false, false, phrase_icon);
                 } else
@@ -1293,8 +1305,8 @@ void FirstLogin::consume() {
                     signing_.set_local_phrase(event->value.view()))
                     submit_signing();
                 else
-                    view_.input(phrase_title, tr(Text::digite_a_frase_de_transacao_da_125), true,
-                                false, false, phrase_icon);
+                    view_.input(phrase_title.c_str(), tr(Text::digite_a_frase_de_transacao_da_125),
+                                true, false, false, phrase_icon);
             } else if (event->action == TouchAction::Back || event->action == TouchAction::Cancel) {
                 if (auto result = signing_.reject())
                     end_signing(std::move(*result));

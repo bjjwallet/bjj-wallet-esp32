@@ -104,33 +104,35 @@ Unter `shared/src/commonMain/kotlin/pub/airlock`:
 
 ## Unterstützte Netzwerke und Coins
 
-Der Katalog enthält **23 Netzwerke, 23 native Coins und 64 Token**, insgesamt **87 Assets**. Gleiche Symbole auf verschiedenen Netzwerken sind getrennte Integrationen.
+Der Katalog enthält **23 Netzwerke, 23 native Coins und 81 Token**, insgesamt **104 Assets**. Gleiche Symbole auf verschiedenen Netzwerken sind getrennte Integrationen.
 
 | Netzwerk | Nativer Coin | Registrierte Token |
 |---|---|---|
 | Bitcoin | BTC | — |
-| Ethereum | ETH | BRZ, BNB, USDT, USDC, USDS, USDe, RLUSD, EURC |
+| Ethereum | ETH | BRZ, BNB, USDT, USDC, USDS, USDe, RLUSD, EURC, PAXG (Gold), XAUT (Gold), KAU (Gold), KAG (Silber), XAUM (Gold), XAGM (Silber), SilverNZ (Silber) |
 | Tron | TRX | USDC, USDT |
-| BNB Smart Chain | BNB | BRZ, USDT, LINK, USDC, USDe, XRP |
+| BNB Smart Chain | BNB | BRZ, USDT, LINK, USDC, USDe, XRP, XAUT (Gold), XAUM (Gold) |
 | XRP Ledger | XRP | RLUSD, USDC |
 | Dogecoin | DOGE | — |
 | Solana | SOL | BRLP, XRP, MON, USDT, USDC, BRZ, SKR, USDS, PYUSD, EURC, LINK, JUP |
 | Cardano | ADA | SNEK, MIN, IAG, WMTX, DJED |
 | Bitcoin Cash | BCH | — |
 | TON | TON | USDT |
-| Avalanche C-Chain | AVAX | USDT, USDC |
+| Avalanche C-Chain | AVAX | USDT, USDC, XAUt0 (Gold) |
 | Ethereum Classic | ETC | — |
 | Litecoin | LTC | — |
-| Arbitrum | ETH | BRZ, USDC, ARB, USDT, USDS, LINK, USDe |
-| Polygon | POL | USDC, USDT, LINK, BRZ, BRLA |
+| Arbitrum | ETH | BRZ, USDC, ARB, USDT, USDS, LINK, USDe, XAUt0 (Gold) |
+| Polygon | POL | USDC, USDT, LINK, BRZ, BRLA, XAUt0 (Gold), SilverNZ (Silber) |
 | Sui | SUI | USDC |
 | Dash | DASH | — |
 | eCash | XEC | — |
-| Base | ETH | USDC, USDS, EURC, LINK, BRZ, USDe, USDT |
+| Base | ETH | USDC, USDS, EURC, LINK, BRZ, USDe, USDT, PAXG (Gold), SilverNZ (Silber) |
 | Monero — Mainnet / Stagenet im aktuellen Ablauf | XMR | — |
 | Stellar | XLM | USDC, BRLP, BRZ |
-| HyperEVM | HYPE | USDC, LINK |
+| HyperEVM | HYPE | USDC, LINK, XAUt0 (Gold), XAUM (Gold) |
 | Robinhood Chain | ETH | USDG |
+
+Die 17 validierten EVM-Verträge für Gold und Silber enthalten Symbole und Beschriftungen in der gewählten Sprache. Ausstehende Token sind ausgeschlossen. SilverNZ hat keinen verifizierten USD-Kurs; Gerätetests stehen aus. [2026-12-08](../docs/precious-metals/README.md).
 
 Verträge, Emittenten, Mints und Dezimalstellen sind in [CoinCatalog.kt](shared/src/commonMain/kotlin/pub/airlock/domain/CoinCatalog.kt) und [Stablecoins.kt](shared/src/commonMain/kotlin/pub/airlock/domain/Stablecoins.kt) definiert. Diese Dateien speisen auch die Firmware-Kataloge.
 

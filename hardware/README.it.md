@@ -130,7 +130,7 @@ I dati USB si disconnettono prima di aprire le wallet o avviare Bluetooth. La mo
 
 ## Reti, monete e firmatari
 
-Il catalogo condiviso comprende **23 reti e 87 asset**, incluse monete native e 64 token registrati. La [matrice completa reti/token](../app/README.it.md#supported-networks) è nel README dell’app.
+Il catalogo condiviso comprende **23 reti e 104 asset**, incluse monete native e 81 token registrati. La [matrice completa reti/token](../app/README.it.md#supported-networks) è nel README dell’app.
 
 | Famiglia | Implementazione e integrazione |
 |---|---|
@@ -197,13 +197,13 @@ Il percorso LVGL presume dipendenze gestite ESP-IDF già risolte. Per l’interf
 
 ## Firmware installabile
 
-Pacchetto incluso per la versione `2026.12.07-monero-mainnet1`:
+Pacchetto incluso per la versione `2026.12.08-precious-metals1`:
 
-**[BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip)**
+**[BJJ-Cold-Wallet-ES3C28P-2026-12-08-precious-metals1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-08-precious-metals1.zip)**
 
-SHA-256: `61f7200a2511adf7b274ff271ef2685d88bb625ab7bdcac553950cda31bcd961`
+SHA-256: `b08f21362b7190db8791fa748b2025e2c94d341d800085f1f8fa29d1e92bb1df`
 
-Ricompilato il 07/12/2026 con BRLA su Polygon, USB solo per alimentazione durante l’applicazione e il firmatario Monero esistente su mainnet / stagenet. Questa versione non è stata installata sulla scheda durante la creazione del pacchetto. [Verifica della versione](esp32/docs/monero-mainnet-validation-2026-12-07.json).
+Ricompilato l’08/12/2026 con 17 contratti EVM convalidati per oro e argento, icone ed etichette nelle otto lingue. Mantiene USB solo per alimentazione durante l’applicazione e Monero mainnet/stagenet. Nessuna installazione; test fisici ancora da eseguire. [Verifica della versione](esp32/docs/precious-metals-validation-2026-12-08.json).
 
 Le versioni precedenti sono nello [storico degli installatori](historico/instaladores/). La cartella `instaladores` contiene solo lo ZIP attuale.
 

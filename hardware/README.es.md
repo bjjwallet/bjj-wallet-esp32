@@ -130,7 +130,7 @@ Los datos USB se desconectan antes de abrir carteras o iniciar Bluetooth. El mod
 
 ## Redes, monedas y firmantes
 
-El catálogo compartido contiene **23 redes y 87 activos**, con las monedas nativas y los 64 tokens registrados. La [matriz completa por red y token](../app/README.es.md#supported-networks) está en el README de la aplicación.
+El catálogo compartido contiene **23 redes y 104 activos**, con las monedas nativas y los 81 tokens registrados. La [matriz completa por red y token](../app/README.es.md#supported-networks) está en el README de la aplicación.
 
 | Familia | Implementación e integración |
 |---|---|
@@ -197,13 +197,13 @@ La ruta LVGL presupone que las dependencias gestionadas ESP-IDF ya están resuel
 
 ## Firmware listo para instalar
 
-El paquete incluido para la versión `2026.12.07-monero-mainnet1` está en:
+El paquete incluido para la versión `2026.12.08-precious-metals1` está en:
 
-**[BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip)**
+**[BJJ-Cold-Wallet-ES3C28P-2026-12-08-precious-metals1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-08-precious-metals1.zip)**
 
-SHA-256: `61f7200a2511adf7b274ff271ef2685d88bb625ab7bdcac553950cda31bcd961`
+SHA-256: `b08f21362b7190db8791fa748b2025e2c94d341d800085f1f8fa29d1e92bb1df`
 
-Recompilado el 07/12/2026 con BRLA en Polygon, USB solo para alimentación durante la aplicación y el firmante Monero existente en mainnet / stagenet. Esta versión no se instaló en la placa al generar el paquete. [Validación de la versión](esp32/docs/monero-mainnet-validation-2026-12-07.json).
+Recompilado el 08/12/2026 con 17 contratos EVM validados de oro y plata, iconos y etiquetas en los ocho idiomas. Conserva USB solo para alimentación durante la aplicación y Monero mainnet/stagenet. No se instaló nada; quedan pendientes las pruebas físicas. [Validación de la versión](esp32/docs/precious-metals-validation-2026-12-08.json).
 
 Las versiones anteriores están en el [historial de instaladores](historico/instaladores/). La carpeta `instaladores` contiene solo el ZIP actual.
 

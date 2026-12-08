@@ -26,7 +26,7 @@ class ScreenAmountPrecisionTest {
     @Test
     fun accountAndCurrencyTotalsAcceptOnlyRedundantZeroPadding() {
         val all = assets()
-        assertEquals(87, all.size)
+        assertEquals(104, all.size)
         for (asset in all) {
             val unit = Amount.display("1", asset.decimals)
             val padded = if ('.' in unit) unit + "000" else "$unit.000"

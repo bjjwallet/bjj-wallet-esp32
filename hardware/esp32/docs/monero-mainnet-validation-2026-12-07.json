@@ -1,7 +1,7 @@
 {
   "date": "2026-12-07",
   "firmware_version": "2026.12.07-monero-mainnet1",
-  "artifact": "../../instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip",
+  "artifact": "../../historico/instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip",
   "artifact_sha256": "61f7200a2511adf7b274ff271ef2685d88bb625ab7bdcac553950cda31bcd961",
   "artifact_bytes": 1268079,
   "firmware_sha256": {

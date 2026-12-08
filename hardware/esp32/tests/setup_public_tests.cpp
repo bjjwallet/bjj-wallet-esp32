@@ -120,7 +120,10 @@ class Service final : public PublicWalletService {
     bool approved = false, required = true, fail = false;
     unsigned tries = 0;
     std::uint64_t epoch = 0;
-    bool monero = false, monero_transfer = false, polygon = false;
+    bool monero = false, monero_transfer = false, polygon = false, evm = false;
+    bool brz_signing_supported() const override {
+        return evm;
+    }
     bool monero_sync_supported() const override {
         return monero;
     }
@@ -710,6 +713,11 @@ int main(int argc, char** argv) {
     auto info = exchange(rpc, transport, R"({"id":"kmp-1","method":"get_device_info"})");
     CHECK(info.find("\"pin_required\":true") != info.npos &&
           info.find("\"id\":\"kmp-1\"") != info.npos);
+    CHECK(info.find("precious_metals_signing_version") == info.npos);
+    service.evm = true;
+    CHECK(exchange(rpc, transport, R"({"id":"metals","method":"get_device_info"})")
+              .find("\"precious_metals_signing_version\":1") != std::string::npos);
+    service.evm = false;
     transport.telemetry = PublicDeviceInfo{"BJJ-Cold-Wallet-Flips",
                                            "1.2.3",
                                            "ESP32-S3 ES3N28P",

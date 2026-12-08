@@ -130,7 +130,7 @@ hardware/
 
 ## ネットワーク、通貨、署名器
 
-共通カタログは **23 ネットワーク、87 資産**で、ネイティブコインと登録トークン 64 種を含みます。[全ネットワーク／トークン一覧](../app/README.ja.md#supported-networks)はアプリ README にあります。
+共通カタログは **23 ネットワーク、104 資産**で、ネイティブコインと登録トークン 81 種を含みます。[全ネットワーク／トークン一覧](../app/README.ja.md#supported-networks)はアプリ README にあります。
 
 | 分類 | 実装と連携 |
 |---|---|
@@ -197,13 +197,13 @@ LVGL パスは ESP-IDF 管理依存関係が解決済みである前提です。
 
 ## インストール用ファームウェア
 
-同梱バージョン `2026.12.07-monero-mainnet1` のパッケージ：
+同梱バージョン `2026.12.08-precious-metals1` のパッケージ：
 
-**[BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip)**
+**[BJJ-Cold-Wallet-ES3C28P-2026-12-08-precious-metals1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-08-precious-metals1.zip)**
 
-SHA-256: `61f7200a2511adf7b274ff271ef2685d88bb625ab7bdcac553950cda31bcd961`
+SHA-256: `b08f21362b7190db8791fa748b2025e2c94d341d800085f1f8fa29d1e92bb1df`
 
-2026年12月6日に再ビルド。Polygon の BRLA、アプリ実行中の USB 給電専用動作、既存の Monero stagenet 署名機能を維持しています。今回のパッケージ生成では基板に書き込んでいません。[リリース検証](esp32/docs/monero-mainnet-validation-2026-12-07.json)。
+2026年12月8日に再ビルド。検証済みの金・銀 EVM コントラクト17件、アイコン、8言語の表記を追加しました。アプリ実行中の USB 給電専用動作と Monero mainnet/stagenet を維持します。インストールは行っていません。実機テストは未実施です。[リリース検証](esp32/docs/precious-metals-validation-2026-12-08.json)。
 
 過去のバージョンは[インストーラー履歴](historico/instaladores/)にあります。`instaladores` フォルダーには現行 ZIP のみを置いています。
 

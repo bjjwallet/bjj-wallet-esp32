@@ -130,7 +130,7 @@ A desconexão USB ocorre antes de abrir as carteiras ou iniciar o Bluetooth. O m
 
 ## Redes, moedas e assinadores
 
-O catálogo compartilhado com o app contém **23 redes e 87 ativos**, incluindo as moedas nativas e os 64 tokens cadastrados. A [matriz completa por rede e token](../app/README.md#supported-networks) fica no README do app.
+O catálogo compartilhado com o app contém **23 redes e 104 ativos**, incluindo as moedas nativas e os 81 tokens cadastrados. A [matriz completa por rede e token](../app/README.md#supported-networks) fica no README do app.
 
 | Família | Implementação e integração |
 |---|---|
@@ -197,13 +197,13 @@ O caminho LVGL pressupõe que as dependências gerenciadas do projeto ESP-IDF j�
 
 ## Firmware pronto para instalar
 
-O pacote incluído para a versão `2026.12.07-monero-mainnet1` está em:
+O pacote incluído para a versão `2026.12.08-precious-metals1` está em:
 
-**[BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip)**
+**[BJJ-Cold-Wallet-ES3C28P-2026-12-08-precious-metals1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-08-precious-metals1.zip)**
 
-SHA-256: `61f7200a2511adf7b274ff271ef2685d88bb625ab7bdcac553950cda31bcd961`
+SHA-256: `b08f21362b7190db8791fa748b2025e2c94d341d800085f1f8fa29d1e92bb1df`
 
-Pacote recompilado em 07/12/2026, com BRLA na Polygon, USB somente para alimentação durante a aplicação e assinador Monero com seleção explícita de mainnet e stagenet. Esta versão não foi instalada na placa nesta geração. [Validação da release](esp32/docs/monero-mainnet-validation-2026-12-07.json).
+Pacote recompilado em 08/12/2026 com 17 contratos EVM validados de ouro e prata, ícones e rótulos nos oito idiomas. Mantém USB somente para alimentação durante a aplicação e Monero mainnet/stagenet. Nada foi instalado; testes físicos pendentes. [Validação da release](esp32/docs/precious-metals-validation-2026-12-08.json).
 
 A instalação física da versão anterior `2026.12.06-brla1` foi verificada por leitura da aplicação e comparação exata de `nvs`, `wallet_nvs` e tabela de partições. O usuário confirmou as carteiras presentes e BRLA no visor naquela versão. [Registro da instalação anterior e preservação](esp32/docs/brla-validation-2026-12-06.json).
 

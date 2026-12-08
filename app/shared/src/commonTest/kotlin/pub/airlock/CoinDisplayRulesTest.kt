@@ -22,11 +22,11 @@ class CoinDisplayRulesTest {
         Stablecoins.forNetwork(coin).single { it.symbol == symbol }.asset(native(coin))
 
     @Test
-    fun all87AssetsUseTheirTransferPrecisionInEveryLanguage() {
+    fun allRegisteredAssetsUseTheirTransferPrecisionInEveryLanguage() {
         val assets =
             CoinCatalog.coins.map { native(it.coin) } +
                 Stablecoins.tokens.map { it.asset(native(it.coin)) }
-        assertEquals(87, assets.size)
+        assertEquals(104, assets.size)
         for (asset in assets) {
             val rule = CoinDisplayRules.forAsset(asset)
             assertEquals(asset.decimals, rule.maxDecimals, asset.id)

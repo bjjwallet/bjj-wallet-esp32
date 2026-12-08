@@ -53,7 +53,7 @@ El flujo de transferencia es:
 
 **La seed y las claves privadas de gasto permanecen en la cold wallet. La aplicación no solicita ni importa la seed para operar la cartera.** La aplicación procesa credenciales de acceso; en el modo watch-only de Monero, la clave privada de visualización puede conservarse en la bóveda cifrada. Esta clave permite consultar movimientos y no autoriza gastos.
 
-El catálogo actual contiene **23 redes y 87 activos: 23 monedas nativas y 64 tokens**. Incluye Bitcoin, Ethereum y redes EVM, Solana, Cardano, TRON, XRP Ledger, TON, Sui, Stellar, Litecoin, Dogecoin, Bitcoin Cash, Dash, eCash y Monero. El flujo Monero del firmware actual utiliza **mainnet / stagenet**. La matriz por red y token está en el README de la aplicación.
+El catálogo actual contiene **23 redes y 104 activos: 23 monedas nativas y 81 tokens**. Incluye Bitcoin, Ethereum y redes EVM, Solana, Cardano, TRON, XRP Ledger, TON, Sui, Stellar, Litecoin, Dogecoin, Bitcoin Cash, Dash, eCash y Monero. El flujo Monero del firmware actual utiliza **mainnet / stagenet**. La matriz por red y token está en el README de la aplicación.
 
 La aplicación utiliza **Kotlin Multiplatform y Compose Multiplatform**, con integraciones nativas para Android e iOS.
 
