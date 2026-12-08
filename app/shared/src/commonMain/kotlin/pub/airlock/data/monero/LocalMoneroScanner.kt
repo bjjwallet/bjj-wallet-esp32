@@ -41,6 +41,7 @@ internal class LocalMoneroScanner(
     private var activePayment: Pair<String, String>? = null
     private var blockBatchLimit: Int? = null
     private var smallBlockReplies = 0
+    private var verifiedNetwork: MoneroNetwork? = null
 
     override suspend fun scan(wallet: MoneroWatchWallet): MoneroScan? =
         scanOrPrepare(wallet)?.let { message ->
@@ -87,9 +88,7 @@ internal class LocalMoneroScanner(
         amount: String,
     ): MoneroUnsignedTransfer {
         requireInput(
-            wallet.network == MoneroNetwork.STAGENET &&
-                isMoneroAddress(recipient, wallet.network) &&
-                recipient != wallet.address,
+            isMoneroAddress(recipient, wallet.network) && recipient != wallet.address,
             InputError.NETWORK_MISMATCH,
         )
         requireInput(amount.toULongOrNull()?.let { it > 0uL } == true, InputError.INVALID_AMOUNT)
@@ -111,6 +110,7 @@ internal class LocalMoneroScanner(
                 try {
                     if (activeScan != null && (activeScan != wallet || activePayment != payment))
                         clear()
+                    verifyDaemonNetwork(wallet.network)
                     val host = runtime ?: start()
                     if (activeScan == null) {
                         pendingOutputs = null
@@ -179,6 +179,7 @@ internal class LocalMoneroScanner(
         }
 
     override fun clear() {
+        verifiedNetwork = null
         runtime?.close()
         runtime = null
         activeScan = null
@@ -247,11 +248,19 @@ internal class LocalMoneroScanner(
         return null
     }
 
-    override suspend fun submitTransfer(txid: String, raw: String): TransferStatus {
+    override suspend fun submitTransfer(txid: String, raw: String): TransferStatus =
+        throw InputException(InputError.NETWORK_MISMATCH)
+
+    override suspend fun submitTransfer(
+        network: MoneroNetwork,
+        txid: String,
+        raw: String,
+    ): TransferStatus {
         val transfer = MoneroSignedTransfer(txid, raw)
+        verifyDaemonNetwork(network)
         suspend fun request(path: String, payload: JsonObject): JsonObject {
             val response =
-                client.post(MoneroNetwork.STAGENET.daemon + path) {
+                client.post(network.daemon + path) {
                     expectSuccess = false
                     contentType(ContentType.Application.Json)
                     timeout { requestTimeoutMillis = 30_000L }
@@ -297,6 +306,25 @@ internal class LocalMoneroScanner(
         } catch (_: Exception) {
             throw InputException(InputError.SUBMISSION_PENDING)
         }
+    }
+
+    private suspend fun verifyDaemonNetwork(network: MoneroNetwork) {
+        if (verifiedNetwork == network) return
+        val response =
+            client.get(network.daemon + "/get_info") {
+                expectSuccess = false
+                timeout { requestTimeoutMillis = 30_000L }
+            }
+        requireInput(response.status.isSuccess(), InputError.PROVIDER_UNAVAILABLE)
+        val bytes = response.bodyAsChannel().readRemaining(65_537).readByteArray()
+        requireInput(bytes.size <= 65_536, InputError.PUBLIC_DATA_INVALID)
+        val info = Json.parseToJsonElement(bytes.decodeToString()).jsonObject
+        requireInput(info["status"] == JsonPrimitive("OK"), InputError.PROVIDER_UNAVAILABLE)
+        requireInput(
+            info["nettype"] == JsonPrimitive(network.wireName),
+            InputError.NETWORK_MISMATCH,
+        )
+        verifiedNetwork = network
     }
 
     private suspend fun daemonReplyWithRetry(daemon: String, message: JsonObject): String {

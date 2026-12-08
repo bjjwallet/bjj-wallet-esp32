@@ -143,7 +143,7 @@ hardware/
 | Stellar | XLM とコード／発行者で識別する資産 |
 | Sui | SUI と USDC、支払い構築に明示的な型を使用 |
 | TON | V4R2 ウォレットと USDT、jetton-wallet ID の導出・検証 |
-| Monero | wallet2 アーカイブ、CLSAG/Bulletproof+ の RingCT 署名、現在は stagenet |
+| Monero | wallet2 アーカイブ、CLSAG/Bulletproof+ の RingCT 署名、現在は mainnet / stagenet |
 
 ファームウェアのアドレス・トークンカタログはアプリの `CoinCatalog.kt` と `Stablecoins.kt` から生成します。不一致は検査で拒否します。生成・検査はルートで実行：
 
@@ -197,13 +197,13 @@ LVGL パスは ESP-IDF 管理依存関係が解決済みである前提です。
 
 ## インストール用ファームウェア
 
-同梱バージョン `2026.12.06-release1` のパッケージ：
+同梱バージョン `2026.12.07-monero-mainnet1` のパッケージ：
 
-**[BJJ-Cold-Wallet-ES3C28P-2026-12-06-release1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-06-release1.zip)**
+**[BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip)**
 
-SHA-256: `e9a8695c39009e2aebab79b02a5d18b251d340bc0361acb4da0f2cd8b92e6b8e`
+SHA-256: `61f7200a2511adf7b274ff271ef2685d88bb625ab7bdcac553950cda31bcd961`
 
-2026年12月6日に再ビルド。Polygon の BRLA、アプリ実行中の USB 給電専用動作、既存の Monero stagenet 署名機能を維持しています。今回のパッケージ生成では基板に書き込んでいません。[リリース検証](esp32/docs/release-validation-2026-12-06.json)。
+2026年12月6日に再ビルド。Polygon の BRLA、アプリ実行中の USB 給電専用動作、既存の Monero stagenet 署名機能を維持しています。今回のパッケージ生成では基板に書き込んでいません。[リリース検証](esp32/docs/monero-mainnet-validation-2026-12-07.json)。
 
 過去のバージョンは[インストーラー履歴](historico/instaladores/)にあります。`instaladores` フォルダーには現行 ZIP のみを置いています。
 

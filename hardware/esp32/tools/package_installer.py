@@ -93,7 +93,18 @@ def main():
             parser.error("Monero signer is not linked in the final firmware")
         metadata["monero_signer_sha256"] = hashlib.sha256(signer.read_bytes()).hexdigest()
         metadata["monero_signer_linked"] = True
-    metadata["monero_stagenet_sync"] = setting(cache, "AIRLOCK_MONERO_STAGENET_SYNC") == "ON"
+    monero_mainnet = setting(cache, "AIRLOCK_MONERO_SYNC") == "ON"
+    metadata["monero_mainnet_sync"] = monero_mainnet
+    metadata["monero_stagenet_sync"] = (
+        monero_mainnet or setting(cache, "AIRLOCK_MONERO_STAGENET_SYNC") == "ON"
+    )
+    metadata["monero_networks"] = (
+        ["mainnet", "stagenet"]
+        if monero_mainnet
+        else (["stagenet"] if metadata["monero_stagenet_sync"] else [])
+    )
+    if monero_mainnet:
+        metadata["monero_network_selection_version"] = 2
     metadata["firmware_version"] = setting(cache, "PROJECT_VER")
     (destination / "release-policy.json").write_text(json.dumps(metadata, indent=2) + "\n")
     archive = package.with_suffix(".zip")

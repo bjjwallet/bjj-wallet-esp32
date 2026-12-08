@@ -95,6 +95,8 @@ data class VaultSnapshot(
     val pendingSubmissions: List<PendingSubmission> = emptyList(),
     val moneroWatchWallets: Map<WalletMode, MoneroWatchWallet> = emptyMap(),
     val moneroScanHeights: Map<WalletMode, Long> = emptyMap(),
+    val moneroNetworks: Map<WalletMode, MoneroNetwork> = emptyMap(),
+    val moneroArchives: Map<WalletMode, Map<MoneroNetwork, MoneroNetworkState>> = emptyMap(),
 )
 
 data class WalletData(val accounts: List<Account>, val assets: List<Asset>)
@@ -277,6 +279,8 @@ interface HardwareWallet {
     suspend fun supportsMoneroKeyImages(): Boolean = false
 
     suspend fun supportsMoneroSigning(): Boolean = false
+
+    suspend fun selectMoneroNetwork(network: MoneroNetwork) = Unit
 
     suspend fun signMoneroTransfer(
         walletId: String,

@@ -533,7 +533,7 @@ bool BoardSetupService::review_signing(std::string_view payload, TransactionProm
     return true;
 }
 bool BoardSetupService::monero_sync_supported() const {
-#ifdef AIRLOCK_MONERO_STAGENET_SYNC
+#if defined(AIRLOCK_MONERO_SYNC) || defined(AIRLOCK_MONERO_STAGENET_SYNC)
     return true;
 #else
     return false;
@@ -590,6 +590,15 @@ bool BoardSetupService::run_monero(const MoneroRequest& request, std::string_vie
     busy_ = true;
     xSemaphoreGive(mutex_);
 
+    if (request.network != "mainnet" && request.network != "stagenet") {
+        xSemaphoreTake(mutex_, portMAX_DELAY);
+        busy_ = false;
+        xSemaphoreGive(mutex_);
+        error = "INVALID_PARAMS";
+        return false;
+    }
+    const auto network = request.network == "mainnet" ? crypto::MoneroNetwork::Mainnet
+                                                      : crypto::MoneroNetwork::Stagenet;
     const auto process = [&]() -> bool {
         error = "MONERO_FAILED";
         if (request.operation == MoneroOperation::WatchWallet ||
@@ -597,7 +606,7 @@ bool BoardSetupService::run_monero(const MoneroRequest& request, std::string_vie
             Credential bundle;
             const bool include_view_key = request.operation == MoneroOperation::WatchWallet;
             const auto result = vault_.monero_view_qr(*session, phrase, index, request.mode, bundle,
-                                                      include_view_key);
+                                                      include_view_key, network);
             if (result != VaultError::None) {
                 if (result == VaultError::WrongPhrase)
                     error = "INVALID_TRANSACTION_PHRASE";
@@ -649,7 +658,7 @@ bool BoardSetupService::run_monero(const MoneroRequest& request, std::string_vie
             crypto::MoneroSignedTransfer transfer;
             const auto result = crypto::sign_monero_transfer_archive(
                 seed, {archive.data(), archive.size()}, request.recipient, request.amount,
-                request.fee, signing_random_, transfer, [] { vTaskDelay(1); });
+                request.fee, signing_random_, transfer, [] { vTaskDelay(1); }, network);
             if (result != crypto::MoneroTransferError::None) {
                 switch (result) {
                     case crypto::MoneroTransferError::InvalidArchive:
@@ -681,7 +690,7 @@ bool BoardSetupService::run_monero(const MoneroRequest& request, std::string_vie
             };
             encoded = "{\"wallet_id\":\"" + wallet->id + "\",\"mode\":\"" +
                       (request.mode == PublicWalletMode::Standard ? "STANDARD" : "HIDDEN") +
-                      "\",\"network\":\"stagenet\",\"txid\":\"";
+                      "\",\"network\":\"" + std::string(request.network) + "\",\"txid\":\"";
             append(transfer.txid);
             encoded += "\",\"tx_hex\":\"";
             append(transfer.transaction);
@@ -706,6 +715,7 @@ bool BoardSetupService::run_monero(const MoneroRequest& request, std::string_vie
         };
         encoded = "{\"wallet_id\":\"" + wallet->id + "\",\"mode\":\"" +
                   (request.mode == PublicWalletMode::Standard ? "STANDARD" : "HIDDEN") +
+                  "\",\"network\":\"" + std::string(request.network) +
                   "\",\"offset\":0,\"signed_key_images\":[";
         for (std::size_t i = 0; i < proofs.size(); ++i) {
             if (i)

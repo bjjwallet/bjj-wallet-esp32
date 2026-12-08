@@ -53,7 +53,7 @@ The transfer flow is:
 
 **The seed and private spending keys remain on the cold wallet. The app does not request or import the seed to operate the wallet.** The app processes access credentials; Monero watch-only mode may retain the private view key in the encrypted vault. That key can reveal transactions but cannot authorize spending.
 
-The current catalog contains **23 networks and 87 assets: 23 native coins and 64 tokens**. It includes Bitcoin, Ethereum and EVM networks, Solana, Cardano, TRON, XRP Ledger, TON, Sui, Stellar, Litecoin, Dogecoin, Bitcoin Cash, Dash, eCash and Monero. The Monero flow available in the current firmware uses **stagenet**. The per-network and per-token matrix is in the app README.
+The current catalog contains **23 networks and 87 assets: 23 native coins and 64 tokens**. It includes Bitcoin, Ethereum and EVM networks, Solana, Cardano, TRON, XRP Ledger, TON, Sui, Stellar, Litecoin, Dogecoin, Bitcoin Cash, Dash, eCash and Monero. The Monero flow available in the current firmware uses **mainnet / stagenet**. The per-network and per-token matrix is in the app README.
 
 The app uses **Kotlin Multiplatform and Compose Multiplatform**, with native Android and iOS integrations.
 

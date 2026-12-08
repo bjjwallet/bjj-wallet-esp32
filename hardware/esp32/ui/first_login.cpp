@@ -1210,9 +1210,12 @@ void FirstLogin::poll_signing(DeviceService& device, std::uint64_t now) {
                                                                : Text::monero_sign_outputs);
         const bool transfer = *operation == MoneroOperation::SignTransfer;
         std::string body = prompt->coin + "\n" + mode + "\n\n";
-        prompt->request.review = {{prompt->coin, mode}};
+        const auto network_label =
+            prompt->request.monero_network == "mainnet" ? "Mainnet" : "Stagenet";
+        body += std::string("Monero (XMR) · ") + network_label + "\n\n";
+        prompt->request.review = {{prompt->coin, mode}, {"Monero", network_label}};
         if (transfer) {
-            body += "Monero (XMR) · Stagenet\n\n" + format_amount(prompt->amount) + "\n\n";
+            body += format_amount(prompt->amount) + "\n\n";
             prompt->request.review.push_back({tr(Text::transfer_recipient), prompt->recipient});
             prompt->request.review.push_back({tr(Text::transfer_fee), format_amount(prompt->fee)});
             for (std::size_t i = 1; i < prompt->request.review.size(); ++i) {

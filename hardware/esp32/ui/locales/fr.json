@@ -146,7 +146,7 @@
     "transfer_fee": "Frais",
     "transfer_change": "Montant rendu à votre portefeuille",
     "transfer_change_address": "Adresse de retour",
-    "monero_view_setup": "Monero (stagenet)",
+    "monero_view_setup": "Monero (XMR)",
     "monero_export_receive_address": "Partager l’adresse publique de réception avec l’application connectée ?",
     "monero_preparing_receive_address": "Préparation de l’adresse de réception…",
     "monero_transfer_review": "Confirmer l’envoi de XMR",

@@ -146,7 +146,7 @@
     "transfer_fee": "手数料",
     "transfer_change": "ウォレットに戻る額",
     "transfer_change_address": "戻り先アドレス",
-    "monero_view_setup": "Monero (stagenet)",
+    "monero_view_setup": "Monero (XMR)",
     "monero_export_receive_address": "公開受取アドレスを接続中のアプリと共有しますか？",
     "monero_preparing_receive_address": "受取アドレスを準備しています…",
     "monero_transfer_review": "XMR送金を確認",

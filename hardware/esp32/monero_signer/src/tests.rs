@@ -25,14 +25,15 @@ fn varint(out: &mut Vec<u8>, mut value: u64) {
     }
     out.push(value as u8);
 }
-fn destination(out: &mut Vec<u8>, spend: Scalar, view: Scalar, amount: u64) -> String {
-    let address = MoneroAddress::new(
-        Network::Stagenet,
-        AddressType::Legacy,
-        point(spend),
-        point(view),
-    )
-    .to_string();
+fn destination(
+    out: &mut Vec<u8>,
+    spend: Scalar,
+    view: Scalar,
+    amount: u64,
+    network: Network,
+) -> String {
+    let address =
+        MoneroAddress::new(network, AddressType::Legacy, point(spend), point(view)).to_string();
     varint(out, address.len() as u64);
     out.extend(address.as_bytes());
     varint(out, amount);
@@ -49,7 +50,7 @@ struct Fixture {
 }
 const AMOUNT: u64 = 2_000_000_000_000;
 const FEE: u64 = 50_000_000;
-fn fixture() -> Fixture {
+fn fixture(network: Network) -> Fixture {
     let (spend, view, tx_secret) = (scalar(17), scalar(23), scalar(31));
     let shared = (dp(point(tx_secret)).mul_by_cofactor() * ds(view))
         .compress()
@@ -89,10 +90,10 @@ fn fixture() -> Fixture {
     archive.push(1);
     archive.extend(<[u8; 32]>::from(scalar(43)));
     archive.extend([0; 128]);
-    destination(&mut archive, spend, view, total - AMOUNT - FEE);
+    destination(&mut archive, spend, view, total - AMOUNT - FEE, network);
     varint(&mut archive, 2);
-    let recipient = destination(&mut archive, scalar(47), scalar(53), AMOUNT);
-    destination(&mut archive, spend, view, total - AMOUNT - FEE);
+    let recipient = destination(&mut archive, scalar(47), scalar(53), AMOUNT, network);
+    destination(&mut archive, spend, view, total - AMOUNT - FEE, network);
     varint(&mut archive, 1);
     varint(&mut archive, 0);
     varint(&mut archive, 0);
@@ -101,7 +102,7 @@ fn fixture() -> Fixture {
     for n in [0, 3, 4, 1] {
         varint(&mut archive, n);
     }
-    destination(&mut archive, scalar(47), scalar(53), AMOUNT);
+    destination(&mut archive, scalar(47), scalar(53), AMOUNT, network);
     archive.extend([0; 4]);
     varint(&mut archive, 1);
     varint(&mut archive, 0);
@@ -112,15 +113,14 @@ fn fixture() -> Fixture {
     }
 }
 
-#[test]
-fn real_archive_produces_verifiable_clsag_and_bulletproof_plus() {
-    let fixture = fixture();
+fn verify_real_archive(network: Network) {
+    let fixture = fixture(network);
     let (raw, txid) = sign_archive(
         &fixture.archive,
         &Zeroizing::new(scalar(17)),
         &Zeroizing::new(scalar(23)),
         &Zeroizing::new([61; 32]),
-        Network::Stagenet,
+        network,
         Review {
             destination: &fixture.recipient,
             amount: AMOUNT,
@@ -192,7 +192,7 @@ fn real_archive_produces_verifiable_clsag_and_bulletproof_plus() {
 
 #[test]
 fn rejects_changed_review_wrong_wallet_and_truncated_archive() {
-    let fixture = fixture();
+    let fixture = fixture(Network::Stagenet);
     let run = |archive: &[u8], spend, amount, fee| {
         sign_archive(
             archive,
@@ -219,4 +219,32 @@ fn rejects_changed_review_wrong_wallet_and_truncated_archive() {
     ] {
         assert!(run(&fixture.archive[..length], 17, AMOUNT, FEE).is_err());
     }
+}
+
+#[test]
+fn mainnet_archive_produces_verifiable_clsag_and_bulletproof_plus() {
+    verify_real_archive(Network::Mainnet);
+}
+
+#[test]
+fn stagenet_archive_produces_verifiable_clsag_and_bulletproof_plus() {
+    verify_real_archive(Network::Stagenet);
+}
+
+#[test]
+fn mainnet_review_cannot_be_signed_as_stagenet() {
+    let fixture = fixture(Network::Mainnet);
+    assert!(sign_archive(
+        &fixture.archive,
+        &Zeroizing::new(scalar(17)),
+        &Zeroizing::new(scalar(23)),
+        &Zeroizing::new([61; 32]),
+        Network::Stagenet,
+        Review {
+            destination: &fixture.recipient,
+            amount: AMOUNT,
+            fee: FEE
+        },
+    )
+    .is_err());
 }

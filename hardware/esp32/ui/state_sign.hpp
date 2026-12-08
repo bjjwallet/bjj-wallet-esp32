@@ -28,6 +28,7 @@ struct SigningRequest {
     std::optional<MoneroOperation> monero;
     PublicWalletMode monero_mode = PublicWalletMode::Standard;
     std::string wallet_id, monero_recipient;
+    std::string monero_network = "stagenet";
     std::uint64_t monero_amount = 0, monero_fee = 0;
 };
 struct SigningJob {

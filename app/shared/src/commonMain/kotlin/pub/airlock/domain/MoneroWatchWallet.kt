@@ -18,8 +18,34 @@ data class MoneroKeyImage(val image: String, val signature: String) {
 @Serializable
 enum class MoneroNetwork(val addressPrefix: Byte) {
     MAINNET(18),
-    STAGENET(24),
+    STAGENET(24);
+
+    val wireName: String
+        get() = name.lowercase()
 }
+
+/** An inactive network stays in the encrypted vault, including unsubmitted transactions. */
+@Serializable
+data class MoneroNetworkState(
+    val account: Account? = null,
+    val assets: List<Asset> = emptyList(),
+    val transfers: List<Transfer> = emptyList(),
+    val pendingSubmissions: List<PendingSubmission> = emptyList(),
+    val watch: MoneroWatchWallet? = null,
+    val scanHeight: Long? = null,
+) {
+    override fun toString() = "MoneroNetworkState(redacted)"
+}
+
+fun VaultSnapshot.moneroNetwork(mode: WalletMode): MoneroNetwork =
+    moneroNetworks[mode]
+        ?: moneroWatchWallets[mode]?.network
+        ?: assets
+            .firstOrNull { it.id == "${mode.name}:monero:0" }
+            ?.let { asset ->
+                MoneroNetwork.entries.firstOrNull { isMoneroAddress(asset.address, it) }
+            }
+        ?: MoneroNetwork.MAINNET
 
 /** Only for the encrypted vault and the in-process scanner. */
 @Serializable
@@ -84,6 +110,9 @@ fun interface MoneroScanner {
 
     suspend fun submitTransfer(txid: String, raw: String): TransferStatus =
         throw InputException(InputError.INTEGRATION_UNAVAILABLE)
+
+    suspend fun submitTransfer(network: MoneroNetwork, txid: String, raw: String): TransferStatus =
+        submitTransfer(txid, raw)
 
     fun clear() = Unit
 }

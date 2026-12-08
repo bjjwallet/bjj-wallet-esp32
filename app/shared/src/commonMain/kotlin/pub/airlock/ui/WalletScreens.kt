@@ -448,6 +448,19 @@ private fun MoneroSyncScreen(state: WalletUiState, vm: WalletViewModel) {
                     style = MaterialTheme.typography.titleLarge,
                 )
             }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                MoneroNetwork.entries.forEach { network ->
+                    FilterChip(
+                        selected = state.moneroNetwork == network,
+                        onClick = { vm.selectMoneroNetwork(network) },
+                        enabled = !state.busy,
+                        label = {
+                            Text(if (network == MoneroNetwork.MAINNET) "Mainnet" else "Stagenet")
+                        },
+                        modifier = Modifier.testTag("monero-network-${network.wireName}"),
+                    )
+                }
+            }
             Text(stringResource(Res.string.monero_only_help))
             if (asset == null) Text(stringResource(Res.string.monero_waiting_for_wallet))
             if (asset != null) {
@@ -1703,7 +1716,9 @@ private fun TransferScreen(state: WalletUiState, vm: WalletViewModel, actions: A
                     )
                 DetailValue(
                     stringResource(Res.string.transfer_network),
-                    if (asset.coin == "monero") "Monero · Stagenet" else networkName(asset),
+                    if (asset.coin == "monero" && state.moneroNetwork == MoneroNetwork.STAGENET)
+                        "Monero · Stagenet"
+                    else networkName(asset),
                 )
                 DetailValue(stringResource(Res.string.transfer_source), asset.address)
                 DetailValue(

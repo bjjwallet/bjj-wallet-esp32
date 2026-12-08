@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-07",
+  "firmware_version": "2026.12.07-monero-mainnet1",
+  "artifact": "../../instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip",
+  "artifact_sha256": "61f7200a2511adf7b274ff271ef2685d88bb625ab7bdcac553950cda31bcd961",
+  "artifact_bytes": 1268079,
+  "firmware_sha256": {
+    "airlock_board_check.bin": "d1eee218763743b5c1459dcd6b8056c161c6737dd08b6debe6b87e83bcd33486",
+    "bootloader/bootloader.bin": "4e6c953f23f8c682da75ea0b424fec60a38d3ba8717d3624264e306fcb63c326",
+    "partition_table/partition-table.bin": "5159fa370dbcbe52cd3e0f14912c24f6d153422605242f01564d9072dbfd9a68"
+  },
+  "policy": {
+    "target": "ESP32-S3 ES3C28P touch",
+    "usb_power_only_during_application": true,
+    "console": false,
+    "usb_agent_control": false,
+    "permanent_efuse_changes": false,
+    "physical_boot_reset_recovery": true,
+    "monero_signer_sha256": "6a353b4f91e5e0a10d79bf6810b40ab2c15b88c9015e2c1046206d38c80c0fab",
+    "monero_signer_linked": true,
+    "monero_mainnet_sync": true,
+    "monero_stagenet_sync": true,
+    "monero_networks": [
+      "mainnet",
+      "stagenet"
+    ],
+    "monero_network_selection_version": 2,
+    "firmware_version": "2026.12.07-monero-mainnet1"
+  },
+  "archived_previous_artifact": "../../historico/instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-06-release1.zip",
+  "archived_previous_artifact_sha256": "e9a8695c39009e2aebab79b02a5d18b251d340bc0361acb4da0f2cd8b92e6b8e",
+  "partition_table_unchanged_from_previous_release": true,
+  "validation": {
+    "shared_tests": {
+      "tests": 305,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 304
+    },
+    "shared_test_scope": "full :shared:testDebugUnitTest; one opt-in online history probe skipped",
+    "host_hardware_tests": {
+      "passed": 23,
+      "failed": 0
+    },
+    "rust_signer_tests": {
+      "passed": 4,
+      "failed": 0,
+      "real_clsag_and_bulletproof_plus_mainnet_and_stagenet": true
+    },
+    "android_debug_build": "passed",
+    "ios_shared_arm64_and_simulator_arm64_compile": "passed",
+    "ios_full_xcode_simulator_x86_64_build": "passed; code signing disabled; no launch/install",
+    "esp_idf_version": "5.4.2",
+    "firmware_build": "passed",
+    "elf_policy_audit": "passed: USB power only; no USB application driver; 10 Wi-Fi/microSD denials retained",
+    "installer_checks": [
+      {
+        "case": "existing-compatible",
+        "passed": true,
+        "writes": 1,
+        "usb_mocked": true
+      },
+      {
+        "case": "verify-only",
+        "passed": true,
+        "writes": 0,
+        "usb_mocked": true
+      },
+      {
+        "case": "reject-mismatched",
+        "passed": true,
+        "writes": 0,
+        "usb_mocked": true
+      },
+      {
+        "case": "reject-new-mode-on-existing",
+        "passed": true,
+        "writes": 0,
+        "usb_mocked": true
+      },
+      {
+        "case": "empty-new-board",
+        "passed": true,
+        "writes": 1,
+        "usb_mocked": true
+      }
+    ],
+    "zip_integrity_and_firmware_hashes": "passed",
+    "monero_regressions": [
+      "legacy stagenet persistence and restore in both wallet modes",
+      "wallet and network isolation including signed pending submissions",
+      "wrong-network export rejection",
+      "legacy firmware refuses mainnet before export",
+      "mainnet/stagenet signing and retry without signing twice",
+      "wrong-network daemon rejected before scanner or relay",
+      "explicit transaction network determines broadcast endpoint",
+      "mainnet label preserved through physical approval worker"
+    ],
+    "public_node_get_info_checks": [
+      {
+        "url": "https://xmr-node.cakewallet.com:18081",
+        "nettype": "mainnet",
+        "status": "OK"
+      },
+      {
+        "url": "https://xmr.nodely.dev:38089",
+        "nettype": "stagenet",
+        "status": "OK"
+      }
+    ],
+    "formatting": "ktfmt 0.54, clang-format 23.1.5, rustfmt and git diff --check passed"
+  },
+  "android_apk": {
+    "path": "../../../app/androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+    "sha256": "7f6c7cad0cb8f52e77d8615d9d388b726084a60a99d17b4e315a8427f836e84e"
+  },
+  "physical_installation_performed": false,
+  "physical_usb_access_performed": false,
+  "wallet_storage_read_or_modified": false,
+  "efuses_modified": false,
+  "real_transfer_performed": false,
+  "physical_acceptance": "pending user tests; see docs/MONERO_MAINNET.md",
+  "commit_created": false,
+  "push_performed": false,
+  "normal_update": "Require compatible installed partition table; write only application at 0x10000; preserve nvs and wallet_nvs.",
+  "source_base_commit": "82400f90d7f4c76436b33e2b3b3d5861ff022afd",
+  "source_sha256": {
+    "app/shared/src/commonMain/kotlin/pub/airlock/data/ProductionAdapters.kt": "2cc07cbd107aff008bb996d1aecc5afbe10063f18d6666aff55272afc7f5b2a9",
+    "app/shared/src/commonMain/kotlin/pub/airlock/data/VaultRepository.kt": "8737207b97f5c57e775b7745e6bc04704ec1064ced6c17d274a933de2dcae907",
+    "app/shared/src/commonMain/kotlin/pub/airlock/data/monero/LocalMoneroScanner.kt": "8b0f7a8ffb983a11da6c4b28222d746204a07bf508b445a39acdcba4da9a5fdc",
+    "app/shared/src/commonMain/kotlin/pub/airlock/domain/Models.kt": "7de762657b41dd6e1ff2fb55b5c7541d333fc7a56254f6913bf794f0085ab202",
+    "app/shared/src/commonMain/kotlin/pub/airlock/domain/MoneroWatchWallet.kt": "4e9ac186452d74a5b970dae8895306d3052748db5e5d5ef187d140062936e3e7",
+    "app/shared/src/commonMain/kotlin/pub/airlock/domain/SavedWallet.kt": "28b7ef74332bb0161fa064f49e083be811d05b6d5314ec65b4ff944d72656ba4",
+    "app/shared/src/commonMain/kotlin/pub/airlock/presentation/WalletViewModel.kt": "039d5ab535523b92bceba7e8494300fb7efa2bc005ad05b9ed78568839446e55",
+    "app/shared/src/commonMain/kotlin/pub/airlock/ui/WalletScreens.kt": "c0aa6314b048a83414793b089fe092f93d77ccf6ce91d681d5ac087b9c1d3176",
+    "app/shared/src/commonTest/kotlin/pub/airlock/LocalMoneroScannerTest.kt": "c4ad21a62a9701d6d0a12fb556227846fb8a869b64da68466fa4df76766c1a39",
+    "app/shared/src/commonTest/kotlin/pub/airlock/MoneroSyncTest.kt": "aca55a39ece4659461dcaafb40ba0c906174535b6f9cc6ece3b1bdaf81a1039e",
+    "hardware/esp32/core/monero_address.cpp": "b1ed750e4a947bc5b96cc101cb729c00dacb07a764e7974aeca5ae20f42ac51b",
+    "hardware/esp32/core/monero_address.hpp": "22c3f4c049ad3d23ba8b885beef5663bdf7b77805d87fd44904e7506cffd7d9b",
+    "hardware/esp32/core/public_wallet_rpc.cpp": "eb1d7589f62e985cc74a2aa4e32b54befe31a9583a2d9dd4b9b4f4d948363557",
+    "hardware/esp32/core/public_wallet_service.hpp": "9da55e7bcda15489f349bacd32aa172da619ef6f03667260ea959578a6c10dcc",
+    "hardware/esp32/core/setup_vault.cpp": "4d50d61dd1bb1c235b018784c77c9a43be74d11616c2ba38b85c2c81ad8e2d20",
+    "hardware/esp32/core/setup_vault.hpp": "1b698d948a21216d6990ab5b8645e0acb7ce457582dd78c3c37f323ae8399f3a",
+    "hardware/esp32/idf_components/airlock_ble/nimble_device.cpp": "a3a66e8a411a486fc341c92473e86e8d6b6b4b28af63f3f3a578bb4baaa91cb1",
+    "hardware/esp32/idf_components/airlock_setup/setup.cpp": "13ed3740ca8fffd8e17e2f4a1a9b67bf3074877e909e646ecb4e5ea8229f6d74",
+    "hardware/esp32/monero_signer/src/tests.rs": "507e3c7e8f25b4f1340cf4adb42c55c95f3a3e57024f16a225a026e6fc18de01",
+    "hardware/esp32/tests/first_login_tests.cpp": "0bfc1c6f15ab30a8323e822e50662f3e54a5193408473b4bc3bf4a354d7b24ca",
+    "hardware/esp32/tests/setup_public_tests.cpp": "1240e328dd38ebb1b8089ab2e51e49cd25aad40b9755ce15fa7464b855ffcb5f",
+    "hardware/esp32/tools/package_installer.py": "1a12ae7b653d6cd5b878336b32402180b48fbfcd0f4cec77f522a4301f426092",
+    "hardware/esp32/ui/first_login.cpp": "cbde70e723e4ae78d9c5fec0caa66d7c0aee7f5072479a542ffd00eda874d674",
+    "hardware/esp32/ui/state_sign.hpp": "f3a022d173170624add49d1f8332e444f2686b2716671ac0857bfc7ce063d9d5",
+    "app/shared/src/commonTest/kotlin/pub/airlock/MoneroDaemonNetworkTest.kt": "bb0ffa45badaaac6642bb4ae01e221f2abc956e80782bf1da4af3fa1a58797b7",
+    "app/shared/src/commonTest/kotlin/pub/airlock/MoneroNetworkIsolationTest.kt": "fb49296db5fc952deb6015c95cc1e51c87af3772b95d332236755ea999180420"
+  }
+}

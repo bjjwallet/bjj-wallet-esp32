@@ -143,7 +143,7 @@ hardware/
 | Stellar | XLM 和按代码／发行方识别的资产 |
 | Sui | SUI 和 USDC，构建付款时使用显式类型 |
 | TON | V4R2 钱包及 USDT，派生并验证 jetton-wallet 身份 |
-| Monero | wallet2 静态库，RingCT CLSAG/Bulletproof+ 签名；当前使用 stagenet |
+| Monero | wallet2 静态库，RingCT CLSAG/Bulletproof+ 签名；当前使用 mainnet / stagenet |
 
 固件地址和代币目录从应用的 `CoinCatalog.kt` 与 `Stablecoins.kt` 生成。检查会拒绝不一致目录。生成或检查时从项目根目录运行：
 
@@ -197,13 +197,13 @@ LVGL 路径假设 ESP-IDF 托管依赖已解析。交互式桌面界面见[模�
 
 ## 可安装固件
 
-包含的 `2026.12.06-release1` 版本包：
+包含的 `2026.12.07-monero-mainnet1` 版本包：
 
-**[BJJ-Cold-Wallet-ES3C28P-2026-12-06-release1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-06-release1.zip)**
+**[BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip)**
 
-SHA-256: `e9a8695c39009e2aebab79b02a5d18b251d340bc0361acb4da0f2cd8b92e6b8e`
+SHA-256: `61f7200a2511adf7b274ff271ef2685d88bb625ab7bdcac553950cda31bcd961`
 
-于 2026 年 12 月 6 日重新构建，包含 Polygon BRLA，保留应用运行时 USB 仅供电模式及现有的 Monero stagenet 签名功能。本次生成安装包时未向设备写入固件。[发行验证](esp32/docs/release-validation-2026-12-06.json)。
+于 2026 年 12 月 6 日重新构建，包含 Polygon BRLA，保留应用运行时 USB 仅供电模式及现有的 Monero stagenet 签名功能。本次生成安装包时未向设备写入固件。[发行验证](esp32/docs/monero-mainnet-validation-2026-12-07.json)。
 
 旧版本位于[安装包历史目录](historico/instaladores/)。`instaladores` 目录仅保留当前 ZIP。
 

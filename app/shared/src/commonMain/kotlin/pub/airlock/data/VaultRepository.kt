@@ -519,6 +519,10 @@ class VaultRepository(
     ) {
         update { snapshot ->
             requireInput(snapshot.activeWalletId == walletId, InputError.PUBLIC_DATA_CHANGED)
+            requireInput(
+                snapshot.moneroNetworks[mode]?.let { it != data.network } != true,
+                InputError.NETWORK_MISMATCH,
+            )
             withMoneroAddress(snapshot, mode, data.address)
         }
     }
@@ -535,6 +539,64 @@ class VaultRepository(
                 InputError.PUBLIC_DATA_CHANGED,
             )
             withMoneroWatch(snapshot, mode, wallet)
+        }
+    }
+
+    suspend fun selectMoneroNetwork(mode: WalletMode, walletId: String, network: MoneroNetwork) {
+        update { current ->
+            requireInput(current.activeWalletId == walletId, InputError.PUBLIC_DATA_CHANGED)
+            val previous = current.moneroNetwork(mode)
+            if (previous == network)
+                return@update current.copy(
+                    moneroNetworks = current.moneroNetworks + (mode to network)
+                )
+            val accountId = "${mode.name}:monero"
+            val account = current.accounts.singleOrNull { it.id == accountId }
+            val assets = current.assets.filter { it.accountId == accountId }
+            val assetIds = assets.map { it.id }.toSet()
+            val archived =
+                MoneroNetworkState(
+                    account,
+                    assets,
+                    current.transfers.filter { it.assetId in assetIds },
+                    current.pendingSubmissions.filter { it.quote.asset.accountId == accountId },
+                    current.moneroWatchWallets[mode],
+                    current.moneroScanHeights[mode],
+                )
+            val archives = current.moneroArchives[mode].orEmpty() + (previous to archived)
+            val restored =
+                archives[network]
+                    ?: MoneroNetworkState(
+                        account =
+                            account?.copy(
+                                pendingPublicData = true,
+                                cachedAddresses = emptyList(),
+                                nextReceiveIndex = 1,
+                            )
+                    )
+            requireInput(
+                restored.watch == null || restored.watch.network == network,
+                InputError.NETWORK_MISMATCH,
+            )
+            current.copy(
+                accounts =
+                    current.accounts.filterNot { it.id == accountId } +
+                        listOfNotNull(restored.account),
+                assets = current.assets.filterNot { it.accountId == accountId } + restored.assets,
+                transfers =
+                    current.transfers.filterNot { it.assetId in assetIds } + restored.transfers,
+                pendingSubmissions =
+                    current.pendingSubmissions.filterNot { it.quote.asset.accountId == accountId } +
+                        restored.pendingSubmissions,
+                moneroWatchWallets =
+                    (current.moneroWatchWallets - mode) +
+                        restored.watch?.let { mapOf(mode to it) }.orEmpty(),
+                moneroScanHeights =
+                    (current.moneroScanHeights - mode) +
+                        restored.scanHeight?.let { mapOf(mode to it) }.orEmpty(),
+                moneroNetworks = current.moneroNetworks + (mode to network),
+                moneroArchives = current.moneroArchives + (mode to (archives - network)),
+            )
         }
     }
 
@@ -557,6 +619,10 @@ class VaultRepository(
         mode: WalletMode,
         wallet: MoneroWatchWallet,
     ): VaultSnapshot {
+        requireInput(
+            snapshot.moneroNetworks[mode]?.let { it != wallet.network } != true,
+            InputError.NETWORK_MISMATCH,
+        )
         val saved = snapshot.moneroWatchWallets[mode]
         if (saved != null) {
             requireInput(

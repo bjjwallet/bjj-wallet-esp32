@@ -305,7 +305,14 @@ class MoneroSyncTest {
     }
 
     @Test
-    fun moneroStoresSignedBytesBeforeBroadcastAndRetriesWithoutSigningAgain() = runTest {
+    fun moneroStoresSignedBytesBeforeBroadcastAndRetriesWithoutSigningAgain() =
+        moneroSubmission(MoneroNetwork.STAGENET)
+
+    @Test
+    fun mainnetStoresSignedBytesAndRetriesOnTheOriginalNetworkWithoutSigningAgain() =
+        moneroSubmission(MoneroNetwork.MAINNET)
+
+    private fun moneroSubmission(network: MoneroNetwork) = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         Dispatchers.setMain(dispatcher)
         try {
@@ -318,14 +325,20 @@ class MoneroSyncTest {
             }
             val watch =
                 MoneroWatchWallet(
-                    "5Aur6tRd1TTFK3wYL2hLWQFGt87ZTeRkufS6JoQZu6MEFDokAQeGWmu9MA3GFq1yVLSJQbKJqVAn9F9DLYGpRzRAETHfXkW",
+                    if (network == MoneroNetwork.MAINNET)
+                        "4Ahp23WfMrMFK3wYL2hLWQFGt87ZTeRkufS6JoQZu6MEFDokAQeGWmu9MA3GFq1yVLSJQbKJqVAn9F9DLYGpRzRAEXqAXKM"
+                    else
+                        "5Aur6tRd1TTFK3wYL2hLWQFGt87ZTeRkufS6JoQZu6MEFDokAQeGWmu9MA3GFq1yVLSJQbKJqVAn9F9DLYGpRzRAETHfXkW",
                     "01" + "00".repeat(31),
                     10,
                     emptyList(),
-                    MoneroNetwork.STAGENET,
+                    network,
                 )
             val destination =
-                "56RRyUZKZeh5bGxAoTvJ9QLeB9iRmwrBhYJ4GR1m5iq5Cqp7vAyxwZDK2QBM1tjuHi3EHF9RQxa3uSDSKD2UhpQuD6ztGDY"
+                if (network == MoneroNetwork.MAINNET)
+                    "4AdUndXHHZ6cfufTMvppY6JwXNouMBzSkbLYfpAV5Usx3skxNgYeYTRj5UzqtReoS44qo9mtmXCqY45DJ852K5Jv2684Rge"
+                else
+                    "56RRyUZKZeh5bGxAoTvJ9QLeB9iRmwrBhYJ4GR1m5iq5Cqp7vAyxwZDK2QBM1tjuHi3EHF9RQxa3uSDSKD2UhpQuD6ztGDY"
             vault.saveMoneroWatchWallet(mode, watch)
             val connection = MoneroConnection()
             val hardware = ProductionHardwareWallet(connection, Bip32PublicKeyDeriver(dispatcher))
@@ -346,7 +359,12 @@ class MoneroSyncTest {
                         return MoneroUnsignedTransfer("abcd", "2500000000")
                     }
 
-                    override suspend fun submitTransfer(txid: String, raw: String): TransferStatus {
+                    override suspend fun submitTransfer(
+                        network: MoneroNetwork,
+                        txid: String,
+                        raw: String,
+                    ): TransferStatus {
+                        assertEquals(watch.network, network)
                         assertFalse(connection.connected)
                         val pending = vault.snapshot().pendingSubmissions.single()
                         assertEquals(txid, pending.txId)
@@ -386,6 +404,7 @@ class MoneroSyncTest {
                 ),
                 request.keys,
             )
+            assertEquals(JsonPrimitive(network.wireName), request["network"])
             assertEquals(JsonPrimitive("abcd"), request["unsigned_txset"])
             assertEquals(JsonPrimitive("2500000000"), request["fee_atomic"])
             val txid = vault.snapshot().pendingSubmissions.single().txId
@@ -398,6 +417,32 @@ class MoneroSyncTest {
         } finally {
             Dispatchers.resetMain()
         }
+    }
+
+    @Test
+    fun legacyFirmwareKeepsStagenetAndRejectsMainnetBeforeExport() = runTest {
+        val connection = MoneroConnection().apply { legacy = true }
+        val hardware =
+            ProductionHardwareWallet(
+                connection,
+                Bip32PublicKeyDeriver(StandardTestDispatcher(testScheduler)),
+            )
+        hardware.bindWalletDevice("cold")
+        hardware.connect("cold")
+        hardware.unlockAccess("Aa1234")
+        assertEquals(
+            InputError.NETWORK_MISMATCH,
+            assertFailsWith<InputException> { hardware.selectMoneroNetwork(MoneroNetwork.MAINNET) }
+                .reason,
+        )
+        assertTrue(connection.calls.isEmpty())
+        hardware.selectMoneroNetwork(MoneroNetwork.STAGENET)
+        assertEquals(
+            MoneroNetwork.STAGENET,
+            hardware.moneroReceiveAddress("cold-id", WalletMode.STANDARD).network,
+        )
+        assertFalse("network" in connection.calls.single().second)
+        hardware.disconnect()
     }
 
     @Test
@@ -440,6 +485,7 @@ private class MoneroConnection : HardwareConnection {
     var stallPairing = false
     var walletId = "cold-id"
     var supported = true
+    var legacy = false
     private var authorized = false
     val calls = mutableListOf<Pair<String, JsonObject>>()
     val methods = mutableListOf<String>()
@@ -476,6 +522,14 @@ private class MoneroConnection : HardwareConnection {
                         put("monero_receive_address_version", 1)
                         put("monero_signing_version", 1)
                         put("monero_network", "stagenet")
+                        if (!legacy) {
+                            put("monero_default_network", "mainnet")
+                            put("monero_network_selection_version", 2)
+                            putJsonArray("monero_networks") {
+                                add("mainnet")
+                                add("stagenet")
+                            }
+                        }
                     }
                     put("pin_required", true)
                 }
@@ -490,7 +544,7 @@ private class MoneroConnection : HardwareConnection {
                 buildJsonObject {
                     put("wallet_id", walletId)
                     put("mode", "STANDARD")
-                    put("network", "stagenet")
+                    put("network", params.getValue("network"))
                     put("txid", "c".repeat(64))
                     put("tx_hex", "0123")
                 }
@@ -504,16 +558,20 @@ private class MoneroConnection : HardwareConnection {
                     put("wallet_id", walletId)
                     put("mode", "STANDARD")
                     if (method != "monero_sign_key_images") {
-                        put("network", "mainnet")
+                        put("network", if (legacy) "stagenet" else "mainnet")
                         put(
                             "address",
-                            "4AdUndXHHZ6cfufTMvppY6JwXNouMBzSkbLYfpAV5Usx3skxNgYeYTRj5UzqtReoS44qo9mtmXCqY45DJ852K5Jv2684Rge",
+                            if (legacy)
+                                "5Aur6tRd1TTFK3wYL2hLWQFGt87ZTeRkufS6JoQZu6MEFDokAQeGWmu9MA3GFq1yVLSJQbKJqVAn9F9DLYGpRzRAETHfXkW"
+                            else
+                                "4AdUndXHHZ6cfufTMvppY6JwXNouMBzSkbLYfpAV5Usx3skxNgYeYTRj5UzqtReoS44qo9mtmXCqY45DJ852K5Jv2684Rge",
                         )
                         if (method == "monero_get_watch_wallet") {
                             put("private_view_key", "01" + "00".repeat(31))
                             put("restore_height", 10)
                         }
                     } else {
+                        put("network", params.getValue("network"))
                         put("offset", 0)
                         putJsonArray("signed_key_images") {
                             addJsonObject {

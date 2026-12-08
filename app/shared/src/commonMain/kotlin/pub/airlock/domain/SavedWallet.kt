@@ -13,6 +13,8 @@ data class SavedWallet(
     val pendingSubmissions: List<PendingSubmission> = emptyList(),
     val moneroWatchWallets: Map<WalletMode, MoneroWatchWallet> = emptyMap(),
     val moneroScanHeights: Map<WalletMode, Long> = emptyMap(),
+    val moneroNetworks: Map<WalletMode, MoneroNetwork> = emptyMap(),
+    val moneroArchives: Map<WalletMode, Map<MoneroNetwork, MoneroNetworkState>> = emptyMap(),
     val sourceDeviceId: String? = null,
     val coldWalletId: String? = null,
     val config: PublicWalletConfig? = null,
@@ -27,6 +29,8 @@ data class SavedWallet(
             pendingSubmissions = snapshot.pendingSubmissions,
             moneroWatchWallets = snapshot.moneroWatchWallets,
             moneroScanHeights = snapshot.moneroScanHeights,
+            moneroNetworks = snapshot.moneroNetworks,
+            moneroArchives = snapshot.moneroArchives,
             sourceDeviceId = snapshot.sourceDeviceId,
         )
 
@@ -39,6 +43,8 @@ data class SavedWallet(
             pendingSubmissions = pendingSubmissions,
             moneroWatchWallets = moneroWatchWallets,
             moneroScanHeights = moneroScanHeights,
+            moneroNetworks = moneroNetworks,
+            moneroArchives = moneroArchives,
             sourceDeviceId = sourceDeviceId,
         )
 }

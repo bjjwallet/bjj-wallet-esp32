@@ -127,14 +127,14 @@ Il catalogo attuale comprende **23 reti, 23 monete native e 64 token**, per un t
 | Dash | DASH | — |
 | eCash | XEC | — |
 | Base | ETH | USDC, USDS, EURC, LINK, BRZ, USDe, USDT |
-| Monero — stagenet nel flusso attuale | XMR | — |
+| Monero — mainnet / stagenet nel flusso attuale | XMR | — |
 | Stellar | XLM | USDC, BRLP, BRZ |
 | HyperEVM | HYPE | USDC, LINK |
 | Robinhood Chain | ETH | USDG |
 
 Contratti, emittenti, mint e precisioni sono definiti in [CoinCatalog.kt](shared/src/commonMain/kotlin/pub/airlock/domain/CoinCatalog.kt) e [Stablecoins.kt](shared/src/commonMain/kotlin/pub/airlock/domain/Stablecoins.kt). Questi file alimentano anche i cataloghi del firmware.
 
-Le firme di tutti gli 86 asset sono state verificate localmente. Ciò non dimostra la conferma di un trasferimento reale su ogni blockchain. Il flusso Monero attuale usa stagenet. La selezione dei token Cardano usa UTXO di soli ADA o contenenti soltanto il token selezionato; gli UTXO con altri asset restano intatti. Vedi [matrice delle firme e limiti](docs/all-assets-signing-2026-11-21.md).
+Le firme di tutti gli 86 asset sono state verificate localmente. Ciò non dimostra la conferma di un trasferimento reale su ogni blockchain. Il flusso Monero attuale usa mainnet / stagenet. La selezione dei token Cardano usa UTXO di soli ADA o contenenti soltanto il token selezionato; gli UTXO con altri asset restano intatti. Vedi [matrice delle firme e limiti](docs/all-assets-signing-2026-11-21.md).
 
 ## API, RPC e trasmissione
 
@@ -149,7 +149,7 @@ L’app separa le interrogazioni ai provider dalla costruzione e verifica delle 
 - **Stellar:** API Horizon.
 - **Sui:** GraphQL per interrogazioni, preparazione ed esecuzione.
 - **TON:** API TON Center per TON e USDT.
-- **Monero:** Scanner e flusso di sola osservazione dedicati, firma sull’hardware e stagenet nel firmware attuale.
+- **Monero:** Scanner e flusso di sola osservazione dedicati, firma sull’hardware e mainnet / stagenet nel firmware attuale.
 
 AirLock e Moralis restano disponibili per le operazioni coperte dai loro adattatori. Scegliere un explorer Bitcoin non sostituisce l’RPC di un’altra rete. SEND richiede un percorso di invio implementato per l’asset; la sola lettura del saldo non autorizza la trasmissione.
 

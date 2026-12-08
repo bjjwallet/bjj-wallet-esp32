@@ -143,7 +143,7 @@ O catálogo compartilhado com o app contém **23 redes e 87 ativos**, incluindo 
 | Stellar | XLM e ativos identificados por código/emissor |
 | Sui | SUI e USDC, com tipos explícitos na construção do pagamento |
 | TON | Carteira V4R2 e USDT, com identidade da carteira jetton derivada e verificada |
-| Monero | Arquivo wallet2, assinatura RingCT com CLSAG/Bulletproof+; stagenet no fluxo atual |
+| Monero | Arquivo wallet2, assinatura RingCT com CLSAG/Bulletproof+; mainnet / stagenet no fluxo atual |
 
 Os catálogos de endereços e tokens do firmware são gerados dos arquivos `CoinCatalog.kt` e `Stablecoins.kt` do app. As verificações recusam catálogos divergentes. Para gerar ou conferir, execute na raiz do repositório:
 
@@ -170,7 +170,7 @@ idf.py -C esp32/firmware -B "$PWD/esp32/build-release" \
   -DAIRLOCK_BOARD_AGENT_CONTROL=OFF \
   -DAIRLOCK_BOARD_NO_TOUCH=OFF \
   -DAIRLOCK_SETUP_SELFTEST=OFF \
-  -DAIRLOCK_MONERO_STAGENET_SYNC=ON \
+  -DAIRLOCK_MONERO_SYNC=ON \
   -DAIRLOCK_MONERO_SIGNER_ARCHIVE="$PWD/esp32/build-monero-signer-release/xtensa-esp32s3-none-elf/release/libairlock_monero_signer.a" \
   build
 ```
@@ -197,13 +197,13 @@ O caminho LVGL pressupõe que as dependências gerenciadas do projeto ESP-IDF j�
 
 ## Firmware pronto para instalar
 
-O pacote incluído para a versão `2026.12.06-release1` está em:
+O pacote incluído para a versão `2026.12.07-monero-mainnet1` está em:
 
-**[BJJ-Cold-Wallet-ES3C28P-2026-12-06-release1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-06-release1.zip)**
+**[BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip](instaladores/BJJ-Cold-Wallet-ES3C28P-2026-12-07-monero-mainnet1.zip)**
 
-SHA-256: `e9a8695c39009e2aebab79b02a5d18b251d340bc0361acb4da0f2cd8b92e6b8e`
+SHA-256: `61f7200a2511adf7b274ff271ef2685d88bb625ab7bdcac553950cda31bcd961`
 
-Pacote recompilado em 06/12/2026, com BRLA na Polygon, USB somente para alimentação durante a aplicação e assinador Monero preservado na stagenet. Esta versão não foi instalada na placa nesta geração. [Validação da release](esp32/docs/release-validation-2026-12-06.json).
+Pacote recompilado em 07/12/2026, com BRLA na Polygon, USB somente para alimentação durante a aplicação e assinador Monero com seleção explícita de mainnet e stagenet. Esta versão não foi instalada na placa nesta geração. [Validação da release](esp32/docs/monero-mainnet-validation-2026-12-07.json).
 
 A instalação física da versão anterior `2026.12.06-brla1` foi verificada por leitura da aplicação e comparação exata de `nvs`, `wallet_nvs` e tabela de partições. O usuário confirmou as carteiras presentes e BRLA no visor naquela versão. [Registro da instalação anterior e preservação](esp32/docs/brla-validation-2026-12-06.json).
 

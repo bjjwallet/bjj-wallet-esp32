@@ -53,7 +53,7 @@ Ablauf einer Überweisung:
 
 **Seed und private Ausgabeschlüssel bleiben auf der Cold Wallet. Die App fordert den Seed für den Betrieb weder an noch importiert sie ihn.** Die App verarbeitet Zugangsdaten; im Monero-Beobachtungsmodus kann der private Ansichtsschlüssel im verschlüsselten Tresor liegen. Er erlaubt Einblick in Bewegungen, aber keine Ausgaben.
 
-Der aktuelle Katalog umfasst **23 Netzwerke und 87 Assets: 23 native Coins und 64 Token**. Dazu gehören Bitcoin, Ethereum und EVM-Netzwerke, Solana, Cardano, TRON, XRP Ledger, TON, Sui, Stellar, Litecoin, Dogecoin, Bitcoin Cash, Dash, eCash und Monero. Der Monero-Ablauf der aktuellen Firmware verwendet **Stagenet**. Die Netzwerk-/Token-Matrix steht in der App-README.
+Der aktuelle Katalog umfasst **23 Netzwerke und 87 Assets: 23 native Coins und 64 Token**. Dazu gehören Bitcoin, Ethereum und EVM-Netzwerke, Solana, Cardano, TRON, XRP Ledger, TON, Sui, Stellar, Litecoin, Dogecoin, Bitcoin Cash, Dash, eCash und Monero. Der Monero-Ablauf der aktuellen Firmware verwendet **Mainnet / Stagenet**. Die Netzwerk-/Token-Matrix steht in der App-README.
 
 Die App verwendet **Kotlin Multiplatform und Compose Multiplatform** sowie native Android- und iOS-Integrationen.
 
